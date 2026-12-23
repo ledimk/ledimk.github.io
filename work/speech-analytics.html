@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speech Analytics, Dmitrii Konstantinov</title>
+<meta name="description" content="How an AI speech analytics product went from an idea to about $600K in yearly recurring revenue at Callgear.">
+<link rel="canonical" href="https://ledimk.github.io/work/speech-analytics.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ledimk.github.io/work/speech-analytics.html">
+<meta property="og:title" content="Speech Analytics, Dmitrii Konstantinov">
+<meta property="og:description" content="How an AI speech analytics product went from an idea to about $600K in yearly recurring revenue at Callgear.">
+<meta property="og:image" content="https://ledimk.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F1F1EF">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..800&family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="wrap case-top">
+  <div class="bar">
+    <a class="chip" href="../index.html">← Dmitrii Konstantinov</a>
+    <nav aria-label="Sections"><a class="chip" href="../index.html#work">Work</a><a class="chip" href="../index.html#about">About</a><a class="chip" href="../index.html#contact">Contact</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="case-h">
+    <h1>Nobody has time to replay every call</h1>
+    <dl class="facts"><div><dt>Product</dt><dd>AI Speech Analytics</dd></div><div><dt>Company</dt><dd>Callgear</dd></div><div><dt>Role</dt><dd>Senior product manager</dd></div><div><dt>Years</dt><dd>2024 to now</dd></div></dl>
+  </div>
+
+  <div class="shots shots--wide" style="--n:1">
+    <figure data-shot="speech-analytics/01-call-review" data-alt="The call review screen, with a score for each operator"></figure>
+  </div>
+
+  <section class="part">
+    <h2>The pain</h2>
+    <div><p class="part__first">Clients were reviewing calls by hand. The more calls they had, the smaller the share they could check.</p><p>At Royal Cars, Toyota’s official dealership in Almaty, a team of twelve handled every call, message and website lead. As volume grew, fewer than one call in five was reviewed, and hiring someone just to listen was too expensive.</p></div>
+  </section>
+
+  <section class="part">
+    <h2>The product</h2>
+    <div><p class="part__first">Speech-to-text turns each call into text, and a language model reads it against what good looks like for that client.</p><ul><li><b>Summary and transcript</b>A manager reads a short summary instead of listening to the whole recording.</li><li><b>Script tracking</b>Shows whether the operator asked the right questions and picked up on what the client needs.</li><li><b>Tags</b>Clients define their own, such as “complaint”. Flagged calls rise to the top.</li></ul></div>
+  </section>
+
+  <div class="shots shots--wide" style="--n:2">
+    <figure data-shot="speech-analytics/02-transcript" data-alt="A transcript with the summary beside it"><figcaption>A summary first, the full transcript when you need it.</figcaption></figure>
+    <figure data-shot="speech-analytics/03-tags" data-alt="Tag settings and the calls they flagged"><figcaption>Clients set up their own tags.</figcaption></figure>
+  </div>
+
+  <section class="part">
+    <h2>My part</h2>
+    <div><p class="part__first">I spotted the problem, proved the product in pilots and scaled it across EMEA.</p><ul><li><b>Vendors and architecture</b>Chose every AI vendor on accuracy, cost, speed and reliability, and designed the API and system architecture.</li><li><b>Quality in production</b>Reviewed live calls with clients, traced wrongly tagged conversations to the cause, tuned the prompts and tested each change before rollout.</li><li><b>The business side</b>Owned pricing, licensing and go-to-market.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h2>What changed</h2>
+    <div><dl class="gains"><div><dt>yearly recurring revenue, at about 80% gross margin</dt><dd>~$600K</dd></div><div><dt>faster call review at Royal Cars</dt><dd>5×</dd></div><div><dt>the operator errors at Royal Cars</dt><dd>Half</dd></div><div><dt>closer to the sales script at Royal Cars</dt><dd>+30%</dd></div></dl></div>
+  </section>
+
+  <section class="part">
+    <h2>Read more</h2>
+    <div><p>Callgear published the full story: <a href="https://callgear.com/how-toyotas-top-dealer-center-boosted-call-quality-and-saved-deals-with-ai-call-assessment-from-callgear/" target="_blank" rel="noopener">how Toyota’s top dealer center improved its calls</a>.</p></div>
+  </section>
+
+  <a class="next" href="voice-agents.html"><small>Next</small><span class="next__name" data-wave>Voice Agents</span></a>
+  <div class="foot"><span>© 2026 Dmitrii Konstantinov</span><span>Designed and built with Claude Code</span></div>
+</main>
+<script src="../assets/type.js"></script>
+<script src="../assets/shots.js"></script>
+</body>
+</html>

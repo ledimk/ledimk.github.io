@@ -1,0 +1,221 @@
+/* The portrait and the glass sound wave in front of it.
+   The page draws the backdrop and the name; this canvas sits above them with the person cut out,
+   so the name stays behind the head. The wave is a row of glass beads that stretch into bars. */
+(() => {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  const canvas = hero.querySelector('.hero__glass');
+  const photo = hero.querySelector('.hero__photo');
+  const names = [...hero.querySelectorAll('.hero__name [data-wave]')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const VERT = `#version 300 es
+    in vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }`;
+  const FRAG = `#version 300 es
+    precision highp float;
+    uniform sampler2D uTex;
+    uniform vec2 uRes;          // canvas, px
+    uniform vec3 uBox;          // portrait: left, top, side
+    uniform vec4 uBars;         // first bar's left edge, pitch, radius, centre line
+    uniform float uTall;        // half height of a bar at full voice
+    uniform int uCount;
+    uniform float uH[64];       // half height of each bar
+    out vec4 o;
+
+    vec3 backdrop(vec2 p) {
+      vec2 q = (p - uRes * vec2(0.5, 0.42)) / max(uRes.x, uRes.y);
+      return mix(vec3(0.867, 0.855, 0.843), vec3(0.702, 0.686, 0.675), smoothstep(0.02, 0.62, length(q)));
+    }
+    vec4 person(vec2 p) {
+      vec2 uv = (p - uBox.xy) / uBox.z;
+      if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return vec4(0.0);
+      return textureLod(uTex, uv, max(0.0, log2(float(textureSize(uTex, 0).x) / uBox.z)));   // fixed level: the bars break the automatic one
+    }
+    vec3 scene(vec2 p) { vec4 c = person(p); return c.rgb + backdrop(p) * (1.0 - c.a); }
+
+    // signed distance to the bar this pixel belongs to; q is the vector from its spine
+    float rod(vec2 p, int i, out vec2 q, out float h) {
+      if (i < 0 || i >= uCount) { q = vec2(1.0, 0.0); h = 0.0; return 1e4; }
+      h = uH[i];
+      float cx = uBars.x + (float(i) + 0.5) * uBars.y, dy = p.y - uBars.w;
+      q = vec2(p.x - cx, sign(dy) * max(abs(dy) - max(h - uBars.z, 0.0), 0.0));
+      return length(q) - uBars.z;
+    }
+    float bar(vec2 p, out vec2 q, out float h) { return rod(p, int(floor((p.x - uBars.x) / uBars.y)), q, h); }
+    void main() {
+      vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+      float r = uBars.z, h, hs;
+      vec2 q, qs;
+
+      // the picture itself, with the bars' soft shadow on it
+      vec4 base = person(p);
+      float lightless = 1.0;
+      for (int k = -1; k <= 1; k++) {
+        float ds = rod(p - vec2(r * 0.12, r * 0.6), int(floor((p.x - uBars.x) / uBars.y)) + k, qs, hs);
+        lightless *= 1.0 - 0.17 * smoothstep(r * 1.5, -r * 0.6, ds);
+      }
+      float sh = 1.0 - lightless;
+      o = vec4(base.rgb * (1.0 - sh), base.a + sh * (1.0 - base.a));
+
+      float d = bar(p, q, h);
+      float in_ = smoothstep(0.8, -0.8, d);
+      if (in_ <= 0.0) return;
+
+      // a rod of glass: magnifies along the spine, and folds the picture over at the edge
+      float t = clamp(1.0 + d / r, 0.0, 1.0);
+      vec2 n = q / max(length(q), 1e-3);
+      float bend = 0.72 - 1.9 * pow(t, 3.2);
+      vec2 spine = p - q;
+      vec2 far = n * r * 1.15 * pow(t, 5.0);
+      vec3 c;
+      c.r = scene(spine + q * (bend - 0.10 * t) - far * 1.10).r;
+      c.g = scene(spine + q * bend - far).g;
+      c.b = scene(spine + q * (bend + 0.10 * t) - far * 0.90).b;
+
+      // light from the upper left
+      vec2 L = normalize(vec2(-0.62, -0.78));
+      float lit = max(dot(n, L), 0.0), away = max(dot(n, -L), 0.0);
+      float shoulder = smoothstep(0.45, 0.95, t);
+      // the louder a bar gets, the more blue there is in its glass
+      float loud = smoothstep(0.15, 1.0, (h - r) / max(uTall - r, 1.0));
+      vec3 ink = vec3(0.106, 0.384, 0.933);
+      c = mix(c, c * (0.35 + ink) * 0.86 + ink * 0.10, loud * (0.62 + 0.25 * shoulder));
+      c += 0.05 * (1.0 - t) + 0.07 * smoothstep(h, -h, p.y - uBars.w);
+      c += shoulder * (0.42 * lit * lit + 0.16 * away * away);
+      c *= 1.0 - 0.24 * shoulder * (1.0 - lit) * (1.0 - away * 0.5);
+      float line = smoothstep(0.86, 0.97, t);
+      c += line * (0.12 + 0.55 * lit * lit + 0.28 * away * away * away);
+      // a long glint down the left of each bar
+      float gl = exp(-pow((q.x / r + 0.52) / 0.11, 2.0)) * smoothstep(r * 0.4, 0.0, abs(q.y));
+      c += gl * 0.16;
+      o = mix(o, vec4(min(c, 1.0), 1.0), in_);
+    }`;
+
+  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
+  if (!gl) return;                                       // the plain photo stays in place
+
+  const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(prog)); return; }
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const at = gl.getAttribLocation(prog, 'a');
+  gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+  const U = Object.fromEntries(['uRes', 'uBox', 'uBars', 'uTall', 'uCount', 'uH'].map(n => [n, gl.getUniformLocation(prog, n)]));
+
+  let dpr = 1, W = 0, H = 0, count = 0, pitch = 0, radius = 0, left = 0, mid = 0, tall = 0, box = [0, 0, 0];
+  const heights = new Float32Array(64), speed = new Float32Array(64), out = new Float32Array(64);
+
+  function layout() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    const r = hero.getBoundingClientRect(), f = photo.getBoundingClientRect();
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    box = [f.left - r.left, f.top - r.top, f.width];
+    const css = getComputedStyle(hero);
+    pitch = parseFloat(css.getPropertyValue('--pitch')) || 44;
+    count = Math.min(64, Math.floor((W - pitch * 0.6) / pitch));
+    if (count % 2 === 0) count--;                         // one bar always stands on the centre line
+    left = (W - count * pitch) / 2;
+    radius = pitch * 0.4;
+    mid = box[1] + box[2] * (parseFloat(css.getPropertyValue('--mouth')) || 0.584);
+    tall = parseFloat(css.getPropertyValue('--tall')) * H || H * 0.17;
+    tall = Math.min(tall, H - mid - 14);                  // never past the bottom of the slab
+  }
+
+  /* what the wave is doing: a voice (load, click), the pointer, or quiet breathing */
+  let voice = 0, voiceTo = 0, clock = 0;
+  const hand = { x: 0, on: 0, to: 0 };
+  let shift = 0, shiftTo = 0;
+  const say = (ms, level = 1) => { voiceTo = level; setTimeout(() => (voiceTo = 0), ms); wake(); };
+
+  function wants(i) {
+    const x = left + (i + 0.5) * pitch, c = (x - W / 2) / W;
+    const syllable = 0.5 + 0.5 * Math.sin(clock * 9.1 + Math.sin(clock * 3.7) * 2.0);
+    const grain = Math.abs(Math.sin(i * 1.93 + clock * 5.3) * 0.62 + Math.sin(i * 0.71 - clock * 7.9) * 0.38);
+    const speech = voice * (0.25 + 0.75 * syllable) * (0.22 + 0.78 * grain) * Math.exp(-c * c * 9);
+    const breath = 0.16 * (0.5 + 0.5 * Math.sin(i * 0.55 - clock * 1.5)) * (0.5 + 0.5 * Math.sin(i * 0.23 + clock * 0.8));
+    const d = (x - hand.x) / Math.max(120, W * 0.105);
+    const ripple = 0.72 + 0.28 * Math.sin(i * 1.7 + clock * 4.0);
+    const push = hand.on * Math.exp(-d * d) * ripple;
+    return radius + (tall - radius) * Math.min(1, Math.max(speech, push) + breath);
+  }
+
+  function draw() {
+    for (let i = 0; i < count; i++) out[i] = heights[i] * dpr;
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(U.uRes, canvas.width, canvas.height);
+    gl.uniform3f(U.uBox, (box[0] + shift) * dpr, box[1] * dpr, box[2] * dpr);
+    gl.uniform4f(U.uBars, left * dpr, pitch * dpr, radius * dpr, mid * dpr);
+    gl.uniform1f(U.uTall, tall * dpr);
+    gl.uniform1i(U.uCount, count);
+    gl.uniform1fv(U.uH, out);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  let raf = 0, last = 0, seen = true, ready = false;
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 0.033); last = now; clock += dt;
+    voice += (voiceTo - voice) * Math.min(1, dt * 6);
+    hand.on += (hand.to - hand.on) * Math.min(1, dt * 7);
+    shift += (shiftTo - shift) * Math.min(1, dt * 4);
+    for (let i = 0; i < count; i++) {
+      speed[i] += ((wants(i) - heights[i]) * 190 - speed[i] * 17) * dt;
+      heights[i] = Math.max(radius, heights[i] + speed[i] * dt);
+    }
+    draw();
+    raf = seen && !document.hidden ? requestAnimationFrame(frame) : 0;
+  }
+  function wake() { if (ready && !raf && !still && seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+
+  const pose = () => { clock = 1.32; voice = 0.8; for (let i = 0; i < count; i++) heights[i] = wants(i); draw(); };
+
+  photo.decode().then(() => {
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, photo);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    layout(); heights.fill(radius);
+    hero.classList.add('glass-on');
+    ready = true;
+    if (still) pose(); else { draw(); wake(); }
+    addEventListener('resize', () => { layout(); still ? pose() : draw(); });
+  }).catch(() => {});
+
+  if (still) { hero.classList.add('said-1', 'said-2'); return; }
+
+  /* the opening: someone sighs, someone answers, and the wave speaks both lines */
+  setTimeout(() => { hero.classList.add('said-1'); say(900, 0.7); }, 700);
+  setTimeout(() => { hero.classList.add('said-2'); say(1300, 1); }, 2100);
+  window.Type.ready.then(() => names.forEach(n => n.wave.swell()));
+
+  const point = e => {
+    const r = hero.getBoundingClientRect();
+    hand.x = e.clientX - r.left; hand.to = 1;
+    shiftTo = (0.5 - hand.x / W) * 14;
+    for (const n of names) if (n.wave) n.wave.to(e.clientX);
+    wake();
+  };
+  const leave = () => { hand.to = 0; shiftTo = 0; for (const n of names) if (n.wave) n.wave.swell(); };
+  hero.addEventListener('pointermove', point);
+  hero.addEventListener('pointerdown', e => { point(e); say(700, 1); });
+  hero.addEventListener('pointerleave', leave);
+  hero.addEventListener('pointerup', e => { if (e.pointerType === 'touch') setTimeout(leave, 700); });
+  hero.addEventListener('pointercancel', leave);
+
+  new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting;
+    if (seen) { wake(); names.forEach(n => n.wave && n.wave.swell()); }
+    else names.forEach(n => n.wave && n.wave.rest());
+  }).observe(hero);
+  document.addEventListener('visibilitychange', wake);
+})();
