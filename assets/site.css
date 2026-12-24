@@ -59,9 +59,9 @@ a.chip:hover { background: #fff; color: var(--ink); }
   --name-top: clamp(62px, 9.6svh, 92px);
   --top: calc(var(--name-top) + min(8.2vw, 170px) - var(--side) * 0.06);
   --side: min(clamp(500px, 96svh, 1000px), 112vw);          /* the square photo */
-  --pitch: 46;                        /* px from one glass bar to the next */
-  --mouth: 0.584;                     /* where the wave runs, as a share of the photo's height */
-  --tall: 0.17;                       /* tallest bar, as a share of the slab's height */
+  --mid: 0.395;                       /* where the wave runs, as a share of the photo's height: the middle of the head */
+  --tall: 0.12;                       /* tallest bar beside the head, as a share of the slab's height */
+  --line: calc(var(--top) + var(--side) * var(--mid));
   position: relative; isolation: isolate; overflow: hidden;
   height: calc(100svh - 2 * var(--gutter)); min-height: 520px; max-height: min(1100px, calc(var(--top) + var(--side) * 0.84));   /* stop above the line where the photo crops the shoulders */
   border-radius: var(--round);
@@ -71,7 +71,7 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .hero .bar { position: absolute; inset: 0 0 auto; padding: clamp(12px, 1.5vw, 22px); z-index: 3; }
 .hero__name {
   position: absolute; z-index: 0; inset: var(--name-top) clamp(14px, 1.9vw, 28px) auto;
-  color: var(--blue); font-weight: 720;
+  color: #1655DA; font-weight: 720;      /* a step darker than --blue: large letters on the grey look paler than the blue bubble */
 }
 .hero__name { font-size: 9.4vw; font-stretch: 68%; }
 .hero__name [data-wave] { display: block; width: 100%; white-space: nowrap; }
@@ -79,7 +79,7 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .hero__name .name-two { display: none; }
 .hero__photo {
   position: absolute; z-index: 1; left: 50%; top: var(--top); width: var(--side); height: var(--side); max-width: none;
-  margin-left: calc(var(--side) * -0.494);
+  margin-left: calc(var(--side) * -0.487);          /* the middle of the eyes */
   pointer-events: none;
 }
 .hero__glass { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
@@ -93,11 +93,11 @@ a.chip:hover { background: #fff; color: var(--ink); }
   transition: opacity 0.35s, transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1);
 }
 .say--1 {
-  right: calc(50% + var(--side) * 0.31); top: 43%; border-bottom-left-radius: 0.3em; transform-origin: 0 100%;
+  right: calc(50% + var(--side) * 0.34); bottom: calc(100% - var(--line) + 13svh); border-bottom-left-radius: 0.3em; transform-origin: 0 100%;
   background: rgb(255 255 255 / 0.5); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.65);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
-.say--2 { left: calc(50% + var(--side) * 0.30); top: 52%; border-bottom-right-radius: 0.3em; transform-origin: 100% 100%; background: var(--blue); color: #fff; }
+.say--2 { left: calc(50% + var(--side) * 0.34); top: calc(var(--line) + 13svh); border-bottom-right-radius: 0.3em; transform-origin: 100% 100%; background: var(--blue); color: #fff; }
 .said-1 .say--1, .said-2 .say--2 { opacity: 1; transform: none; }
 
 /* ── Opening statement ── */
@@ -207,13 +207,13 @@ a.chip:hover { background: #fff; color: var(--ink); }
 
 /* ── Small screens ── */
 @media (max-aspect-ratio: 6/7) { .hero { max-height: calc(var(--top) + var(--side) - 8px); } }
-@media (max-width: 1100px), (max-aspect-ratio: 5/4) {   /* no room beside the face: the lines go below it */
+@media (max-width: 1100px), (max-aspect-ratio: 3/2) {   /* no room beside the face: the lines go below it */
   .say--1 { background: rgba(244, 243, 241, 0.92); left: clamp(14px, 3vw, 32px); right: auto; top: auto; bottom: calc(clamp(14px, 3vw, 32px) + 3.1em); }
   .say--2 { right: clamp(14px, 3vw, 32px); left: auto; top: auto; bottom: clamp(14px, 3vw, 32px); }
 }
 @media (max-width: 600px) {
   .hero {
-    --name-top: 66px; --top: calc(66px + 34vw); --side: 122vw; --pitch: 27; --tall: 0.125;
+    --name-top: 66px; --top: calc(66px + 34vw); --side: 122vw; --tall: 0.08;
     height: calc(var(--top) + var(--side) - 8px); max-height: none; min-height: 0;
   }
   .hero .chip--who { display: none; }
@@ -235,7 +235,6 @@ a.chip:hover { background: #fff; color: var(--ink); }
   .shots { margin-inline: calc(var(--gutter) * -0.4); }
   .shots--phone { justify-content: start; grid-auto-columns: min(62vw, 270px); }
 }
-@media (max-height: 640px) and (min-width: 1101px) { .say--1 { top: 40%; } .say--2 { top: 52%; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }

@@ -26,6 +26,6 @@ Visitors never see an empty slot: the live site hides them. Add `?live` to a loc
 - `work/`: one page per project.
 - `assets/shots/`: screenshots, one folder per project.
 - `assets/portrait.webp`: the cut-out portrait in the hero.
-- `assets/hero.js`: the glass sound wave.
+- `assets/hero.js`: the glass sound wave that appears when you move the mouse. Its settings are at the top.
 - `assets/type.js`: the letters that stretch.
 - `assets/shots.js`: finds screenshots and shows empty slots.
