@@ -29,3 +29,4 @@ Visitors never see an empty slot: the live site hides them. Add `?live` to a loc
 - `assets/hero.js`: the glass sound wave that appears when you move the mouse. Its settings are at the top.
 - `assets/type.js`: the letters that stretch.
 - `assets/shots.js`: finds screenshots and shows empty slots.
+- `assets/call.js`: the call you can read on the Speech Analytics page. The words are in `work/speech-analytics.html`.

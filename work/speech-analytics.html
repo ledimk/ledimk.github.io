@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Speech Analytics, Dmitrii Konstantinov</title>
-<meta name="description" content="How an AI speech analytics product went from an idea to about $600K in yearly recurring revenue at Callgear.">
+<meta name="description" content="How I took AI Speech Analytics from an idea to about $600K in yearly recurring revenue, and what it changed for a Toyota dealership and a surgery centre.">
 <link rel="canonical" href="https://ledimk.github.io/work/speech-analytics.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ledimk.github.io/work/speech-analytics.html">
 <meta property="og:title" content="Speech Analytics, Dmitrii Konstantinov">
-<meta property="og:description" content="How an AI speech analytics product went from an idea to about $600K in yearly recurring revenue at Callgear.">
+<meta property="og:description" content="How I took AI Speech Analytics from an idea to about $600K in yearly recurring revenue, and what it changed for a Toyota dealership and a surgery centre.">
 <meta property="og:image" content="https://ledimk.github.io/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,20 +32,115 @@
   <div class="case-h">
     <h1>Nobody has time to replay every call</h1>
     <dl class="facts"><div><dt>Product</dt><dd>AI Speech Analytics</dd></div><div><dt>Company</dt><dd>Callgear</dd></div><div><dt>Role</dt><dd>Senior product manager</dd></div><div><dt>Years</dt><dd>2024 to now</dd></div></dl>
+    <dl class="gains gains--top"><div><dt>yearly recurring revenue, starting from an idea</dt><dd>~$600K</dd></div><div><dt>gross margin</dt><dd>~80%</dd></div><div><dt>business clients I’ve taken from first demo to go-live at Callgear</dt><dd>100+</dd></div></dl>
   </div>
 
-  <div class="shots shots--wide" style="--n:1">
-    <figure data-shot="speech-analytics/01-call-review" data-alt="The call review screen, with a score for each operator"></figure>
-  </div>
+  <section class="call" aria-labelledby="call-h">
+    <div class="call__top">
+      <h2 id="call-h">One call, read instead of heard</h2>
+      <div class="call__pick" role="group" aria-label="Choose a call"></div>
+    </div>
+    <div class="call__stack">
+      <article class="call__one" data-name="A car dealership" data-len="246" data-talk="c4 o3 c9 o5 c6 o8 c5 o6 c7 o4 c5 o7 c8 o3 c6 o5" aria-label="A car dealership">
+        <div class="call__wave"></div>
+        <ol class="call__moments">
+          <li data-at="21" data-tag="Ready to buy" data-tone="good"><p class="c"><span class="sr">Client: </span>I’ve decided on the car. I live in another city, though. Can I buy it without coming to you?</p></li>
+          <li data-at="108" data-tag="Wrong answer" data-tone="bad"><p class="o"><span class="sr">Operator: </span>No, you have to come to the showroom.</p><p class="c"><span class="sr">Client: </span>That’s ten hours by car.</p><p class="o"><span class="sr">Operator: </span>That’s how it works, I’m afraid.</p></li>
+          <li data-at="215" data-tag="Deal at risk" data-tone="bad"><p class="c"><span class="sr">Client: </span>Okay. I’ll try somewhere else, then.</p><p class="o"><span class="sr">Operator: </span>All right. Have a nice day!</p></li>
+        </ol>
+        <div class="call__read">
+          <h3>Summary</h3>
+          <p>The client has chosen a car and is ready to buy, but lives in another city. The operator said a remote purchase isn’t possible. It is. The call ended without a next step.</p>
+          <h3>Script <span>2 of 5 steps</span></h3>
+          <ul><li class="yes">Greeted the client<span class="sr">: done</span></li><li class="yes">Asked what they need<span class="sr">: done</span></li><li class="no">Explained the ways to buy<span class="sr">: missed</span></li><li class="no">Offered a next step<span class="sr">: missed</span></li><li class="no">Took contact details<span class="sr">: missed</span></li></ul>
+          <p class="call__do"><b>Next step</b>Call back today and offer a remote purchase.</p>
+        </div>
+      </article>
+      <article class="call__one" data-name="A clinic" data-len="163" data-talk="c3 o4 c6 o9 c5 o7 c7 o6 c4 o8 c6 o4 c3 o3" aria-label="A clinic">
+        <div class="call__wave"></div>
+        <ol class="call__moments">
+          <li data-at="12" data-tag="MRI" data-tone="good"><p class="c"><span class="sr">Client: </span>I need an MRI of my knee. How much is it?</p><p class="o"><span class="sr">Operator: </span>That depends on the scanner. I’ll give you both prices.</p></li>
+          <li data-at="74" data-tag="Unsure which scanner" data-tone="bad"><p class="c"><span class="sr">Client: </span>Is the stronger one better? Then I only want that one.</p><p class="o"><span class="sr">Operator: </span>It’s fully booked this month.</p></li>
+          <li data-at="140" data-tag="No booking offered" data-tone="bad"><p class="c"><span class="sr">Client: </span>I see. Thank you.</p><p class="o"><span class="sr">Operator: </span>You’re welcome. Goodbye!</p></li>
+        </ol>
+        <div class="call__read">
+          <h3>Summary</h3>
+          <p>The patient needs a knee MRI and believes only the stronger scanner will do. The operator gave both prices, but didn’t explain the difference or offer a time.</p>
+          <h3>Script <span>3 of 5 steps</span></h3>
+          <ul><li class="yes">Greeted the patient<span class="sr">: done</span></li><li class="yes">Asked what they need<span class="sr">: done</span></li><li class="yes">Gave the price<span class="sr">: done</span></li><li class="no">Explained which scanner fits<span class="sr">: missed</span></li><li class="no">Offered a booking<span class="sr">: missed</span></li></ul>
+          <p class="call__do"><b>Next step</b>Call back, explain the difference and offer a time.</p>
+        </div>
+      </article>
+    </div>
+    <p class="call__note">I made both calls up for this page. They show the kind of problem each client below found in their own calls.</p>
+  </section>
 
   <section class="part">
     <h2>The pain</h2>
-    <div><p class="part__first">Clients were reviewing calls by hand. The more calls they had, the smaller the share they could check.</p><p>At Royal Cars, Toyota’s official dealership in Almaty, a team of twelve handled every call, message and website lead. As volume grew, fewer than one call in five was reviewed, and hiring someone just to listen was too expensive.</p></div>
+    <div><p class="part__first">Clients checked calls by hand. The more calls they had, the smaller the share anyone could listen to.</p><p>Nothing told a manager in advance which recordings were worth their time. Problems often surfaced when it was too late to fix them.</p></div>
   </section>
 
   <section class="part">
     <h2>The product</h2>
-    <div><p class="part__first">Speech-to-text turns each call into text, and a language model reads it against what good looks like for that client.</p><ul><li><b>Summary and transcript</b>A manager reads a short summary instead of listening to the whole recording.</li><li><b>Script tracking</b>Shows whether the operator asked the right questions and picked up on what the client needs.</li><li><b>Tags</b>Clients define their own, such as “complaint”. Flagged calls rise to the top.</li></ul></div>
+    <div><p class="part__first">Speech-to-text turns every call into text. A language model then reads it against what good looks like for that client.</p><ul><li><b>Business owners</b>Get an alert while a deal at risk can still be saved.</li><li><b>Sales leads</b>See which strong leads were handled badly, and pass them to someone else.</li><li><b>Quality teams</b>Get a script score for every operator, and jump straight to the moment that matters.</li><li><b>Marketing</b>Learns what people really call about, and whether paid leads were handled well.</li></ul></div>
+  </section>
+
+  <div class="shots shots--wide" style="--n:1">
+    <figure data-shot="speech-analytics/01-call-review" data-alt="The call review screen, with tags and a script score for each call"><figcaption>Every call gets a summary, tags and a script score.</figcaption></figure>
+  </div>
+
+  <section class="story" aria-labelledby="royal">
+    <h2 id="royal" class="story__name">Royal Cars</h2>
+    <p class="story__who">Toyota’s official dealership in Almaty, Kazakhstan. A team of 12 answers every call, message and website lead.</p>
+    <div class="part">
+      <h3>The problem</h3>
+      <div><p class="part__first">Fewer than one call in five was being reviewed. Hiring someone just to listen was too expensive.</p><p>Ready-made tools garbled the audio or missed what mattered. So we built one in three months and ran a pilot with four managers and about 100 calls a day.</p></div>
+    </div>
+    <div class="part">
+      <h3>What it found</h3>
+      <div><p class="part__first">For more than a year, one manager had been turning away people who were ready to buy.</p><p>On the surface the calls sounded fine. The AI flagged that they kept drifting from the script. The manager believed cars couldn’t be sold remotely, so they told buyers no. The dealership could do it easily.</p></div>
+    </div>
+    <div class="part">
+      <h3>What changed</h3>
+      <div><dl class="gains"><div><dt>faster call review</dt><dd>5×</dd></div><div><dt>the operator errors</dt><dd>Half</dd></div><div><dt>closer to the sales script</dt><dd>30%</dd></div><div><dt>deals saved, worth $10–15K each</dt><dd>3+</dd></div></dl>
+      <blockquote class="said"><p>“…fix mistakes in a day — not a month.”</p><footer>Renata, Head of Digital, Royal Cars</footer></blockquote></div>
+    </div>
+  </section>
+
+  <section class="story" aria-labelledby="petrovsky">
+    <h2 id="petrovsky" class="story__name">Petrovsky Surgery Centre</h2>
+    <p class="story__who">A large Russian medical research centre. One of its clinics takes more than 30,000 calls a month.</p>
+    <div class="part">
+      <h3>The question</h3>
+      <div><p class="part__first">Operators said most callers only wanted information. Was that true, and did the clinic need a separate information desk?</p><p>Nobody could say. Call tracking showed which web page led to a call, but many patients dialled the number directly.</p></div>
+    </div>
+    <div class="part">
+      <h3>The first test failed</h3>
+      <div><p class="part__first">The tags didn’t fire. So we went through the calls one by one with the head of marketing and found out why.</p><ul class="fixes"><li><b>Every conversation was different</b>Operators had a few fixed points and no strict script. We split each complicated tag into several simple ones.</li><li><b>Patients said the operator’s lines</b>Sometimes the patient repeated the date and the doctor, and the operator just said yes. The AI didn’t count that as a booking.</li><li><b>Old bookings looked new</b>Someone calling to check a time set off the same tag. We used filters to leave those calls out.</li></ul></div>
+    </div>
+    <div class="part">
+      <h3>What seven days of calls showed</h3>
+      <div><p class="part__first">Only 9% of callers wanted just information. Of the people who needed treatment, 74% booked.</p>
+        <figure class="split">
+          <figcaption>Out of every 100 people who called about treatment</figcaption>
+          <div class="split__bar" aria-hidden="true"><i class="won" style="flex-grow:74">74</i><i class="clinic" style="flex-grow:14">14</i><i class="lost" style="flex-grow:12">12</i></div>
+          <ul><li class="won"><b>74 booked</b></li><li class="clinic"><b>About 14 couldn’t</b>No free time, the doctor was away, or the clinic didn’t offer the service.</li><li class="lost"><b>About 12 could have</b>These were the operators’ to win.</li></ul>
+        </figure>
+        <p>That changed the conversation. More than half of the lost bookings had nothing to do with the operators.</p></div>
+    </div>
+    <div class="part">
+      <h3>Why MRI calls didn’t turn into bookings</h3>
+      <div><p class="part__first">One branch said few people were booking an MRI. The tags pulled out every MRI call and showed four main reasons.</p><table class="why"><thead><tr><th scope="col">Share</th><th scope="col">Reason</th><th scope="col">Answer</th></tr></thead><tbody>
+        <tr><td>15%</td><td>Wanted to think about it</td><td>Follow up and invite them back</td></tr>
+        <tr><td>13%</td><td>The operator described the scan but didn’t offer a booking</td><td>Work on the script</td></tr>
+        <tr><td>12%</td><td>Were passed to a specialist who couldn’t book them</td><td>Book first, then transfer</td></tr>
+        <tr><td>12%</td><td>Thought only the strongest scanner would do</td><td>A new script that explains the choice</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="part">
+      <h3>What changed</h3>
+      <div><p class="part__first">Two weeks later, the MRI schedule was visibly fuller.</p><p>The clinic decided to open a separate information desk, and now has a plan to raise its booking rate by 20%.</p></div>
+    </div>
   </section>
 
   <div class="shots shots--wide" style="--n:2">
@@ -55,17 +150,17 @@
 
   <section class="part">
     <h2>My part</h2>
-    <div><p class="part__first">I spotted the problem, proved the product in pilots and scaled it across EMEA.</p><ul><li><b>Vendors and architecture</b>Chose every AI vendor on accuracy, cost, speed and reliability, and designed the API and system architecture.</li><li><b>Quality in production</b>Reviewed live calls with clients, traced wrongly tagged conversations to the cause, tuned the prompts and tested each change before rollout.</li><li><b>The business side</b>Owned pricing, licensing and go-to-market.</li></ul></div>
+    <div><p class="part__first">I spotted the problem, proved the product in pilots and scaled it across EMEA.</p><ul><li><b>AI vendors and architecture</b>Chose every AI vendor on accuracy, cost, speed and reliability, and designed the API and system architecture.</li><li><b>Quality in production</b>Reviewed live calls with clients, traced wrong tags to their cause, tuned the prompts and tested every change before rollout.</li><li><b>The team</b>Led five people across backend, frontend, QA and design to a release every two weeks.</li><li><b>The business side</b>Owned pricing, licensing and go-to-market.</li></ul></div>
   </section>
 
   <section class="part">
-    <h2>What changed</h2>
-    <div><dl class="gains"><div><dt>yearly recurring revenue, at about 80% gross margin</dt><dd>~$600K</dd></div><div><dt>faster call review at Royal Cars</dt><dd>5×</dd></div><div><dt>the operator errors at Royal Cars</dt><dd>Half</dd></div><div><dt>closer to the sales script at Royal Cars</dt><dd>+30%</dd></div></dl></div>
+    <h2>In Dubai</h2>
+    <div><p class="part__first">Callgear also sells its AI call analysis to property agencies and developers, where one missed follow-up can cost a very large deal.</p><p>Results Callgear has published: lead conversion on off-plan properties up from 7% to 22%, and 12 deals saved, worth AED 184 million in revenue.</p></div>
   </section>
 
   <section class="part">
     <h2>Read more</h2>
-    <div><p>Callgear published the full story: <a href="https://callgear.com/how-toyotas-top-dealer-center-boosted-call-quality-and-saved-deals-with-ai-call-assessment-from-callgear/" target="_blank" rel="noopener">how Toyota’s top dealer center improved its calls</a>.</p></div>
+    <div><ul class="links"><li><a href="https://callgear.com/how-toyotas-top-dealer-center-boosted-call-quality-and-saved-deals-with-ai-call-assessment-from-callgear/" target="_blank" rel="noopener">The Royal Cars case study</a> on callgear.com</li><li><a href="https://www.uiscom.ru/blog/keys-rntskh-im-akad-b-v-petrovskogo/" target="_blank" rel="noopener">The Petrovsky Surgery Centre case study</a> on uiscom.ru, in Russian</li><li><a href="https://callgear.com/aica/" target="_blank" rel="noopener">The product page</a> on callgear.com</li></ul></div>
   </section>
 
   <a class="next" href="voice-agents.html"><small>Next</small><span class="next__name" data-wave>Voice Agents</span></a>
@@ -73,5 +168,6 @@
 </main>
 <script src="../assets/type.js"></script>
 <script src="../assets/shots.js"></script>
+<script src="../assets/call.js"></script>
 </body>
 </html>
