@@ -274,7 +274,6 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .call__read li.no::before { content: "✕"; color: var(--warn); }
 .call__read .call__do { margin-top: 16px; padding: 12px 16px 13px; border-radius: 14px; background: #E3EBFC; }
 .call__do b { display: block; font: 620 var(--small)/1.4 var(--display); font-stretch: 104%; }
-.call__note { margin-top: clamp(18px, 2vw, 28px); font-size: var(--small); color: #4C515B; }
 
 /* product pictures: the list of calls, then one call up close */
 .shots--calls { grid-template-columns: 1.1fr 0.92fr 1.02fr; align-items: center; row-gap: clamp(28px, 3.4vw, 52px); overflow: clip; }
