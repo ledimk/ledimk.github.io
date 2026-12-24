@@ -30,14 +30,15 @@
 </header>
 <main class="wrap">
   <div class="case-h">
-    <h1>Nobody has time to replay every call</h1>
+    <h1>Nobody has time to listen to every call</h1>
+    <p class="case-lead">So AI does the listening. It picks out the key topics in each call: what the customer wanted, where it went wrong and which deals can still be saved. Managers can spend their time coaching the team and winning those customers back.</p>
     <dl class="facts"><div><dt>Product</dt><dd>AI Speech Analytics</dd></div><div><dt>Company</dt><dd>Callgear</dd></div><div><dt>Role</dt><dd>Senior product manager</dd></div><div><dt>Years</dt><dd>2024 to now</dd></div></dl>
-    <dl class="gains gains--top"><div><dt>yearly recurring revenue, starting from an idea</dt><dd>~$600K</dd></div><div><dt>gross margin</dt><dd>~80%</dd></div><div><dt>business clients I’ve taken from first demo to go-live at Callgear</dt><dd>100+</dd></div></dl>
+    <dl class="gains gains--top"><div><dt>yearly recurring revenue, starting from an idea</dt><dd>~$600K</dd></div><div><dt>gross margin</dt><dd>~80%</dd></div><div><dt>business clients I’ve taken from first demo to go-live</dt><dd>100+</dd></div></dl>
   </div>
 
   <section class="call" aria-labelledby="call-h">
     <div class="call__top">
-      <h2 id="call-h">One call, read instead of heard</h2>
+      <h2 id="call-h">What the AI picks up in one call</h2>
       <div class="call__pick" role="group" aria-label="Choose a call"></div>
     </div>
     <div class="call__stack">
@@ -77,16 +78,19 @@
 
   <section class="part">
     <h2>The pain</h2>
-    <div><p class="part__first">Clients checked calls by hand. The more calls they had, the smaller the share anyone could listen to.</p><p>Nothing told a manager in advance which recordings were worth their time. Problems often surfaced when it was too late to fix them.</p></div>
+    <div><p class="part__first">Every manager knows some calls go badly. They just can’t tell which ones.</p><p>Checking by hand means opening a few recordings and hoping they’re the right ones. Meanwhile, someone who was ready to buy gets a wrong answer, and the manager finds out when the deal is already gone.</p></div>
   </section>
 
   <section class="part">
     <h2>The product</h2>
-    <div><p class="part__first">Speech-to-text turns every call into text. A language model then reads it against what good looks like for that client.</p><ul><li><b>Business owners</b>Get an alert while a deal at risk can still be saved.</li><li><b>Sales leads</b>See which strong leads were handled badly, and pass them to someone else.</li><li><b>Quality teams</b>Get a script score for every operator, and jump straight to the moment that matters.</li><li><b>Marketing</b>Learns what people really call about, and whether paid leads were handled well.</li></ul></div>
+    <div><p class="part__first">The AI understands what each call was about: a question about price, a complaint, a customer ready to buy.</p><p>Speech-to-text writes the call down. A language model picks out the topics, checks the script and sums it all up in a few lines. Each client chooses the topics that matter to them.</p><ul><li><b>Business owners</b>Get an alert while a deal at risk can still be saved.</li><li><b>Sales managers</b>See which strong leads were handled badly, and pass them to someone else.</li><li><b>Quality teams</b>Get a script score for every operator, and jump straight to the moment that matters.</li><li><b>Marketing</b>Learns what people really call about, and whether paid leads were handled well.</li></ul></div>
   </section>
 
-  <div class="shots shots--wide" style="--n:1">
-    <figure data-shot="speech-analytics/01-call-review" data-alt="The call review screen, with tags and a script score for each call"><figcaption>Every call gets a summary, tags and a script score.</figcaption></figure>
+  <div class="shots shots--wide shots--calls">
+    <figure class="pan" data-shot="speech-analytics/01-call-review" data-alt="A list of calls. Each row has the employee, a summary, the recording, tags such as good lead or negative feedback, a script score and a comment"><figcaption>Every call gets a summary, tags and a script score.</figcaption></figure>
+    <figure data-shot="speech-analytics/02-player" data-alt="The call player, with the client’s and operator’s voices on separate lines and markers at key moments"><figcaption>Markers jump straight to the moment that matters.</figcaption></figure>
+    <figure data-shot="speech-analytics/03-transcript" data-alt="A call transcript, shown as a chat between the client and the operator"><figcaption>The full transcript, line by line.</figcaption></figure>
+    <figure data-shot="speech-analytics/04-summary" data-alt="An AI summary of a call about buying a house. It says the operator did not give full information"><figcaption>A summary that says what the operator missed.</figcaption></figure>
   </div>
 
   <section class="story" aria-labelledby="royal">
@@ -94,7 +98,7 @@
     <p class="story__who">Toyota’s official dealership in Almaty, Kazakhstan. A team of 12 answers every call, message and website lead.</p>
     <div class="part">
       <h3>The problem</h3>
-      <div><p class="part__first">Fewer than one call in five was being reviewed. Hiring someone just to listen was too expensive.</p><p>Ready-made tools garbled the audio or missed what mattered. So we built one in three months and ran a pilot with four managers and about 100 calls a day.</p></div>
+      <div><p class="part__first">Fewer than one call in five was being reviewed. Hiring someone just to listen was too expensive.</p><p>Ready-made tools garbled the audio or missed what mattered. So I delivered a custom one in three months and ran the pilot: four managers, about 100 calls a day.</p></div>
     </div>
     <div class="part">
       <h3>What it found</h3>
@@ -116,7 +120,7 @@
     </div>
     <div class="part">
       <h3>The first test failed</h3>
-      <div><p class="part__first">The tags didn’t fire. So we went through the calls one by one with the head of marketing and found out why.</p><ul class="fixes"><li><b>Every conversation was different</b>Operators had a few fixed points and no strict script. We split each complicated tag into several simple ones.</li><li><b>Patients said the operator’s lines</b>Sometimes the patient repeated the date and the doctor, and the operator just said yes. The AI didn’t count that as a booking.</li><li><b>Old bookings looked new</b>Someone calling to check a time set off the same tag. We used filters to leave those calls out.</li></ul></div>
+      <div><p class="part__first">The tags didn’t fire. So I went through the calls one by one with the head of marketing and found out why.</p><ul class="fixes"><li><b>Every conversation was different</b>Operators had a few fixed points and no strict script. I split each complicated tag into several simple ones.</li><li><b>Patients said the operator’s lines</b>Sometimes the patient repeated the date and the doctor, and the operator just said yes. The AI didn’t count that as a booking.</li><li><b>Old bookings looked new</b>Someone calling to check a time set off the same tag. I used filters to leave those calls out.</li></ul></div>
     </div>
     <div class="part">
       <h3>What seven days of calls showed</h3>
@@ -143,11 +147,6 @@
     </div>
   </section>
 
-  <div class="shots shots--wide" style="--n:2">
-    <figure data-shot="speech-analytics/02-transcript" data-alt="A transcript with the summary beside it"><figcaption>A summary first, the full transcript when you need it.</figcaption></figure>
-    <figure data-shot="speech-analytics/03-tags" data-alt="Tag settings and the calls they flagged"><figcaption>Clients set up their own tags.</figcaption></figure>
-  </div>
-
   <section class="part">
     <h2>My part</h2>
     <div><p class="part__first">I spotted the problem, proved the product in pilots and scaled it across EMEA.</p><ul><li><b>AI vendors and architecture</b>Chose every AI vendor on accuracy, cost, speed and reliability, and designed the API and system architecture.</li><li><b>Quality in production</b>Reviewed live calls with clients, traced wrong tags to their cause, tuned the prompts and tested every change before rollout.</li><li><b>The team</b>Led five people across backend, frontend, QA and design to a release every two weeks.</li><li><b>The business side</b>Owned pricing, licensing and go-to-market.</li></ul></div>
@@ -155,12 +154,12 @@
 
   <section class="part">
     <h2>In Dubai</h2>
-    <div><p class="part__first">Callgear also sells its AI call analysis to property agencies and developers, where one missed follow-up can cost a very large deal.</p><p>Results Callgear has published: lead conversion on off-plan properties up from 7% to 22%, and 12 deals saved, worth AED 184 million in revenue.</p></div>
+    <div><p class="part__first">Property agencies and developers use the product too. There, one missed follow-up can cost a very large deal.</p><p>Published results: lead conversion on off-plan properties up from 7% to 22%, and 12 deals saved, worth AED 184 million in revenue.</p></div>
   </section>
 
   <section class="part">
     <h2>Read more</h2>
-    <div><ul class="links"><li><a href="https://callgear.com/how-toyotas-top-dealer-center-boosted-call-quality-and-saved-deals-with-ai-call-assessment-from-callgear/" target="_blank" rel="noopener">The Royal Cars case study</a> on callgear.com</li><li><a href="https://www.uiscom.ru/blog/keys-rntskh-im-akad-b-v-petrovskogo/" target="_blank" rel="noopener">The Petrovsky Surgery Centre case study</a> on uiscom.ru, in Russian</li><li><a href="https://callgear.com/aica/" target="_blank" rel="noopener">The product page</a> on callgear.com</li></ul></div>
+    <div><ul class="links"><li><a href="https://callgear.com/how-toyotas-top-dealer-center-boosted-call-quality-and-saved-deals-with-ai-call-assessment-from-callgear/" target="_blank" rel="noopener">The Royal Cars case study</a></li><li><a href="https://www.uiscom.ru/blog/keys-rntskh-im-akad-b-v-petrovskogo/" target="_blank" rel="noopener">The Petrovsky Surgery Centre case study</a>, in Russian</li><li><a href="https://callgear.com/aica/" target="_blank" rel="noopener">The product page</a></li></ul></div>
   </section>
 
   <a class="next" href="voice-agents.html"><small>Next</small><span class="next__name" data-wave>Voice Agents</span></a>

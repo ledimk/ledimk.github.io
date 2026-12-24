@@ -42,15 +42,19 @@
   for (const row of document.querySelectorAll('[data-peek]')) {
     find(row.dataset.peek).then(img => {
       img.alt = '';
-      const show = e => {
+      const wide = img.naturalWidth > img.naturalHeight, name = row.querySelector('.row__name');
+      const aim = e => {                                   // wide pictures hang below the name, so they never cover it
         const h = peek.offsetHeight || 300;
-        ty = Math.min(innerHeight - h - 16, Math.max(16, e.clientY - h / 2));
+        const top = wide ? name.getBoundingClientRect().bottom + 6 : 16;
+        ty = Math.min(innerHeight - h - 16, Math.max(top, e.clientY - h / 2));
+      };
+      const show = e => {
         if (now !== row) {
           now = row; peek.replaceChildren(img);
-          peek.classList.toggle('is-wide', img.naturalWidth > img.naturalHeight);
-          if (!peek.classList.contains('on')) { y = ty; place(); }
-          peek.classList.add('on');
+          peek.classList.toggle('is-wide', wide);
         }
+        aim(e);
+        if (!peek.classList.contains('on')) { y = ty; place(); peek.classList.add('on'); }
         if (still) { y = ty; place(); }
         else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
       };
