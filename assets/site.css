@@ -367,6 +367,12 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .try button:hover::before { background: #fff; }
 .try button[aria-current] { font-weight: 600; }
 .try button[aria-current]::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23DCEB3F'/%3E%3Cpath d='M6 6c5.600 8 5.600 20 0 28M34 6c-5.600 8-5.600 20 0 28' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+/* Glammable: black and white like the app, with a map pin for a marker */
+.try--mono { --navy: #0A0A0A; background: #E8DFD9; }
+.try--mono ol { margin-top: clamp(18px, 2vw, 30px); }
+.try--mono button::before { width: 20px; height: 20px; margin: 3px; }
+.try--mono button[aria-current]::before { background: #0A0A0A; box-shadow: 0 0 0 3px #fff, 0 4px 10px #0005; }
+.try--mono .try__full:hover { background: #333; }
 .try__full { display: inline-block; margin-top: 22px; padding: 11px 20px; border-radius: 99px; background: var(--navy); color: #fff; text-decoration: none; }
 .try__full:hover { background: #243A73; }
 .try :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }

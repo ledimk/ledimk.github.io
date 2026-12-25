@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..800&family=Libre+Caslon+Display&family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=77e7e7d2">
+<link rel="stylesheet" href="../assets/site.css?v=f0e59138">
 </head>
 <body>
 <header class="wrap case-top">
@@ -36,13 +36,15 @@
     <dl class="gains gains--top gains--words"><div><dt>written with Claude, for the whole booking journey</dt><dd>1 prompt</dd></div><div><dt>given that same prompt: Lovable, v0 and Figma Make</dt><dd>3 tools</dd></div><div><dt>built the best version, so I took it further</dt><dd>Lovable</dd></div></dl>
   </div>
 
-  <div class="shots shots--phone" tabindex="0" role="group" aria-label="Screens" style="--n:5">
-    <figure data-shot="glammable/01-explore" data-alt="List of nearby beauty professionals"><figcaption>Who’s near, and who’s free today.</figcaption></figure>
-    <figure data-shot="glammable/02-profile" data-alt="A nail artist’s profile with services and prices"><figcaption>Work, prices and address on one page.</figcaption></figure>
-    <figure data-shot="glammable/03-time" data-alt="Choosing a day and time"><figcaption>Taken slots stay visible, crossed out.</figcaption></figure>
-    <figure data-shot="glammable/04-summary" data-alt="Booking summary with the total price"><figcaption>Everything to check before you confirm.</figcaption></figure>
-    <figure data-shot="glammable/05-booked" data-alt="Booking confirmation"><figcaption>Booked.</figcaption></figure>
-  </div>
+  <section class="try try--mono" aria-labelledby="try-h">
+    <div class="try__text">
+      <h2 id="try-h">Book a manicure</h2>
+      <p>This is the app itself, running here on sample data. Tap anything: nothing gets booked, sent or saved.</p>
+      <ol><li><button type="button" data-screen="find" aria-current="step">Find someone on the map</button></li><li><button type="button" data-screen="look">See their work and prices</button></li><li><button type="button" data-screen="time">Pick a time</button></li><li><button type="button" data-screen="confirm">Confirm the booking</button></li><li><button type="button" data-screen="manage">Change it or cancel it</button></li></ol>
+      <a class="try__full" href="../play/glammable/index.html">Open it full screen</a>
+    </div>
+    <div class="try__phone"><iframe src="../play/glammable/index.html?v=e25ca466" title="Glammable, the app to try" loading="lazy"></iframe></div>
+  </section>
   <p class="note">The app isn’t launched yet. The people, prices and reviews on these screens are sample data.</p>
 
   <section class="part">
@@ -85,10 +87,11 @@
     <div><p class="part__first">The app for professionals is designed and waiting to be built.</p><p>Online payment comes after that. For now, clients pay at the venue.</p></div>
   </section>
 
-  <a class="next" href="dog-walking.html"><small>Next</small><span class="next__name" data-wave>Dog walking</span></a>
+  <a class="next" href="speech-analytics.html"><small>Next</small><span class="next__name" data-wave>Speech Analytics</span></a>
   <div class="foot"><span>© 2026 Dmitrii Konstantinov</span><span>Built with Claude Code</span></div>
 </main>
 <script src="../assets/type.js?v=5be4c946"></script>
 <script src="../assets/shots.js?v=6fb97c47"></script>
+<script src="../assets/try.js?v=df72caf2"></script>
 </body>
 </html>

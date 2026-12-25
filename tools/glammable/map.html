@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>body{margin:0}#m{width:1300px;height:1700px}.maplibregl-canvas{filter:saturate(.55) brightness(1.02)}</style><div id=m></div><script>
+const map=new maplibregl.Map({container:'m',style:'https://tiles.openfreemap.org/styles/bright',center:[-0.1368,51.501],zoom:12,interactive:false,attributionControl:false,fadeDuration:0,preserveDrawingBuffer:true});
+map.on('idle',()=>{window.done=JSON.stringify([[-0.1318,51.5136],[-0.196,51.515],[-0.1384,51.4618]].map(p=>map.project(p)))});</script>
