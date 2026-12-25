@@ -1,6 +1,6 @@
 # Portfolio
 
-The source of [ledimk.github.io](https://ledimk.github.io/). Plain HTML, CSS and JavaScript, with nothing to build.
+The source of [techdima.github.io](https://techdima.github.io/). Plain HTML, CSS and JavaScript, with nothing to build.
 
 ## Add a screenshot
 
