@@ -354,7 +354,7 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .growth rect { fill: var(--blue); opacity: 0.1; }
 .growth__plot > span { position: absolute; bottom: calc(var(--y) / var(--t) * 100%); pointer-events: none; }
 .growth__tick { left: -32px; translate: 0 50%; font-size: var(--small); line-height: 1; color: var(--mute); font-variant-numeric: tabular-nums; }
-.growth__note { left: calc(var(--x) / 23 * 100%); padding-bottom: 6px; font: 620 var(--body)/1.25 var(--display); font-stretch: 100%; }
+.growth__note { left: calc(var(--x) / var(--n, 23) * 100%); padding-bottom: 6px; font: 620 var(--body)/1.25 var(--display); font-stretch: 100%; }
 .growth__note small { display: table; background: var(--paper); font: 400 var(--small)/1.4 var(--text); color: var(--mute); }
 .growth__end { right: 0; padding-bottom: 8px; font: 400 clamp(48px, 5vw, 76px)/0.9 var(--figure); font-variant-numeric: lining-nums; }
 .growth__pin { position: absolute; left: calc(var(--at) * 100%); top: 0; bottom: 0; width: 1px; background: var(--mute); pointer-events: none; }
@@ -365,6 +365,64 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .growth__tip span { font-size: var(--small); line-height: 1.3; }
 .growth :is(.growth__pin, .growth__tip)[hidden] { display: none; }
 .growth__x { display: flex; justify-content: space-between; margin: 9px 0 0 32px; font-size: var(--small); color: var(--mute); }
+
+/* ── Glamy: whole phones, pictures inside a section, a strip of steps, and bars ── */
+.shots--device :is(img, .slot) { border-radius: 0; box-shadow: none; }      /* the phones are cut out, corners and all */
+.shots--device img { filter: drop-shadow(0 24px 26px rgb(18 21 28 / 0.3)); }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(14px, 1.8vw, 28px); align-items: start; margin-top: clamp(28px, 3vw, 44px); }
+.duo figure { margin: 0; }
+.duo img { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.2vw, 18px); box-shadow: 0 0 0 1px rgb(18 21 28 / 0.07); }
+.duo figcaption { margin-top: 10px; font-size: var(--small); color: var(--mute); text-wrap: balance; }
+.duo--pivot { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: end; }
+.duo .ink img { border-radius: 0; box-shadow: none; mix-blend-mode: multiply; }
+.duo .disc img { border-radius: 50%; box-shadow: none; }
+.duo .disc figcaption { text-align: center; }
+.shots.flow { background: #1A1A1A; color: #CFCFD4; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #55555c transparent; padding: clamp(18px, 2.2vw, 34px) clamp(8px, 1.2vw, 18px) clamp(22px, 2.6vw, 38px); }
+.flow figure { min-width: 1240px; }
+.flow img { display: block; width: 100%; height: auto; }
+.flow ol { display: grid; grid-template-columns: repeat(6, 14.46%) minmax(0, 1fr); margin: 14px 0 0 0.94%; padding: 0; list-style: none; font-size: var(--small); line-height: 1.4; }
+.flow li { padding-right: 16%; text-wrap: balance; }
+.growth__bars { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: clamp(2px, 0.36vw, 5px); }
+.growth__bars i { flex: 1; height: calc(var(--v) / var(--t) * 100%); border-radius: 4px 4px 0 0; background: #B4B6B9; transition: opacity 0.15s; }
+.growth__bars .now { background: var(--blue); }
+.growth__bars.pick i:not(.on) { opacity: 0.38; }
+.growth--bars .growth__plot { margin-left: 44px; }
+.growth--bars .growth__x { margin-left: 44px; }
+.growth--bars .growth__tick { left: -44px; }
+.growth__plot > .growth__mark { right: calc(100% - var(--x) / var(--n) * 100%); top: 0; bottom: 0; padding: 0 12px 0 0; border-right: 1.5px solid var(--ink); text-align: right; font: 620 var(--body)/1.25 var(--display); font-stretch: 100%; }
+.growth__mark > span { display: block; width: fit-content; margin-left: auto; padding-left: 10px; background: var(--paper); }
+.growth__mark small { display: block; font: 400 var(--small)/1.4 var(--text); color: var(--mute); }
+.growth__dip { left: calc(var(--x) / var(--n) * 100% + 2px); font-size: var(--small); line-height: 1.2; color: var(--mute); }
+
+/* ── Glamy: the wall plan, as a photo and redrawn ── */
+.beside { display: grid; grid-template-columns: minmax(0, 34em) minmax(200px, 330px); gap: 28px clamp(24px, 3vw, 48px); justify-content: space-between; align-items: start; }
+.pinned { margin: 0; }
+.pinned img { display: block; width: 100%; height: auto; border-radius: 3px; rotate: 1.6deg; box-shadow: 0 1px 2px rgb(18 21 28 / 0.2), 0 22px 36px -18px rgb(18 21 28 / 0.45); }
+.pinned figcaption { margin-top: 18px; font-size: var(--small); color: var(--mute); }
+.plan { position: relative; margin: clamp(34px, 3.6vw, 54px) 0 0; }
+.plan figcaption { font-size: var(--small); color: var(--mute); text-wrap: balance; }
+.plan__x { display: grid; grid-template-columns: repeat(4, minmax(0, 7fr)) minmax(0, 3fr); margin-top: 16px; font-size: var(--small); line-height: 1.2; color: var(--mute); white-space: nowrap; }
+.plan__x span { padding: 0 0 8px 6px; border-left: 1px solid var(--line); }
+.plan__plot { position: relative; padding-bottom: 4px; border-bottom: 1px solid var(--line); --day: calc(100% / 31); touch-action: pan-y;
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 31 * 7)); }
+.plan__app { position: relative; padding-block: 8px 12px; --bar: var(--blue); }
+.plan__app + .plan__app { border-top: 1px solid var(--line); --bar: #6C727D; }
+.plan__app h3 { position: absolute; left: 12px; bottom: 16px; padding-right: 8px; background: var(--paper); font: 640 var(--body)/1.25 var(--display); font-stretch: 100%; }
+.plan__app h3 small { display: block; font: 400 var(--small)/1.4 var(--text); color: var(--mute); }
+.part .plan ul { max-width: none; margin: 0; border: 0; }
+.part .plan li { position: relative; height: clamp(9px, 0.86vw, 12px); padding: 0; border: 0; }
+.plan li::before { content: ""; position: absolute; left: calc(var(--d) / 31 * 100% + 1px); width: calc(var(--n) / 31 * 100% - 2px); top: 1px; bottom: 1px; border-radius: 4px; background: var(--bar); transition: opacity 0.15s; }
+.plan__plot.pick li:not(.on)::before { opacity: 0.32; }
+.plan li :is(span, small) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.plan li[data-name] span { width: auto; height: auto; overflow: visible; clip-path: none; top: 50%; translate: 0 -52%; padding-inline: 7px; font-size: var(--small); line-height: 1.1; }
+.plan li[data-name="r"] span { left: calc((var(--d) + var(--n)) / 31 * 100%); }
+.plan li[data-name="l"] span { right: calc((31 - var(--d)) / 31 * 100%); }
+.part .plan__app--android li { height: 30px; }
+.plan__app--android li::before { background: none; border: 1.5px dashed var(--bar); border-radius: 8px; }
+.plan li[data-name="in"] span { left: calc(var(--d) / 31 * 100%); padding-left: 14px; }
+.plan__app--android li[data-name] small { position: static; display: inline-block; width: auto; height: auto; overflow: visible; clip-path: none; margin: 7px 0 0 calc(1 / 31 * 100% + 7.4em); font-size: var(--small); line-height: 1.1; color: var(--mute); }
+.plan .growth__tip { left: var(--tx); top: var(--ty); translate: 0 calc(-100% - 10px); z-index: 1; width: max-content; max-width: min(100%, 24em); white-space: normal; }
+.plan .growth__tip[hidden] { display: none; }
 
 /* ── Small screens ── */
 @media (max-aspect-ratio: 6/7) { .hero { max-height: calc(var(--top) + var(--side) - 8px); } }
@@ -416,7 +474,14 @@ a.chip:hover { background: #fff; color: var(--ink); }
   .shots--phone { justify-content: start; grid-auto-columns: min(62vw, 270px); }
   .shots--flush.shots--phone { grid-auto-columns: min(70vw, 310px); }
   .votes { grid-template-columns: minmax(0, 1fr); }
+  .growth__dip { display: none; }
+  .beside { grid-template-columns: minmax(0, 1fr); }
+  .pinned { width: min(78%, 330px); margin: 8px 0 0 6px; }
+  .plan__x span:nth-child(even) { visibility: hidden; }
+  .plan__x span:last-child { justify-self: end; border: 0; }
+  .growth__plot > .growth__mark { padding-right: 8px; }
 }
+@media (max-width: 380px) { .plan__app h3 { max-width: 7em; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }

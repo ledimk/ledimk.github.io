@@ -9,9 +9,11 @@
   const showSlots = local && !/[?&]live\b/.test(location.search);   // add ?live to see what visitors see
   const TYPES = ['webp', 'png', 'jpg', 'jpeg'];
 
-  const find = path => TYPES.reduce((p, ext) => p.catch(() => new Promise((ok, no) => {
+  const look = path => TYPES.reduce((p, ext) => p.catch(() => new Promise((ok, no) => {
     const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = root + path + '.' + ext;
   })), Promise.reject());
+  /* a dropped connection looks just like a missing file, so look twice before giving up */
+  const find = path => look(path).catch(() => new Promise(r => setTimeout(r, 700)).then(() => look(path)));
 
   /* case pages */
   const slots = [...document.querySelectorAll('[data-shot]')];
