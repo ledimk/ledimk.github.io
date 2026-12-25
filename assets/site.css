@@ -60,13 +60,13 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .hero-wrap { padding: var(--gutter); }
 .hero {
   --name-top: clamp(62px, 9.6svh, 92px);
-  --top: calc(var(--name-top) + min(8.2vw, 170px) - var(--side) * 0.06);
-  --side: min(clamp(500px, 96svh, 1000px), 112vw);          /* the square photo */
+  --top: calc(var(--name-top) + min(8.2vw, 170px) - var(--side) * 0.07);
+  --side: min(clamp(500px, 98svh, 1020px), 112vw);          /* the square photo */
   --mid: 0.395;                       /* where the wave runs, as a share of the photo's height: the middle of the head */
   --tall: 0.12;                       /* tallest bar beside the head, as a share of the slab's height */
   --line: calc(var(--top) + var(--side) * var(--mid));
   position: relative; isolation: isolate; overflow: hidden;
-  height: calc(100svh - 2 * var(--gutter)); min-height: 520px; max-height: min(1100px, calc(var(--top) + var(--side) * 0.84));   /* stop above the line where the photo crops the shoulders */
+  height: calc(100svh - 2 * var(--gutter)); min-height: 520px; max-height: min(1100px, calc(var(--top) + var(--side) * 0.825));   /* stop above the line where the photo crops the shoulders */
   border-radius: var(--round);
   background: radial-gradient(circle farthest-side at 50% 42%, #DDDAD7 4%, #B3AFAC 124%);
   touch-action: pan-y;
@@ -82,7 +82,7 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .hero__name .name-two { display: none; }
 .hero__photo {
   position: absolute; z-index: 1; left: 50%; top: var(--top); width: var(--side); height: var(--side); max-width: none;
-  margin-left: calc(var(--side) * -0.487);          /* the middle of the eyes */
+  margin-left: calc(var(--side) * -0.49);          /* the middle of the eyes */
   pointer-events: none;
 }
 .hero__glass { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
@@ -482,13 +482,14 @@ code i { font-style: normal; color: var(--blue); }
   .say--1 { background: rgba(244, 243, 241, 0.92); left: clamp(14px, 3vw, 32px); right: auto; top: auto; bottom: calc(clamp(14px, 3vw, 32px) + 3.1em); }
   .say--2 { right: clamp(14px, 3vw, 32px); left: auto; top: auto; bottom: clamp(14px, 3vw, 32px); }
 }
+@media (max-width: 800px) { .hero .chip--who { display: none; } .hero .bar { justify-content: flex-end; } }   /* no room for both it and the menu */
 @media (max-width: 600px) {
   .hero {
-    --name-top: 66px; --top: calc(66px + 34vw); --side: 122vw; --tall: 0.08;
+    --name-top: 66px; --top: calc(66px + 32vw); --side: 122vw; --tall: 0.08;
     height: calc(var(--top) + var(--side) - 8px); max-height: none; min-height: 0;
   }
-  .hero .chip--who { display: none; }
-  .hero .bar { justify-content: flex-end; }
+  .hero .bar nav { width: 100%; gap: 5px; }
+  .hero .bar nav .chip { flex: 1 1 auto; padding-inline: clamp(4px, 2.4vw, 14px); text-align: center; font-size: clamp(13px, 3.9vw, 15px); }   /* four across, down to the narrowest phone */
   .hero__name .name-one { display: none; }
   .hero__name .name-two { display: block; font-size: 20vw; }
   .say { font-size: clamp(15px, 4.2vw, 18px); }

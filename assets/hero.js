@@ -140,6 +140,7 @@
   function layout() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     const r = hero.getBoundingClientRect(), f = photo.getBoundingClientRect();
+    if (!r.width || !f.width) return;                    // a collapsed window has no size: keep the last one
     W = r.width; H = r.height;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -205,7 +206,7 @@
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  let raf = 0, last = 0, seen = true, ready = false;
+  let raf = 0, last = 0, checked = 0, seen = true, ready = false;
   function frame(now) {
     const dt = Math.min((now - last) / 1000, 0.033); last = now; clock += dt;
     voice += (voiceTo - voice) * Math.min(1, dt * 6);
@@ -216,6 +217,7 @@
       heights[i] = Math.max(radius, heights[i] + speed[i] * dt);
     }
     draw();
+    if (now - checked > 1000) check();
     const quiet = look.rest === 0 && voice + voiceTo + hand.on + hand.to < 0.004 && Math.abs(shiftTo - shift) < 0.05;   // nothing to see: stop drawing
     raf = seen && !quiet && !document.hidden ? requestAnimationFrame(frame) : 0;
   }
@@ -226,7 +228,7 @@
   /* Safari on iPhone can say the photo is decoded a moment before it can be used. Handing it over
      then draws a black square. So hand it over, look at what was really drawn, and try again if it is
      not the portrait. Until it is, the plain photo stays on the page. */
-  const texture = gl.createTexture();
+  let texture = null;
   function drawn(x, y) {                                 // the pixel at a point of the photo, from 0 to 1
     const p = new Uint8Array(4), px = v => Math.round(v * dpr);
     gl.readPixels(px(box[0] + box[2] * x), canvas.height - px(box[1] + box[2] * y), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, p);
@@ -235,6 +237,7 @@
   function takePhoto() {
     while (gl.getError() && !gl.isContextLost());        // forget older errors
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    if (!gl.isTexture(texture)) texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, photo);
     if (gl.getError()) return false;
@@ -247,14 +250,31 @@
     const face = drawn(0.487, 0.3), wall = drawn(0.14, 0.12);   // the forehead, and the empty corner beside the hair
     return !gl.getError() && face[3] > 250 && face[0] > 60 && wall[3] < 5;
   }
+  let gaveUp = false;
   function start(tries) {
+    gaveUp = false;
     if (gl.isContextLost()) return;
-    if (!takePhoto()) { if (tries < 24) setTimeout(start, 60 + tries * 30, tries + 1); return; }
+    if (!takePhoto()) { if (tries < 24) setTimeout(start, 60 + tries * 30, tries + 1); else gaveUp = true; return; }
     hero.classList.add('glass-on');
     ready = true;
     if (still) pose(); else wake();
-    addEventListener('resize', () => { if (ready) { layout(); still ? pose() : draw(); } });
   }
+  /* Never leave the card without the person. Call this straight after draw(): if the portrait is not in
+     the picture, begin again from the photo, and if that fails too, show the plain photo. */
+  function check() {
+    checked = performance.now();
+    if (!ready || gl.isContextLost()) return;
+    const face = drawn(0.487, 0.3);
+    if (face[3] > 250 && face[0] > 60) return;           // neither see-through nor black
+    shift = shiftTo = 0; speed.fill(0);
+    ready = false;
+    if (!takePhoto()) hero.classList.remove('glass-on');
+    start(0);
+  }
+  addEventListener('resize', () => {
+    if (ready) { layout(); still ? pose() : draw(); check(); }
+    else if (gaveUp) start(0);
+  });
   photo.decode().then(() => start(0)).catch(() => {});
   canvas.addEventListener('webglcontextlost', () => {    // phones take the graphics back from pages in the background
     ready = false; cancelAnimationFrame(raf); raf = 0; hero.classList.remove('glass-on');
@@ -277,6 +297,7 @@
 
   const point = e => {
     const r = hero.getBoundingClientRect();
+    if (!r.width || !W) return;                          // nothing to divide by while the window is collapsed
     hand.x = e.clientX - r.left; hand.to = 1;
     shiftTo = (0.5 - hand.x / W) * 18;                    // the head slides behind the glass
     for (const n of names) if (n.wave) n.wave.to(e.clientX);
@@ -294,5 +315,5 @@
     if (seen) { wake(); names.forEach(n => n.wave && n.wave.swell()); }
     else names.forEach(n => n.wave && n.wave.rest());
   }).observe(hero);
-  document.addEventListener('visibilitychange', wake);
+  document.addEventListener('visibilitychange', () => { if (ready && !document.hidden) { draw(); check(); } wake(); });
 })();
