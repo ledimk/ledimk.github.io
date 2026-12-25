@@ -344,6 +344,16 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .stars i { font-style: normal; color: #C6C7C6; }
 .votes > :last-child .stars { color: var(--blue); }
 
+/* ── BIA: the same change, before and after ── */
+.swap ol { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.swap li { display: flex; gap: 0.8em; align-items: baseline; border: 0; border-top: 1px solid var(--line); counter-increment: step; }
+.swap li::before { content: counter(step); flex: none; width: 0.7em; font: 660 var(--body)/1.35 var(--display); color: var(--mute); }
+.swap > :last-child li::before { color: var(--blue); }
+.keep { display: inline-block; white-space: nowrap; }
+.stores ul { margin-top: 0; }
+.app { margin: 18px 0 0; }
+.app img { display: block; width: clamp(72px, 7vw, 104px); height: auto; border-radius: 25%; }
+
 .growth { margin: clamp(30px, 3.2vw, 48px) 0 0; }
 .growth figcaption { font-size: var(--small); color: var(--mute); text-wrap: balance; }
 .growth__plot { position: relative; height: clamp(270px, 29vw, 410px); margin: 6px 0 0 32px; touch-action: pan-y; --t: 6.4; }
