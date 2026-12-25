@@ -149,11 +149,14 @@ a.chip:hover { background: #fff; color: var(--ink); }
 
 /* ── About ── */
 .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 44px clamp(32px, 6vw, 108px); align-items: start; }
-.about__text p { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.45; max-width: 30em; }
-.about__text p + p { margin-top: 0.85em; }
+.about__say { margin-block: clamp(6px, 1vw, 16px) clamp(34px, 4.4vw, 70px); font: 720 clamp(38px, 5.4vw, 88px)/1 var(--display); font-stretch: 68%; text-wrap: balance; }
+.about__text h3 { font: 680 clamp(20px, 1.7vw, 25px)/1.25 var(--display); font-stretch: 104%; }
+.about__text p { margin-top: 0.35em; font-size: clamp(18px, 1.4vw, 21px); max-width: 32em; text-wrap: pretty; }
+.about__text p + h3 { margin-top: clamp(24px, 2.3vw, 36px); }
+.about__facts .cv + .cv { margin-top: clamp(28px, 3vw, 46px); }
 .cv li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: baseline; padding-block: 11px 13px; border-bottom: 1px solid var(--line); }
 .cv b { font-size: var(--body); }
-.cv span { grid-column: 1; font-size: var(--small); color: var(--mute); }
+.cv li > span { grid-column: 1 / -1; font-size: var(--small); color: var(--mute); }
 
 /* ── Contact ── */
 .mail { display: block; width: 100%; font-family: var(--display); font-weight: 720; font-stretch: 68%; font-size: clamp(34px, 9vw, 120px); line-height: 1; text-decoration: none; transition: color 0.25s; }
