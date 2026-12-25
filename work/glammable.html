@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glammable, Dmitrii Konstantinov</title>
-<meta name="description" content="Glamy took a team of seven. In 2026 I rebuilt the idea on my own with Claude and Lovable: a London booking app with a real back end, in ten days.">
+<meta name="description" content="Glamy took a team of seven. In 2026 I rebuilt the idea on my own: one prompt, three AI tools, and a London booking app with a real back end.">
 <link rel="canonical" href="https://techdima.github.io/work/glammable.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://techdima.github.io/work/glammable.html">
 <meta property="og:title" content="Glammable, Dmitrii Konstantinov">
-<meta property="og:description" content="Glamy took a team of seven. In 2026 I rebuilt the idea on my own with Claude and Lovable: a London booking app with a real back end, in ten days.">
+<meta property="og:description" content="Glamy took a team of seven. In 2026 I rebuilt the idea on my own: one prompt, three AI tools, and a London booking app with a real back end.">
 <meta property="og:image" content="https://techdima.github.io/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,16 +31,17 @@
 <main class="wrap">
   <div class="case-h">
     <h1><span class="line">Last time, seven people.</span> <span class="line">This time, just me.</span></h1>
-    <p class="case-lead">At Glamy I led a team of seven who built apps for booking beauty appointments. In 2026 I wanted to see how far I could take the same idea alone, with AI. The result is Glammable: a booking app for London, and the back end behind it.</p>
+    <p class="case-lead">At Glamy I led a team of seven who built apps for booking beauty appointments. In 2026 I wanted to see how far I could take the same idea alone, with AI. The result is Glammable, a London booking app with a real front end, back end, database and user authentication.</p>
     <dl class="facts"><div><dt>Product</dt><dd>Glammable, a beauty booking marketplace</dd></div><div><dt>Team</dt><dd>Me, Claude and Lovable</dd></div><div><dt>Built with</dt><dd>React Native, Supabase</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
-    <dl class="gains gains--top"><div><dt>from the first prompt to a prototype I could click through</dt><dd>13 min</dd></div><div><dt>from that prompt to a booking from my iPhone, saved in a real database</dt><dd>10 days</dd></div><div><dt>prototyping tools tried, and one combination I loved</dt><dd>5</dd></div></dl>
+    <dl class="gains gains--top gains--words"><div><dt>written with Claude, for the whole booking journey</dt><dd>1 prompt</dd></div><div><dt>given that same prompt: Lovable, v0 and Figma Make</dt><dd>3 tools</dd></div><div><dt>built the best version, so I took it further</dt><dd>Lovable</dd></div></dl>
   </div>
 
-  <div class="shots shots--phone" tabindex="0" role="group" aria-label="Screens" style="--n:4">
+  <div class="shots shots--phone" tabindex="0" role="group" aria-label="Screens" style="--n:5">
     <figure data-shot="glammable/01-explore" data-alt="List of nearby beauty professionals"><figcaption>Who’s near, and who’s free today.</figcaption></figure>
     <figure data-shot="glammable/02-profile" data-alt="A nail artist’s profile with services and prices"><figcaption>Work, prices and address on one page.</figcaption></figure>
     <figure data-shot="glammable/03-time" data-alt="Choosing a day and time"><figcaption>Taken slots stay visible, crossed out.</figcaption></figure>
     <figure data-shot="glammable/04-summary" data-alt="Booking summary with the total price"><figcaption>Everything to check before you confirm.</figcaption></figure>
+    <figure data-shot="glammable/05-booked" data-alt="Booking confirmation"><figcaption>Booked.</figcaption></figure>
   </div>
   <p class="note">The app isn’t launched yet. The people, prices and reviews on these screens are sample data.</p>
 
@@ -54,22 +55,23 @@
   </section>
 
   <section class="part">
-    <h2>Five tools</h2>
-    <div><p class="part__first">I tried Lovable, v0, Vercel, Figma Make and Claude Design. The combination I loved was Claude with Lovable.</p><p>I briefed them the way I’d brief a team: what’s in, what’s out and what not to touch.</p>
-      <ul><li><b>Lovable, to see the idea</b>One prompt described the whole journey, from the map to the confirmation. It came back clickable.</li><li><b>Claude, to make it real</b>The native app, the database and the tests.</li></ul></div>
+    <h2>One prompt, three tools</h2>
+    <div><p class="part__first">I gave three tools the same prompt. All three hit the same problem, and that showed me how each one works.</p><p>I wrote the prompt with Claude. It described the whole journey, from finding someone on the map to the confirmation, and what to leave out: no back end, no <span class="keep">sign-in</span>, no payments yet. It also named a map that turned out to need an API key, a kind of password for using another company’s service.</p>
+      <ul><li><b>Lovable</b>An app builder you talk to. It spotted the problem before it started and found a free map with the same calm look. This is the version I kept.</li><li><b>v0</b>Vercel’s app builder. It saw the error, switched to a free map and told me why. A good answer, but Lovable’s app looked more finished.</li><li><b>Figma Make</b>Figma’s tool for turning a prompt into a prototype. It didn’t look for another map, so “API key required” is printed right across this one. It also made up a brand and a slogan I hadn’t asked for.</li></ul></div>
   </section>
 
-  <section class="part">
-    <h2>Ten days</h2>
-    <div><p class="part__first">From an idea I could click to an app I could book with.</p>
-      <ul><li><b>22 October</b>The first prompt, and a clickable prototype 13 minutes later.</li><li><b>23 October</b>A native app, running on my iPhone.</li><li><b>29 October</b>A black and white design, so the only colour is in the photos. People choose a nail artist by their work.</li><li><b>1 November</b>The system design, then the back end. By 1:50 in the morning, a booking from my iPhone was in the database.</li></ul></div>
-  </section>
-
-  <div class="shots shots--phone" tabindex="0" role="group" aria-label="The prototype and the app" style="--n:2;--tint:#161616;--cap:#CFCFD4">
-    <figure data-shot="glammable/00-lovable-map" data-alt="The Lovable prototype: a map of London with black pins, a search bar and filters for hair, nails, brows and massage"><figcaption>The prototype in Lovable: find someone on the map</figcaption></figure>
-    <figure data-shot="glammable/05-booked" data-alt="Booking confirmation"><figcaption>The app I built with Claude: booked</figcaption></figure>
+  <div class="shots shots--phone" tabindex="0" role="group" aria-label="The same prompt in three tools" style="--n:3;--ar:738/1225;--tint:#161616;--cap:#CFCFD4">
+    <figure data-shot="glammable/06-map-lovable" data-alt="Lovable’s version: a clear map of London with black pins, a search bar and filters"><figcaption>Lovable, after my feedback</figcaption></figure>
+    <figure data-shot="glammable/07-map-v0" data-alt="v0’s version: a grey map of London with terracotta pins, a search bar and filters"><figcaption>v0, same prompt</figcaption></figure>
+    <figure data-shot="glammable/08-map-figma-make" data-alt="Figma Make’s version: a brand called Bloom, a slogan, and an empty map with the words API key required printed across it"><figcaption>Figma Make, same prompt</figcaption></figure>
   </div>
   <p class="note">Map data © OpenStreetMap contributors.</p>
+
+  <section class="part">
+    <h2>Claude with Lovable</h2>
+    <div><p class="part__first">This is the combination I loved. Claude writes the brief, Lovable builds it, and I decide what to change.</p>
+      <ul><li><b>The map</b>The first one was too noisy, the next one too grey. Now the colours are soft and the black pins stand out.</li><li><b>The colours</b>Black and white screens, so the photos stand out. People choose a nail artist by their work.</li><li><b>The motion</b>The card jumped every time you tapped a pin. I asked for fewer, quieter animations.</li><li><b>The real app</b>With the prototype as the reference, I built the native app, the database and the tests with Claude.</li></ul></div>
+  </section>
 
   <section class="part">
     <h2>A real back end</h2>

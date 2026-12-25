@@ -221,6 +221,7 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .next:hover .next__name { color: var(--blue); }
 
 /* ── Speech Analytics: a call you can read ── */
+.gains--words dd { margin-bottom: 18px; }      /* words have letters that hang below the line */
 .gains--top { margin-top: clamp(32px, 4vw, 60px); padding-top: clamp(22px, 2.4vw, 34px); border-top: 1px solid var(--line); }
 .call { margin-top: clamp(36px, 4.4vw, 68px); padding: clamp(20px, 3vw, 46px); border-radius: var(--round); background: radial-gradient(circle farthest-side at 50% 30%, #E4E2DF 4%, #CFCCC9 130%); }
 .call__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
@@ -540,7 +541,6 @@ code i { font-style: normal; color: var(--blue); }
   .row { grid-template: "name" auto "what" auto "num" auto "label" auto / minmax(0, 1fr); row-gap: 8px; }
   .row__name { font-size: clamp(46px, 14.4vw, 84px); }
   .row__num { font-size: clamp(68px, 20vw, 130px); margin-top: 26px; }
-  .row__num--tail { margin-bottom: 12px; }      /* room for a letter that hangs below the line */
   .row__what, .row__label { max-width: none; }
   .more li { grid-template-columns: minmax(0, 1fr); }
   .more small { text-align: left; }
