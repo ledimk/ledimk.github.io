@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dog walking service, clickable prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a cheerful pet brand that still tells you the time
+   IDEA a tennis ball marks everything that moves: the walk, the walking days, the application
+   PICTURE cut-out dogs and walkers standing on flat colour, full bleed, no boxes
+   COLOUR sky, sun, coral, grass, ball yellow; navy for all words and buttons
+   TYPE Gabarito, big and heavy for names and times
+   LAYOUT colour block on top, white below, bands that touch the screen edge */
+:root{color-scheme:light;--sky:#A6DBF8;--grass:#4DAE62;--grass2:#3F9A55;--ball:#DCEB3F;--navy:#15264F;--sun:#FFD24A;--sun2:#FFE386;--coral:#FF8E76;--soft:#51608A;--pale:#DDEFF9;--mist:#EDF3F7;--ok:#2F8A46;--p:24px;--top:34px;
+--b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23DCEB3F'/%3E%3Cpath d='M36.5 29.5A19 19 0 0 1 8 34.8A19 19 0 0 0 36.5 29.5Z' fill='%23B9CB22'/%3E%3Cpath d='M6 6.5c5.6 8 5.6 19 0 27M34 6.5c-5.6 8-5.6 19 0 27' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+--b0:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23DFE8EE'/%3E%3Cpath d='M6 6.5c5.6 8 5.6 19 0 27M34 6.5c-5.6 8-5.6 19 0 27' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.500 4.500L19 7.500' fill='none' stroke='%232F8A46' stroke-width='3.200' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--pale);color:var(--navy);font:500 18px/1.45 Gabarito,'Arial Rounded MT Bold',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+img{max-width:100%;display:block}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{--gap:max(24px,calc((100svh - 864px)/2));min-height:100%;display:flex;gap:52px;align-items:flex-start;justify-content:center;padding:var(--gap) 24px 24px}
+.device{width:410px;height:min(864px,calc(100svh - 48px));min-height:600px;border-radius:52px;border:10px solid var(--navy);background:#fff;overflow:hidden;position:sticky;top:var(--gap);flex:none}
+.app{position:absolute;inset:0;overflow:hidden;overflow:clip;container-type:size}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;opacity:0;visibility:hidden;transform:translateX(14px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.scr.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pbar{display:none}
+/* type */
+h1{font-size:46px;line-height:.98;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+h1.xl{font-size:64px;letter-spacing:-.03em;margin-top:10px}
+h2{font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.2;font-weight:800}
+.soft{color:var(--soft)}
+.sm{font-size:16px;line-height:1.4}
+.fine{font-size:15px;line-height:1.4;color:var(--soft)}
+.nw{white-space:nowrap}
+/* colours */
+.c-sky{background:var(--sky)}.c-sun{background:var(--sun)}.c-coral,.pill.c-coral{background:var(--coral)}.c-grass{background:var(--grass)}.c-ball{background:var(--ball)}.c-navy{background:var(--navy);color:#fff}.c-pale{background:var(--pale)}
+/* blocks */
+.pad{padding:26px var(--p) 0}
+.end{padding-bottom:30px}
+.band{padding:24px var(--p);margin-top:28px}
+.band + .band{margin-top:0}
+.split{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.hero{position:relative;overflow:hidden;padding:calc(var(--top) + 14px) var(--p) 26px;flex:none}
+.hero>*{position:relative;z-index:1}
+.hero .cut{position:absolute;z-index:0;max-width:none;left:50%;bottom:-2px}
+.hero.tall{height:clamp(350px,56cqh,540px)}
+.hero.mid{height:clamp(366px,55cqh,490px)}
+.hero.hills:before{content:"";position:absolute;z-index:0;inset:auto 0 0;height:34%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 190' preserveAspectRatio='none'%3E%3Cpath d='M0 58C90 0 210 -6 390 48V190H0Z' fill='%234DAE62'/%3E%3Cpath d='M0 128C120 86 260 98 390 138V190H0Z' fill='%233F9A55'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.hero.disc:before{content:"";position:absolute;z-index:0;right:-22px;bottom:-70px;width:350px;height:350px;border-radius:50%;background:var(--sun2)}
+.hero.disc.c-sky:before{background:#C6E9FC}.hero.disc.c-coral:before{background:#FFAC99}
+.hero p{margin-top:10px;font-size:18px;line-height:1.35}
+.hero .topbar{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin:0 -4px 12px}
+.max-stand{height:calc((100% - var(--top) - 158px)*1.166);transform:translateX(-41%)}
+.hero .max-face,.hero .person{left:auto;right:0;transform:scaleX(-1)}
+/* --t is where the title ends; the picture fills the rest and is cropped at the chest */
+.hero .max-face{height:calc((100% - var(--top) - var(--t,156px))*1.26);bottom:calc((100% - var(--top) - var(--t,156px))*-.2)}
+.hero .person{height:calc((100% - var(--top) - var(--t,130px))*1.2);bottom:calc((100% - var(--top) - var(--t,130px))*-.18)}
+.hero .person.asis{transform:none}
+.flip{transform:scaleX(-1)!important;left:auto!important;right:0!important}
+.rb{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.switch{display:flex;gap:20px;margin-bottom:4px}
+.switch button{font-size:20px;font-weight:500;min-height:44px}
+.switch button.on{font-weight:800}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;border-radius:28px;padding:8px 20px;background:var(--navy);color:#fff;font-size:18px;font-weight:700;line-height:1.2;transition:transform .12s}
+.btn:active,.rb:active,.pill:active{transform:scale(.97)}
+.btn.pale{background:var(--pale);color:var(--navy)}
+.btn.coral{background:var(--coral);color:var(--navy)}
+.btn.dash{background:none;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy);margin-top:22px}
+.btn[disabled]{background:#E6ECF1;color:#5A678A;cursor:default}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:22px;padding:0 18px;background:var(--pale);font-size:17px;font-weight:700;white-space:nowrap;flex:none}
+.pill .ic{width:18px;height:18px}
+.pill.on{background:var(--navy);color:#fff}
+.pill.help{background:var(--coral)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.link{font-weight:700;font-size:17px;min-height:44px;min-width:44px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cta{flex:none;padding:12px var(--p) 16px;background:#fff}
+.cta p{font-size:15px;color:var(--soft);text-align:center;margin-top:8px;line-height:1.35}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-top:1px solid var(--pale);padding:6px 10px max(8px,env(safe-area-inset-bottom,0px))}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;font-size:14px;color:var(--soft)}
+.tab .ic{width:25px;height:25px;stroke-width:1.8}
+.tab.on{color:var(--navy);font-weight:700}
+.tab.on .ic{stroke-width:2.300}
+/* the ball */
+.rail{display:block;position:relative;height:14px;border-radius:7px;background:var(--pale);margin:16px 0 21px}
+.rail i{display:block;position:relative;height:100%;border-radius:7px;background:var(--grass)}
+.rail i:after{content:"";position:absolute;right:-22px;top:-15px;width:44px;height:44px;background:var(--b)}
+.c-grass .rail{background:var(--grass2)}.c-grass .rail i{background:var(--navy)}
+.c-navy .rail{background:#30457A}
+.scr.on .rail i{animation:roll 1s cubic-bezier(.2,.8,.3,1)}
+.scr.on .rail i:after{animation:spin 1s cubic-bezier(.2,.8,.3,1)}
+@keyframes roll{from{width:6%}}
+@keyframes spin{from{transform:rotate(-540deg)}}
+.ends{display:flex;justify-content:space-between;font-size:16px;color:var(--soft)}
+.week{display:flex;justify-content:space-between;gap:4px}
+.day{width:44px;height:44px;border-radius:50%;background:var(--mist);color:var(--soft);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;flex:none}
+.day.on{background:var(--b);color:var(--navy);font-weight:800}
+.c-sun .day:not(.on),.c-sky .day:not(.on){background:rgba(255,255,255,.55);color:#35527F}
+button.day.on{animation:pop .22s ease}
+@keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.12)}}
+/* cells and rows */
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cells>div{padding:13px 6px 15px 20px}
+.cells>div:first-child{padding-left:var(--p)}
+.cells b{display:block;font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.cells span{display:block;font-size:16px;font-weight:600;line-height:1.25}
+.cells.n b{font-size:30px;line-height:1.2}
+.cells.two{grid-template-columns:1fr 1fr}
+.line{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:10px 0;text-align:left;border-top:2px solid var(--mist)}
+.line:first-child{border-top:0}
+.line>span{flex:1}
+.line b{display:block;font-size:19px;font-weight:700;line-height:1.25}
+.line span span{font-size:16px;color:var(--soft)}
+.line .ic{color:var(--navy)}
+.line .km{flex:none;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.line.off b{text-decoration:line-through;text-decoration-thickness:2px;color:var(--soft)}
+.checks{list-style:none}
+.checks li{display:flex;gap:12px;align-items:flex-start;padding:5px 0;line-height:1.35}
+.checks li:before{content:"";width:24px;height:24px;flex:none;background:var(--tick) center/24px no-repeat}
+.checks li.todo{color:var(--soft)}
+.checks li.todo:before{background:none;box-shadow:inset 0 0 0 2.500px #AFC0D6;border-radius:50%;width:18px;height:18px;margin:3px}
+.checks.sm li{padding:3px 0;font-size:17px}
+/* bands you can tap */
+.tapb{position:relative;display:block;width:100%;text-align:left;overflow:hidden;padding:20px 40% 20px var(--p);min-height:158px;transition:filter .15s}
+.tapb:active{filter:brightness(.95)}
+.tapb>*{position:relative;z-index:1}
+.tapb .cut{position:absolute;z-index:0;max-width:none;right:0;bottom:-1px;height:156px}
+.tapb .nm{display:block;font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.tapb .nm small{font-size:16px;font-weight:600;letter-spacing:0;white-space:nowrap}
+.tapb b{font-weight:800}
+.tapb span{display:block;font-size:17px;line-height:1.35}
+.tapb .big{font-size:21px;font-weight:800;margin:3px 0}
+.tapb .chev{position:absolute;right:20px;top:50%;margin-top:-11px}
+.tapb.sam .cut,.tapb .cut.mir{transform:scaleX(-1)}
+.tapb.slim{min-height:0;padding:20px 64px 20px var(--p)}
+.flag{display:inline-flex!important;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:15px;padding:3px 12px 3px 9px;font-size:16px!important;font-weight:700;margin-top:8px;white-space:nowrap}
+.flag .ic{width:17px;height:17px}
+.callband{position:relative;min-height:138px;overflow:hidden;display:flex;align-items:center}
+.callband .who{position:absolute;inset:0;width:100%;text-align:left;padding:0 88px 0 154px;display:flex;flex-direction:column;justify-content:center;font-size:17px;line-height:1.35}
+.callband .who:focus-visible{outline-offset:-5px}
+.callband .who b{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.callband .who img{position:absolute;left:0;bottom:0;height:134px;max-width:none}
+.callband .rb{position:absolute;right:var(--p);top:50%;margin-top:-24px}
+/* photos */
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.photos.two{grid-template-columns:1fr 1fr}
+.photos button{position:relative;overflow:hidden;display:block;height:150px;text-align:left}
+.photos.two button{height:auto}
+.photos .full{width:100%;aspect-ratio:1/1;object-fit:cover}
+.photos .cut{position:absolute;max-width:none;bottom:-1px;left:50%;height:124px;transform:translateX(-50%)}
+.photos span{position:absolute;z-index:1;left:12px;top:8px;font-size:15px;font-weight:700}
+.photos .cap{position:static;display:block;padding:9px 12px 11px var(--p);font-size:17px}
+.photos button + button .cap{padding-left:14px}
+.bigimg{width:100%;border-radius:20px;aspect-ratio:1/1;object-fit:cover;margin-bottom:12px}
+/* forms */
+.field{display:block;margin-top:18px}
+.field>span,.lab{display:block;font-size:17px;font-weight:700;margin-bottom:7px}
+.inp{width:100%;min-height:52px;border:2px solid var(--mist);border-radius:16px;background:var(--mist);padding:10px 14px;font-size:18px;font-weight:500;appearance:none;-webkit-appearance:none}
+.inp:focus{outline:0;border-color:var(--navy);background:#fff}
+select.inp{padding-right:36px;background:var(--mist) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%2315264F' stroke-width='2.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 12px center/18px no-repeat}
+textarea.inp{min-height:112px;resize:vertical;line-height:1.4;display:block}
+.sums{margin-top:12px;font-size:17px}
+.sums div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.money{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.02em}
+.money small{font-size:19px;letter-spacing:0;font-weight:700}
+.doc{display:flex;align-items:center;gap:12px;min-height:66px;border-top:2px solid var(--mist)}
+.doc>div{flex:1;line-height:1.3}
+.doc b{display:block;font-weight:700}
+.doc .ok{width:26px;height:26px;background:var(--tick) center/26px no-repeat}
+.doc .di,.doc .ok svg{display:none}
+/* steps: the ball sits on the step you are at */
+.steps{list-style:none;margin-top:4px}
+.steps li{position:relative;padding:0 0 26px 62px;min-height:66px;line-height:1.35}
+.steps li:before{content:"";position:absolute;left:18px;top:20px;bottom:-20px;width:8px;background:var(--mist)}
+.steps li:last-child:before{display:none}
+.steps li.done:before{background:var(--grass)}
+.steps li:after{content:"";position:absolute;left:9px;top:3px;width:26px;height:26px;border-radius:50%;background:var(--mist)}
+.steps li.done:after{background:#fff var(--tick) center/18px no-repeat;box-shadow:inset 0 0 0 4px var(--grass)}
+.steps li.now:after,.steps li.done:last-child:after{left:-1px;top:-7px;width:46px;height:46px;background:var(--b);box-shadow:none}
+.steps b{display:block;font-size:19px;font-weight:700}
+.steps li.now b{font-weight:800;font-size:21px}
+.steps small{font-size:16px;color:var(--soft)}
+.steps li.todo b{color:var(--soft);font-weight:600}
+.rate{display:flex;gap:6px;margin-top:10px}
+.rate button{width:50px;height:50px;background:var(--b0);transition:transform .15s}
+.rate button.on{background:var(--b)}
+.rate button:active{transform:scale(1.15)}
+.quote{position:relative;overflow:hidden;min-height:176px;padding:22px var(--p) 22px 172px}
+.quote img{position:absolute;left:0;bottom:-1px;height:166px;max-width:none}
+.quote p{font-size:18px;line-height:1.38}
+.quote b{display:block;font-weight:800;margin-bottom:4px}
+/* live walk */
+.livemap{flex:1 1 0;min-height:210px;position:relative;overflow:hidden;background:#FFE9A8}
+.livemap svg.city{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.livemap .rb{position:absolute;left:20px;top:calc(var(--top) + 6px)}
+.gps{background:#fff;border-radius:16px;padding:3px 13px 3px 10px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:7px}
+.livemap .gps{position:absolute;right:16px;bottom:14px}
+.gps:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ok)}
+.livepane{flex:none;padding:14px var(--p) 18px}
+.livepane h1{font-size:50px;line-height:1.05;white-space:nowrap}
+.certified{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.certified .ic{width:19px;height:19px;color:var(--ok);stroke-width:2.300}
+.hero .certified .ic{color:var(--navy)}
+.halo{transform-box:fill-box;transform-origin:center;animation:pulse 1.800s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.7);opacity:.5}100%{transform:scale(1.500);opacity:0}}
+/* walker, on a walk */
+.clock{font-size:92px;line-height:.95;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.logs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.log{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;min-height:88px;padding:10px 10px 10px var(--p);text-align:left;background:var(--mist);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transition:background .15s}
+.log:nth-child(even){padding-left:18px}
+.log:nth-child(2),.log:nth-child(3){background:#E3ECF3}
+.log>*{position:relative;z-index:1}
+.log .ic{width:28px;height:28px}
+.log b{display:block;font-size:22px;font-weight:800;line-height:1.1}
+.log small{display:block;font-size:15px;line-height:1.25}
+.log.on[data-log=pee]{background:var(--sun)}.log.on[data-log=poo]{background:var(--coral)}.log.on[data-log=water]{background:var(--sky)}.log.on[data-log=photo]{background:var(--ball)}
+.log:after{content:"";position:absolute;inset:0;background:rgba(21,38,79,.2);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.log.press:after{transform:scaleX(1);transition:transform .7s linear}
+.hold{position:relative;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.hold i{position:absolute;inset:0;background:var(--ok);transform:scaleX(0);transform-origin:left}
+.hold.press i{transform:scaleX(1);transition:transform .9s linear}
+.hold span{position:relative}
+/* parked maps and lock screen */
+.parkedtag{display:inline-block;background:var(--navy);color:#fff;border-radius:15px;padding:3px 13px;font-size:16px;font-weight:700}
+.map{position:relative;aspect-ratio:350/360;overflow:hidden;background:#FFE9A8;margin-top:20px}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.alab{position:absolute;font-size:16px;font-weight:700;white-space:nowrap}
+.pin{position:absolute;--h:26px;transform:translate(-50%,calc(-1*var(--h)));display:flex;flex-direction:column;align-items:center;gap:3px}
+.pin .fc{width:52px;height:52px;border-radius:50%;border:4px solid #fff;background:var(--sky);overflow:hidden;display:block}
+.pin .fc img{width:46px;height:46px;max-width:none;object-fit:cover}
+.pin.sel{--h:32px;z-index:2}
+.pin.sel .fc{width:64px;height:64px;border-color:var(--navy);background:var(--ball)}
+.pin.sel .fc img{width:58px;height:58px}
+.pin em{font-style:normal;background:#fff;border-radius:12px;padding:0 9px;font-size:15px;font-weight:700;white-space:nowrap}
+.pin.sel em{background:var(--navy);color:#fff}
+#w-lock{background:var(--sky)}
+.lock{flex:1;display:flex;flex-direction:column;align-items:center;padding:calc(var(--top) + 18px) 14px 30px;overflow-y:auto;position:relative}
+.lock:before{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 190' preserveAspectRatio='none'%3E%3Cpath d='M0 58C90 0 210 -6 390 48V190H0Z' fill='%234DAE62'/%3E%3Cpath d='M0 128C120 86 260 98 390 138V190H0Z' fill='%233F9A55'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.lock>*{position:relative}
+.lock .clock{font-size:104px}
+.la{width:100%;border-radius:30px;padding:18px 20px;margin-top:26px}
+.la-top{display:block;width:100%;text-align:left;color:#fff}
+.la-top .split b{font-size:20px;font-weight:800}
+.la-top .tm{font-size:34px!important;font-variant-numeric:tabular-nums}
+.lbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.lbtns button{min-height:48px;border-radius:24px;background:#30457A;color:#fff;font-weight:700;font-size:17px}
+.lbtns .h{background:var(--coral);color:var(--navy)}
+/* flows */
+.flow{padding:22px 38% 22px var(--p);min-height:0}
+.flow .cut{height:178px}
+.flow b{display:block;font-size:25px;line-height:1.1;letter-spacing:-.01em}
+.flow span{margin-top:6px}
+.flow small{display:block;margin-top:9px;font-size:15px;line-height:1.35;font-weight:600}
+.splitbar{display:flex;margin-top:14px}
+.splitbar div{padding:12px 6px 14px 14px;font-size:16px;font-weight:600;line-height:1.25}
+.splitbar b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.allscr{display:none;margin-top:28px;border-top:2px solid var(--mist);border-bottom:2px solid var(--mist)}
+.allscr summary{list-style:none;cursor:pointer;min-height:60px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:20px}
+.allscr summary::-webkit-details-marker{display:none}
+.allscr summary .ic{transition:transform .2s}
+.allscr[open] summary .ic{transform:rotate(180deg)}
+.allscr p{font-size:16px;font-weight:700;color:var(--soft);margin:14px 0 2px}
+.allscr button{display:flex;align-items:center;width:100%;min-height:46px;text-align:left;font-size:18px}
+/* sheets */
+.sheet{position:absolute;inset:0;z-index:20;display:none}
+.sheet.on{display:block}
+.veil{position:absolute;inset:0;background:rgba(21,38,79,.5)}
+.panel{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:30px 30px 0 0;padding:28px var(--p) max(22px,env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto;animation:up .26s cubic-bezier(.2,.9,.3,1.1)}
+.panel p{margin-top:8px;line-height:1.4}
+.panel .btn{margin-top:10px}
+.panel .bleed{margin:18px calc(-1*var(--p)) 6px;padding:18px var(--p)}
+.opts{margin:14px 0 6px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;min-height:70px;padding:9px 0;border-top:2px solid var(--mist);line-height:1.3}
+.opt:first-child{border-top:0}
+.opt i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none}
+.opt b{display:block;font-size:19px;font-weight:700}
+.opt span{font-size:16px;color:var(--soft)}
+.ck{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:9px 0;text-align:left;border-top:2px solid var(--mist);line-height:1.3}
+.ck:first-child{border-top:0}
+.ck:before{content:"";width:30px;height:30px;flex:none;background:var(--b0)}
+.ck.on:before{background:var(--b)}
+.ck .cnt{margin-left:auto;font-size:16px;color:var(--soft);white-space:nowrap}
+.trig dt{font-weight:800;font-size:19px;margin-top:12px}
+.trig dd{line-height:1.35}
+.words{font-size:33px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+@keyframes up{from{transform:translateY(60px);opacity:.3}}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;z-index:30;background:var(--navy);color:#fff;border-radius:22px;padding:13px 18px;font-size:17px;line-height:1.35;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+/* desktop index */
+.side{width:270px}
+.side h1{font-size:40px;margin-bottom:10px}
+.side p{font-size:17px;line-height:1.4;margin-bottom:8px}
+.side h2{font-size:18px;margin:12px 0 2px}
+.side>button{display:block;width:100%;text-align:left;font-size:16px;line-height:1.3;padding:4px 12px;margin-left:-12px;border-radius:15px}
+.side>button:hover{background:#C6E5F6}
+.side>button.on{background:var(--navy);color:#fff;font-weight:700}
+.econ{width:270px}
+.econ .sums{font-size:16px}
+.econ .splitbar{margin-top:16px}
+.econ small{display:block;font-size:15px;line-height:1.35;margin-top:8px;color:#3F4F7B}
+@media (prefers-reduced-motion:reduce){.halo{animation:none;opacity:0}.scr,.btn,.rate button{transition:none}.panel,.scr.on .rail i,.scr.on .rail i:after,button.day.on{animation:none}}
+@media (max-width:1139px){.econ{display:none}}
+@media (max-width:819px){.wrap{flex-direction:column;align-items:center}.device{position:relative;top:0}.side{order:2;width:min(100%,410px)}}
+@media (max-width:520px){
+  :root{--top:4px}
+  .allscr{display:block}
+  .wrap{height:100%;min-height:0;padding:0;gap:0}
+  .side{display:none}
+  .pbar{display:flex;flex:none;width:100%;align-items:center;justify-content:space-between;gap:8px;background:var(--navy);color:#fff;font-size:15px;padding:5px 8px 5px 16px}
+  .pbar button{color:#fff;min-height:36px;padding:0 12px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px;background:#30457A;border-radius:18px}
+  .pbar .ic{width:16px;height:16px}
+  .device{position:relative;top:0;flex:1;width:100%;height:auto;min-height:0;border:0;border-radius:0}
+}
+@media (max-width:350px){:root{--p:18px}h1{font-size:40px}.day{width:40px;height:40px}.clock{font-size:78px}}
+.story{color:inherit;font-size:15px;font-weight:700;text-underline-offset:3px}.pbar .story{text-decoration:none;padding:7px 0}.side .story{display:inline-block;margin-bottom:14px}.in-page{--top:26px}.in-page .pbar{display:none}.in-page,.in-page body{background:#fff}.in-page .main{overscroll-behavior:auto}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="7" cy="9.5" rx="1.7" ry="2.2"/><ellipse cx="17" cy="9.5" rx="1.7" ry="2.2"/><ellipse cx="10" cy="5.8" rx="1.6" ry="2.1"/><ellipse cx="14" cy="5.8" rx="1.6" ry="2.1"/><path d="M12 12c-2.6 0-4.6 2.5-4.6 4.5 0 1.4 1 2 2.2 2 .9 0 1.6-.4 2.4-.4s1.5.4 2.4.4c1.2 0 2.2-.6 2.2-2 0-2-2-4.5-4.6-4.5z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20M17 6.5C16 5 14 4 12 4 9.2 4 7.5 5.4 7.5 7.5c0 5 9.5 2.5 9.5 8 0 2.1-1.9 3.5-5 3.5-2.2 0-4.2-1-5.2-2.6"/></symbol>
+  <symbol id="i-chevL" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevR" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-pee" viewBox="0 0 24 24"><path d="M12 3s-6 6.5-6 11a6 6 0 0 0 12 0c0-4.5-6-11-6-11z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 9h12l-1.2 11H7.2z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 12h18a9 7 0 0 1-18 0z"/><path d="M9 4c0 1.5 1.5 2 1.5 3.5M14 4c0 1.5 1.5 2 1.5 3.5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-torch" viewBox="0 0 24 24"><path d="M8 3h8v4l-2 3v11h-4V10L8 7z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="map-base" viewBox="0 0 350 360"><rect width="350" height="360" fill="#FFE9A8"/><path d="M0 318C90 296 200 344 350 320V360H0Z" fill="#8CCFF5"/><rect x="214" y="122" width="64" height="88" rx="10" fill="#7CCB7A"/><rect x="18" y="26" width="34" height="52" rx="8" fill="#7CCB7A"/><rect x="88" y="250" width="66" height="44" rx="8" fill="#7CCB7A"/><g fill="#fff"><rect y="86" width="350" height="12"/><rect y="228" width="350" height="12"/><rect x="58" width="12" height="314"/><rect x="168" width="12" height="320"/><rect x="292" width="12" height="318"/></g></symbol>
+</svg>
+<div class="wrap">
+  <aside class="side" aria-label="Prototype index">
+    <a class="story" href="../../work/dog-walking.html">← Back to the story</a>
+    <h1>Dog walks</h1>
+    <p>Version 1 of the dog walking pilot. Everything lives in the Walks tab of the app.</p>
+    <button data-go="start">Flows</button>
+    <h2>My dog</h2>
+    <button data-go="walks">Walks home</button><button data-go="live">Live walk</button><button data-go="plan">Weekly plan: skip, cancel</button><button data-go="report">Walk report</button><button data-go="history">Walk history</button><button data-go="pets">Max's walk info</button>
+    <h2>First visit and posting</h2>
+    <button data-go="welcome">First visit</button><button data-go="propose">Plan weekly walks</button><button data-go="choose">Choose a walker</button><button data-go="profile">Walker profile</button>
+    <h2>I walk</h2>
+    <button data-go="w-verify">Get verified</button><button data-go="w-review">Under review</button><button data-go="w-near">Walker home</button><button data-go="w-profile">Your walker profile</button><button data-go="w-proposal">Walk proposal</button><button data-go="w-live">Walk in progress</button>
+    <h2>Parked, not in v1</h2>
+    <button data-go="choose-map">Choose a walker, map</button><button data-go="w-near-map">Walks near you, map</button><button data-go="w-lock">Lock-screen live activity</button>
+  </aside>
+
+  <div class="pbar"><a class="story" href="../../work/dog-walking.html">← Story</a><span id="pb-name">Flows</span><button data-go="start"><svg class="ic"><use href="#i-grid"/></svg>Flows</button></div>
+
+  <div class="device">
+  <div class="app" id="app">
+
+  <!-- FLOWS -->
+  <section class="scr" id="start">
+    <div class="main">
+      <div class="hero c-navy" style="padding-bottom:34px">
+        <span style="position:absolute;z-index:0;right:-86px;top:46px;width:210px;height:210px;background:var(--b)"></span>
+        <h1>Dog<br>walks</h1>
+        <p style="max-width:220px">A dog walking pilot in one city, inside a pet shop app. Pick a flow to try.</p>
+      </div>
+      <button class="tapb flow c-sky" data-go="walks"><img class="cut" src="img/max-park.webp" alt="" style="right:-34px"><b>Owner: Max's walks</b><span>Jess follows Max's live walk, skips a walk and reads the report.</span><small>Walks home, Live walk, Walk report, Weekly plan, Walker profile, Walk history, Max's walk info</small></button>
+      <button class="tapb flow c-sun" data-go="welcome"><img class="cut mir" src="img/max-close.webp" alt=""><b>Owner: first visit</b><span>Jess posts a weekly walk and chooses a walker.</span><small>First visit, Plan weekly walks, Choose a walker, Walker profile</small></button>
+      <button class="tapb flow c-grass sam" data-go="w-verify"><img class="cut" src="img/sam.webp" alt="" style="height:160px"><b>Walker: get verified</b><span>Sam applies, a person reviews him, then he accepts a walk.</span><small>Get verified, Under review, Walker home, Walk proposal</small></button>
+      <button class="tapb flow c-coral" data-go="w-near"><img class="cut" src="img/luna.webp" alt="" style="right:-22px;height:166px"><b>Walker: on a walk</b><span>Sam starts today's walk and keeps the phone in his pocket.</span><small>Walker home, Walk in progress, Your walker profile</small></button>
+      <div class="pad end">
+        <h2>30 minutes costs $22</h2>
+        <div class="splitbar"><div class="c-ball" style="flex:3"><b>$16.50</b>to the walker, 75%</div><div class="c-coral" style="flex:1.350"><b>$5.50</b>to the service</div></div>
+        <details class="allscr">
+          <summary>All screens<svg class="ic"><use href="#i-down"/></svg></summary>
+          <p>My dog</p>
+          <button data-go="walks">Walks home</button><button data-go="live">Live walk</button><button data-go="plan">Weekly plan: skip, cancel</button><button data-go="report">Walk report</button><button data-go="history">Walk history</button><button data-go="pets">Max's walk info</button>
+          <p>First visit and posting</p>
+          <button data-go="welcome">First visit</button><button data-go="propose">Plan weekly walks</button><button data-go="choose">Choose a walker</button><button data-go="profile">Walker profile</button>
+          <p>I walk</p>
+          <button data-go="w-verify">Get verified</button><button data-go="w-review">Under review</button><button data-go="w-near">Walker home</button><button data-go="w-profile">Your walker profile</button><button data-go="w-proposal">Walk proposal</button><button data-go="w-live">Walk in progress</button>
+          <p>Parked, not in v1</p>
+          <button data-go="choose-map">Choose a walker, map</button><button data-go="w-near-map">Walks near you, map</button><button data-go="w-lock">Lock-screen live activity</button>
+        </details>
+        <p class="fine" style="margin-top:18px">Sample data. Photos made with Figma AI.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OWNER: FIRST VISIT -->
+  <section class="scr" id="welcome">
+    <div class="main">
+      <div class="hero tall c-sun">
+        <h1>Max's weekday<br>walk, sorted</h1>
+        <p>New in Riverside, $22 for 30 minutes</p>
+        <img class="cut max-face" src="img/max-close.webp" alt="Max, a golden retriever, tongue out">
+      </div>
+      <div class="pad">
+        <ul class="checks">
+          <li>Certified walkers: background-checked, insured and trained in store</li>
+          <li>One price, whoever walks</li>
+          <li>Meet your walker before the first walk</li>
+          <li>Skip or cancel free up to 12 hours before</li>
+        </ul>
+        <button class="btn" style="margin-top:18px" data-go="propose">Plan weekly walks</button>
+      </div>
+      <button class="tapb c-grass sam" style="margin-top:28px" data-go="w-verify"><img class="cut" src="img/sam.webp" alt=""><span class="nm" style="font-size:28px">Love dogs? Walk with us</span><span style="margin-top:6px">Earn $16.50 a walk around Riverside.</span></button>
+      <p class="fine pad" style="padding-top:16px;padding-bottom:22px">Dog walks run only in Riverside during the pilot.</p>
+    </div>
+    <nav class="tabs"></nav>
+  </section>
+
+  <!-- OWNER: WALKS HOME -->
+  <section class="scr" id="walks">
+    <div class="main">
+      <div class="hero tall hills c-sky">
+        <div class="switch"><button class="on">My dog</button><button data-role="walker">I walk</button></div>
+        <h1>Max is out<br>with Sam</h1>
+        <img class="cut max-stand" src="img/max-park.webp" alt="Max standing on the grass, tongue out">
+      </div>
+      <div class="pad" style="padding-top:20px">
+        <div class="split" style="align-items:baseline"><b style="font-size:34px;font-weight:800;letter-spacing:-.01em;line-height:1.1">18 min</b><span class="soft">0.9 mi so far</span></div>
+        <span class="rail"><i style="width:60%"></i></span>
+        <div class="ends"><span>Picked up 12:31</span><span>Home 13:01</span></div>
+        <button class="btn" style="margin-top:18px" data-go="live">Follow the walk</button>
+      </div>
+      <div class="pad" style="padding-top:38px">
+        <div class="split"><h2>Max's week</h2><button class="pill" data-go="plan">Skip or cancel</button></div>
+        <div class="week" id="home-week" style="margin-top:14px"></div>
+        <p style="margin-top:14px;line-height:1.4">Next: Monday 12:30 with Sam<br><span class="soft">$22 a walk, billed weekly</span></p>
+      </div>
+      <div class="pad split" style="padding-top:34px;padding-bottom:8px"><h2>Last walks</h2><button class="link" data-go="history">See all</button></div>
+      <div class="photos two" id="recent"></div>
+      <button class="tapb slim c-ball" data-go="pets"><b style="font-size:22px;letter-spacing:-.01em">Max's walk info</b><span>Triggers, commands, allergy, home notes</span><svg class="ic chev"><use href="#i-chevR"/></svg></button>
+    </div>
+    <nav class="tabs"></nav>
+  </section>
+
+  <!-- OWNER: LIVE WALK -->
+  <section class="scr" id="live">
+    <div class="livemap"><div id="citymap" aria-label="Map: Sam and Max are by the river park, on the way from home" role="img"></div>
+      <button class="rb" data-back="1" aria-label="Back to Walks"><svg class="ic"><use href="#i-chevL"/></svg></button><span class="gps">GPS live</span>
+    </div>
+    <div class="livepane">
+      <div class="split" style="align-items:flex-end"><h1>18 min</h1><div class="sm" style="text-align:right"><span class="soft">0.9 mi so far</span><br><span class="certified"><svg class="ic"><use href="#i-shield"/></svg>Sam R., certified</span></div></div>
+      <span class="rail" style="margin-top:20px"><i style="width:60%"></i></span>
+      <div class="ends"><span>Picked up 12:31</span><span>Home 13:01</span></div>
+      <ul class="checks sm" style="margin:10px 0 14px">
+        <li>GPS check-in, photo and harness check</li>
+        <li>Pee at 12:41, no poo yet</li>
+        <li class="todo">Home, fresh water, door locked</li>
+      </ul>
+      <div class="pair"><button class="btn" data-toast="Calling Sam through a masked number. Neither of you sees the other's real number."><svg class="ic"><use href="#i-phone"/></svg>Call Sam</button><button class="btn coral" data-sheet="help">Get help</button></div>
+    </div>
+  </section>
+
+  <!-- OWNER: WALK REPORT -->
+  <section class="scr" id="report">
+    <div class="main">
+      <div class="hero c-sun">
+        <div class="topbar"><button class="rb" data-back="1" aria-label="Back"><svg class="ic"><use href="#i-chevL"/></svg></button></div>
+        <h1 id="rep-title">Walk report</h1>
+        <p id="rep-sub"></p>
+      </div>
+      <div class="photos two c-sun">
+        <button data-photo="img/max-lead.jpg"><img class="full" src="img/max-lead.jpg" alt="Max on the lead at pickup"><span class="cap" id="rep-p1"></span></button>
+        <button data-photo="img/max-park.jpg"><img class="full" src="img/max-park.jpg" alt="Max at the park"><span class="cap" id="rep-p2"></span></button>
+      </div>
+      <div class="cells"><div class="c-sky"><b id="rep-min"></b><span>minutes</span></div><div class="c-ball"><b id="rep-mi"></b><span>miles</span></div><div class="c-coral"><b>12:30</b><span>on time</span></div></div>
+      <div class="pad">
+        <ul class="checks"><li>Harness checked, pee and poo logged</li><li>Fresh water when back home</li><li id="rep-door"></li></ul>
+      </div>
+      <div class="quote c-sky" style="margin-top:24px"><img src="img/sam.webp" alt=""><p><b>Sam says</b><span id="rep-note"></span></p></div>
+      <div class="pad end">
+        <h2 id="rep-ratelab">How was this walk?</h2>
+        <div class="rate" id="rep-stars"></div>
+        <button class="link" style="margin-top:16px" data-sheet="help">Report a problem</button>
+      </div>
+    </div>
+    <nav class="tabs"></nav>
+  </section>
+
+  <!-- OWNER: HISTORY -->
+  <section class="scr" id="history">
+    <div class="main">
+      <div class="hero c-sky">
+        <div class="topbar"><button class="rb" data-back="1" aria-label="Back to Walks"><svg class="ic"><use href="#i-chevL"/></svg></button></div>
+        <h1>Max's walks</h1>
+        <p>Since the first one on March 8</p>
+      </div>
+      <div class="cells n"><div class="c-sun"><b>5</b><span>walks</span></div><div class="c-ball"><b>2h 35m</b><span>walked</span></div><div class="c-coral"><b>$110</b><span>spent</span></div></div>
+      <div class="pad end" id="hist" style="padding-top:4px"></div>
+    </div>
+    <nav class="tabs"></nav>
+  </section>
+
+  <!-- OWNER: WEEKLY PLAN -->
+  <section class="scr" id="plan">
+    <div class="main">
+      <div class="hero c-sky">
+        <div class="topbar"><button class="rb" data-back="1" aria-label="Back to Walks"><svg class="ic"><use href="#i-chevL"/></svg></button></div>
+        <h1>Max's week</h1>
+        <div class="week" id="plan-week" style="margin-top:18px"></div>
+        <p style="margin-top:16px">Mon, Wed and Fri at 12:30. A 30-minute solo walk, $22 each, billed weekly.</p>
+      </div>
+      <div class="callband c-sun"><button class="who" data-walkerview="sam" aria-label="Sam R., certified. Open his profile"><img src="img/sam.webp" alt=""><b>Sam R.</b><span>he/him</span><span class="nw">Certified</span></button><button class="rb" data-toast="Calling Sam through a masked number." aria-label="Call Sam"><svg class="ic"><use href="#i-phone"/></svg></button></div>
+      <div class="pad end">
+        <h2 style="margin-bottom:6px">Coming up</h2>
+        <div id="upcoming"></div>
+        <p class="fine" style="margin:12px 0 18px">Skip free up to 12 hours before. You're never charged for a skipped walk.</p>
+        <button class="btn pale" data-toast="Changing days or time comes after v1. For now, cancel and post again, or call support.">Change days or time</button>
+        <button class="btn coral" style="margin-top:10px" data-sheet="cancel">Cancel the plan</button>
+      </div>
+    </div>
+    <nav class="tabs"></nav>
+  </section>
+
+  <!-- OWNER: MAX'S WALK INFO -->
+  <section class="scr" id="pets">
+    <div class="main">
+      <div class="hero mid disc c-sky">
+        <div class="topbar" style="margin-bottom:0"><button class="rb" data-back="1" aria-label="Back to Walks"><svg class="ic"><use href="#i-chevL"/></svg></button><button class="link" data-toast="Editing walk info isn't part of this prototype.">Edit</button></div>
+        <h1 class="xl">Max</h1>
+        <img class="cut max-face" src="img/max-close.webp" alt="Max, a golden retriever, looking at the camera" style="--t:96px">
+      </div>
+      <div class="dog"></div>
+    </div>
+    <nav class="tabs"></nav>
+  </section>
+
+  <!-- OWNER: PLAN WEEKLY WALKS -->
+  <section class="scr" id="propose">
+    <div class="main">
+      <div class="hero c-sky">
+        <div class="topbar"><button class="rb" data-back="1" aria-label="Cancel"><svg class="ic"><use href="#i-x"/></svg></button></div>
+        <h1>When should<br>Max go out?</h1>
+        <div class="week" id="days" style="margin-top:20px"></div>
+      </div>
+      <div class="pad end" style="padding-top:8px">
+        <div class="pair">
+          <label class="field"><span>Start time</span><select class="inp" id="f-time"><option>11:00</option><option>12:00</option><option selected>12:30</option><option>13:00</option></select></label>
+          <label class="field"><span>First week</span><select class="inp" id="f-start"><option selected>March 8</option><option>March 15</option></select></label>
+        </div>
+        <div class="field"><span>How long</span><div class="pair"><button class="pill" style="min-height:52px;border-radius:26px" data-len="30">30 min, $22</button><button class="pill" style="min-height:52px;border-radius:26px" data-len="45">45 min, $30</button></div></div>
+        <div class="field"><span>Who's walking</span><div class="pills"><span class="pill on">Max, 32 kg</span><button class="pill" data-toast="One dog per walk in the PoC. Group walks are out of scope.">Add a dog</button></div></div>
+        <label class="field"><span>Notes for walkers</span><textarea class="inp" id="f-notes">Friendly with people and most dogs. Pulls a little at the park gate. Loves the river loop.</textarea></label>
+      </div>
+      <div class="band c-sun" style="margin-top:0">
+        <p class="money"><span id="pp-week">$66</span> <small>a week</small></p>
+        <p style="margin-top:8px" id="pp-line"></p>
+        <p class="sm" style="margin-top:8px">Same price with every walker. Billed weekly, after the walks. Skip or cancel free up to 12 hours before.</p>
+      </div>
+    </div>
+    <div class="cta"><button class="btn" id="post">Post walk</button><p id="post-hint"><span></span></p></div>
+  </section>
+
+  <!-- OWNER: CHOOSE A WALKER -->
+  <section class="scr" id="choose">
+    <div class="main">
+      <div class="pad" style="padding-top:calc(var(--top) + 14px)">
+        <div class="split" style="min-height:48px;justify-content:flex-start;margin:0 -4px 12px"><button class="rb" data-back="1" aria-label="Back"><svg class="ic"><use href="#i-chevL"/></svg></button></div>
+        <h1>Three walkers<br>said yes</h1>
+        <p class="soft" style="margin-top:10px">Choose one for Max. It's $22 a walk with any of them.</p>
+      </div>
+      <div id="wlist"></div>
+    </div>
+    <nav class="tabs"></nav>
+  </section>
+
+  <!-- OWNER: CHOOSE, MAP (PARKED) -->
+  <section class="scr" id="choose-map">
+    <div class="main">
+      <div class="pad" style="padding-top:calc(var(--top) + 14px)">
+        <div class="split" style="min-height:48px;margin:0 -4px 12px"><button class="rb" data-back="1" aria-label="Back"><svg class="ic"><use href="#i-chevL"/></svg></button><span class="parkedtag">Parked, not in v1</span></div>
+        <h1>Three walkers<br>said yes</h1>
+      </div>
+      <div class="map" id="omap">
+        <svg viewBox="0 0 350 360" aria-hidden="true"><use href="#map-base"/><ellipse cx="125" cy="180" rx="105" ry="85" fill="#15264F" fill-opacity=".08" stroke="#15264F" stroke-width="2.500" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="132" cy="196" r="8" fill="#fff" stroke="#15264F" stroke-width="5"/></svg>
+        <span class="alab" style="left:7%;top:20%">Riverside, Max's area</span><span class="alab" style="left:71%;top:9%">Mill Park</span><span class="alab" style="left:75%;top:52%">Old Town</span><span class="alab" style="left:62%;top:91%">Harbour</span>
+        <div id="opins"></div>
+      </div>
+      <div id="ocard"></div>
+      <p class="fine pad" style="padding-top:14px;padding-bottom:22px">Pins show each walker's preferred area, not where they are now. The white dot is Max's home, roughly.</p>
+    </div>
+    <nav class="tabs"></nav>
+  </section>
+
+  <!-- OWNER: WALKER PROFILE -->
+  <section class="scr" id="profile">
+    <div class="main" id="prof"></div>
+    <div class="cta"><button class="btn" id="pick">Choose Sam, $22 a walk</button><p>You meet before the first walk.</p></div>
+  </section>
+
+  <!-- WALKER: GET VERIFIED -->
+  <section class="scr" id="w-verify">
+    <div class="main">
+      <div class="hero tall c-grass" style="height:clamp(390px,56cqh,490px)">
+        <div class="topbar" style="margin-bottom:10px"><button class="rb" data-back="1" aria-label="Cancel"><svg class="ic"><use href="#i-x"/></svg></button><button class="pill" style="background:#fff" data-toast="In the app this opens the photo picker."><svg class="ic"><use href="#i-camera"/></svg>Change photo</button></div>
+        <h1>Become a<br>dog walker</h1>
+        <img class="cut person" src="img/sam.webp" alt="Sam's profile photo" style="--t:166px">
+      </div>
+      <div class="pad" style="padding-top:20px">
+        <p>Owners see your photo and profile. Only our team sees your documents.</p>
+        <label class="field"><span>Full name</span><input class="inp" id="v-name" value="Sam Rivera" autocomplete="off"></label>
+        <label class="field"><span>Pronouns</span><select class="inp" id="v-pronouns"><option selected>he/him</option><option>she/her</option><option>they/them</option><option>Ask me</option></select></label>
+        <label class="field"><span>About you</span><textarea class="inp" id="v-bio" style="min-height:138px">I grew up with two labradors and I'm studying vet nursing part-time, so I'm free at lunchtime. Calm and confident with big dogs that pull.</textarea></label>
+        <div class="field"><span>Where you'd like to walk</span><div class="pills" id="v-areas"><button class="pill on" data-chip="1" aria-pressed="true">Riverside</button><button class="pill on" data-chip="1" aria-pressed="true">Mill Park</button><button class="pill" data-chip="1" aria-pressed="false">Old Town</button><button class="pill" data-chip="1" aria-pressed="false">Harbour</button></div></div>
+      </div>
+      <div class="band c-ball">
+        <p class="money">$16.50 <small>a 30-minute walk</small></p>
+        <p style="margin-top:10px;line-height:1.4">Or $22.50 for 45 minutes, paid weekly. Owners pay $22 or $30, and you keep 75%. The rest pays for checks, training, the help line and payments.</p>
+      </div>
+      <div class="pad end">
+        <h2>Documents</h2>
+        <p class="soft sm" id="doc-count" style="margin:4px 0 10px">All 3 required ones added</p>
+        <div class="doc" style="border-top:0"><div><b>Photo ID</b><span class="soft sm">passport.jpg, 1.2 MB</span></div><span class="ok"></span></div>
+        <div class="doc"><div><b>Pet-sitter liability insurance</b><span class="soft sm">policy-2027.pdf, 340 KB</span></div><span class="ok"></span></div>
+        <div class="doc"><div><b>Background check consent</b><span class="soft sm">Signed in the app today, 10:09</span></div><span class="ok"></span></div>
+        <div class="doc" id="doc-aid"><div><b>Dog first-aid certificate</b><span class="soft sm">Optional, PDF or photo</span></div><button class="pill" data-adddoc="1">Add</button></div>
+        <p class="sm" style="margin-top:18px">A person on our team reviews everything within 2 working days. Then you book a 1-hour training at your nearest store.</p>
+      </div>
+    </div>
+    <div class="cta"><button class="btn" data-go="w-review">Submit for review</button><p>You can see walks once you're approved.</p></div>
+  </section>
+
+  <!-- WALKER: UNDER REVIEW -->
+  <section class="scr" id="w-review">
+    <div class="main">
+      <div class="hero c-grass" style="padding-top:calc(var(--top) + 26px)">
+        <h1 id="rev-title">Thanks, Sam.<br>We're on it</h1>
+        <p id="rev-sub">A person on our team checks every walker before they see any walks. It usually takes up to 2 working days.</p>
+      </div>
+      <div class="pad end">
+        <ol class="steps" id="steps">
+          <li class="done"><div><b>Application submitted</b><small>Today, 10:12</small></div></li>
+          <li class="now"><div><b>A person reads your documents</b><small>Priya from our team has them now</small></div></li>
+          <li class="todo"><div><b>Background check</b><small>Starts after the document review</small></div></li>
+          <li class="todo"><div><b>In-store training</b><small>1 hour at the Riverside store, booked after approval</small></div></li>
+          <li class="todo"><div><b>Verified</b><small>Start seeing walks near you</small></div></li>
+        </ol>
+        <p class="fine">We'll text you as soon as you're approved.</p>
+        <button class="btn dash" id="approve">Prototype: approve as reviewer</button>
+      </div>
+    </div>
+    <div class="cta"><button class="btn" id="browse" disabled>Browse walks after you're verified</button></div>
+  </section>
+
+  <!-- WALKER: HOME -->
+  <section class="scr" id="w-near">
+    <div class="main">
+      <div id="w-today"></div>
+      <div class="pad" style="padding-top:30px;padding-bottom:18px">
+        <div class="split" style="align-items:baseline"><h2>Walks near you</h2><span class="soft sm nw" id="w-newcount"></span></div>
+        <div class="pills" style="margin-top:14px"><button class="pill" id="area-chip" data-sheet="areas"><span>All neighbourhoods</span><svg class="ic"><use href="#i-down"/></svg></button><button class="pill" data-chip="1" aria-pressed="false">Weekdays</button></div>
+      </div>
+      <div id="plist"></div>
+      <button class="tapb slim c-ball" data-go="w-profile"><b style="font-size:22px;letter-spacing:-.01em">Your profile</b><span>What owners see when they choose</span><svg class="ic chev"><use href="#i-chevR"/></svg></button>
+    </div>
+    <nav class="tabs"></nav>
+  </section>
+
+  <!-- WALKER: YOUR PROFILE -->
+  <section class="scr" id="w-profile">
+    <div class="main" id="wprof"></div>
+    <nav class="tabs"></nav>
+  </section>
+
+  <!-- WALKER: WALKS NEAR YOU, MAP (PARKED) -->
+  <section class="scr" id="w-near-map">
+    <div class="main">
+      <div class="pad" style="padding-top:calc(var(--top) + 14px)">
+        <div class="split" style="min-height:48px;margin:0 -4px 12px"><button class="rb" data-back="1" aria-label="Back"><svg class="ic"><use href="#i-chevL"/></svg></button><span class="parkedtag">Parked, not in v1</span></div>
+        <h1>Walks near you</h1>
+        <div class="pills" style="margin-top:16px"><button class="pill on" data-chip="1" aria-pressed="true">Within 2 mi</button><button class="pill" data-chip="1" aria-pressed="false">Weekdays</button></div>
+      </div>
+      <div class="map">
+        <svg viewBox="0 0 350 360" aria-hidden="true"><use href="#map-base"/><circle cx="150" cy="190" r="125" fill="#15264F" fill-opacity=".05" stroke="#15264F" stroke-width="2.500" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="150" cy="190" r="8" fill="#fff" stroke="#15264F" stroke-width="5"/></svg>
+        <span class="alab" style="left:5%;top:36%">Riverside</span><span class="alab" style="left:66%;top:15%">Mill Park</span><span class="alab" style="left:80%;top:49%">Old Town</span><span class="alab" style="left:55%;top:92%">Harbour</span>
+        <div id="ppins"></div>
+      </div>
+      <div id="pcardm"></div>
+      <p class="fine pad" style="padding-top:14px;padding-bottom:22px">Pins show the area, never the address. You get the address after the owner chooses you. The white dot is you.</p>
+    </div>
+    <nav class="tabs"></nav>
+  </section>
+
+  <!-- WALKER: WALK PROPOSAL -->
+  <section class="scr" id="w-proposal">
+    <div class="main">
+      <div class="hero tall hills c-sky" style="height:clamp(390px,58cqh,520px)">
+        <div class="topbar" style="margin-bottom:10px"><button class="rb" data-back="1" aria-label="Back to walks"><svg class="ic"><use href="#i-chevL"/></svg></button></div>
+        <h1>Walk Max<br>for Jess</h1>
+        <img class="cut max-stand" src="img/max-park.webp" alt="Max standing on the grass, tongue out" style="height:calc((100% - var(--top) - 166px)*1.166)">
+      </div>
+      <div class="band c-coral" style="margin-top:0"><h2 style="display:flex;align-items:center;gap:9px"><svg class="ic" style="width:28px;height:28px;stroke-width:2.300"><use href="#i-alert"/></svg>Big dog, 32 kg</h2><p style="margin-top:8px;line-height:1.4">Max is strong and pulls at the park gate and near bikes. Accept only if you're comfortable walking dogs over 25 kg.</p></div>
+      <div class="pad">
+        <div class="week" id="prop-week"></div>
+        <p style="margin-top:14px;font-size:20px;font-weight:700;line-height:1.35">Mon, Wed and Fri at 12:30</p>
+        <p class="soft">30-minute solo walks from March 8</p>
+        <p style="margin-top:14px;line-height:1.4">Riverside, 0.6 mi from you. You get the exact address and lockbox code after Jess chooses you.</p>
+      </div>
+      <div class="band c-ball">
+        <p class="money">$16.50 <small>a walk for you</small></p>
+        <div class="sums"><div><span>Walk price, the same for everyone</span><b>$22.00</b></div><div><span>Service fee, 25%</span><b>−$5.50</b></div></div>
+        <p class="sm" style="margin-top:8px">3 walks a week is about $214 a month, paid weekly.</p>
+      </div>
+      <div class="pad" style="padding-bottom:16px"><h2>About Max</h2></div>
+      <div class="dog"></div>
+    </div>
+    <div class="cta"><button class="btn" data-sheet="offer">Accept this walk</button><p>Then Jess chooses one walker.</p></div>
+  </section>
+
+  <!-- WALKER: WALK IN PROGRESS -->
+  <section class="scr" id="w-live">
+    <div class="main">
+      <div class="hero c-grass" style="padding-bottom:20px">
+        <div class="split"><h3 style="font-size:24px">Walking Max</h3><button class="pill help" data-sheet="whelp"><svg class="ic"><use href="#i-phone"/></svg>Get help</button></div>
+        <div class="clock" data-t="time" style="margin-top:10px">14:32</div>
+        <span class="rail" style="margin:22px 0 20px"><i data-t="bar" style="width:48%"></i></span>
+        <div class="split" style="font-weight:600"><span data-t="dist">0.7 mi, 16 min to go</span><span class="nw">Since 12:31</span></div>
+      </div>
+      <button class="tapb slim c-coral" data-sheet="maxwalk" style="padding:15px 56px 16px var(--p)"><b style="font-size:20px">Max pulls near bikes</b><span>Shorten the lead and step aside.</span><svg class="ic chev"><use href="#i-chevR"/></svg></button>
+      <div class="logs" id="logs"></div>
+      <button class="tapb slim" data-sheet="maxwalk" style="padding:14px 56px 14px 88px"><img class="cut" src="img/max-close.webp" alt="" style="left:0;right:auto;bottom:0;height:72px"><b style="font-size:20px">Max's profile</b><span class="soft">Triggers, commands, allergy</span><svg class="ic chev"><use href="#i-chevR"/></svg></button>
+      <p class="fine" style="padding:14px var(--p) 14px;border-top:2px solid var(--mist)">Tap a tile to log, hold it to undo. Lock your phone any time: the walk keeps recording, and it buzzes at 15 and 25 minutes.</p>
+    </div>
+    <div class="cta"><button class="btn hold" id="hold"><i></i><span>Hold to end walk</span></button></div>
+  </section>
+
+  <!-- WALKER: LOCK SCREEN (PARKED) -->
+  <section class="scr" id="w-lock">
+    <div class="lock">
+      <span class="parkedtag">Parked, not in v1</span>
+      <div style="font-size:20px;font-weight:700;margin-top:18px">Friday, March 19</div>
+      <div class="clock" id="lock-clock">12:45</div>
+      <div class="la c-navy">
+        <button class="la-top" data-go="w-live" aria-label="Open the walk">
+          <span class="split"><b>Walking Max</b><b class="tm" data-t="time">14:32</b></span>
+          <span class="rail" style="margin:18px 0"><i data-t="bar" style="width:48%"></i></span>
+          <span class="sm" data-t="dist">0.7 mi, 16 min to go</span>
+        </button>
+        <div class="lbtns"><button data-log="pee">Pee</button><button data-log="poo">Poo</button><button class="h" data-sheet="whelp">Get help</button></div>
+      </div>
+      <p style="font-size:16px;font-weight:600;margin-top:14px">Tap the card to open the walk</p>
+    </div>
+  </section>
+
+  <!-- SHEETS -->
+  <div class="sheet" id="sh-help"><div class="veil" data-close="1"></div><div class="panel">
+    <h2>Get help</h2><p>Sam knows how Max's walk is going, so call him first. Support is on during every walk, and we log every call as an incident.</p>
+    <div class="opts">
+    <button class="opt" data-toast="Calling Sam through a masked number."><i class="c-ball"><svg class="ic"><use href="#i-phone"/></svg></i><div><b>Call Sam</b><span>Max's walker, through a masked number</span></div></button>
+    <button class="opt" data-toast="Calling the help line. Sample number: (555) 010-2040."><i class="c-sky"><svg class="ic"><use href="#i-shield"/></svg></i><div><b>Call the help line</b><span>(555) 010-2040, answers in under a minute</span></div></button>
+    <button class="opt" data-toast="Incident logged. Support will call you within 5 minutes."><i class="c-coral"><svg class="ic"><use href="#i-alert"/></svg></i><div><b>Report an incident</b><span>An injury, a lost dog, damage at home</span></div></button>
+    </div>
+    <button class="btn pale" data-close="1">Close</button>
+  </div></div>
+  <div class="sheet" id="sh-booked"><div class="veil" data-close="1"></div><div class="panel">
+    <h2 id="bk-title">Sam will walk Max</h2>
+    <p id="bk-text"></p>
+    <div class="bleed c-sun"><div class="split"><b id="bk-plan" style="font-size:20px;line-height:1.25"></b><b id="bk-price" class="nw" style="font-size:20px"></b></div></div>
+    <button class="btn" id="bk-call" data-toast="">Call Sam to set up the meeting</button>
+    <button class="btn pale" data-home="walks">Done</button>
+  </div></div>
+  <div class="sheet" id="sh-offer"><div class="veil" data-close="1"></div><div class="panel">
+    <h2>You said yes to Max</h2>
+    <p>Jess sees your profile next to the other walkers who accepted, and chooses one. If she picks you, you get the address and the lockbox code, and you meet before the first walk.</p>
+    <button class="btn" style="margin-top:18px" data-home="choose">See what Jess sees</button>
+    <button class="btn pale" data-home="w-near">Back to walks</button>
+  </div></div>
+  <div class="sheet" id="sh-photo"><div class="veil" data-close="1"></div><div class="panel">
+    <img class="bigimg" id="ph-img" src="img/max-close.jpg" alt="Photo">
+    <button class="btn pale" data-close="1">Close</button>
+  </div></div>
+  <div class="sheet" id="sh-maxwalk"><div class="veil" data-close="1"></div><div class="panel">
+    <div class="split"><div><h2>Max</h2><p style="margin-top:2px" class="soft">Golden retriever, 4 years, 32 kg</p></div><button class="pill" data-close="1">Done</button></div>
+    <div class="bleed c-coral"><dl class="trig" style="margin-top:-12px"><dt>Bikes and scooters</dt><dd>Shorten the lead and step aside.</dd><dt>Small barking dogs</dt><dd>Cross the street early.</dd><dt>Loud trucks</dt><dd>Wait a moment, then carry on.</dd></dl></div>
+    <h3 style="margin-top:16px">Commands he knows</h3>
+    <p style="margin-top:2px">Sit, stay, heel, leave it, come, wait</p>
+    <h3 style="margin-top:14px">No chicken</h3>
+    <p style="margin-top:2px">He's allergic, so no chicken treats.</p>
+    <h3 style="margin-top:14px">At home</h3>
+    <p style="margin-top:2px">Water bowl is by the back door. Lock up and take a door photo when you leave.</p>
+  </div></div>
+  <div class="sheet" id="sh-end"><div class="veil" data-close="1"></div><div class="panel">
+    <h2>Finish the walk</h2>
+    <p id="end-hint">Tick what's left. Jess gets the report as soon as you finish.</p>
+    <div id="endlist" style="margin:10px 0 4px"></div>
+    <button class="btn" id="finish" disabled>Finish and send report</button>
+    <button class="btn pale" data-close="1">Keep walking</button>
+  </div></div>
+  <div class="sheet" id="sh-areas"><div class="veil" data-close="1"></div><div class="panel">
+    <h2>Neighbourhoods</h2>
+    <p>This only filters the list. The areas on your profile stay the same.</p>
+    <div id="arealist" style="margin-top:10px"></div>
+    <div class="split" style="margin:6px 0 4px"><button class="link" data-areas="mine">Only my areas</button><button class="link" data-areas="all">All of them</button></div>
+    <button class="btn" data-close="1" id="area-apply">Show walks</button>
+  </div></div>
+  <div class="sheet" id="sh-whelp"><div class="veil" data-close="1"></div><div class="panel">
+    <h2>Get help</h2><p>Jess knows Max best, so call her first. Support is on during every walk and sees where you are.</p>
+    <div class="opts">
+    <button class="opt" data-toast="Calling Jess through a masked number."><i class="c-ball"><svg class="ic"><use href="#i-phone"/></svg></i><div><b>Call Jess</b><span>Max's owner, through a masked number</span></div></button>
+    <button class="opt" data-toast="Calling the help line. Sample number: (555) 010-2040."><i class="c-sky"><svg class="ic"><use href="#i-shield"/></svg></i><div><b>Call the help line</b><span>(555) 010-2040, answers in under a minute</span></div></button>
+    <button class="opt" data-toast="Incident logged with your location. Support will call you within 2 minutes."><i class="c-coral"><svg class="ic"><use href="#i-alert"/></svg></i><div><b>Report an incident</b><span>Max is hurt or lost, a bite, damage at home</span></div></button>
+    <button class="opt" data-toast="Directions to Riverside Vets, 0.4 mi."><i class="c-sun"><svg class="ic"><use href="#i-pin"/></svg></i><div><b>Nearest vet</b><span>Riverside Vets, 0.4 mi</span></div></button>
+    </div>
+    <button class="btn pale" data-close="1">Close</button>
+  </div></div>
+  <div class="sheet" id="sh-cancel"><div class="veil" data-close="1"></div><div class="panel">
+    <h2>Cancel Max's weekly plan?</h2><p>Walks from Monday are cancelled, free of charge, and Sam is told. Today's walk still counts.</p>
+    <button class="btn coral" style="margin-top:18px" data-cancelplan="1">Cancel the plan</button>
+    <button class="btn pale" data-close="1">Keep the plan</button>
+  </div></div>
+  <div class="toast" id="toast" role="status"></div>
+  </div>
+  </div>
+  <aside class="econ" aria-label="Price of a walk">
+    <h2>30 minutes costs $22</h2>
+    <div class="splitbar"><div class="c-ball" style="flex:3"><b>$16.50</b>to the walker, 75%</div><div class="c-coral" style="flex:1.7"><b>$5.50</b>to the service</div></div>
+    <div class="sums"><div><span>Left after costs</span><b>about $3.22</b></div></div>
+    <small>The pilot city breaks even at about 610 households on weekly plans. All figures are illustrative.</small>
+  </aside>
+</div>
+
+<template id="dog-tpl">
+  <div class="cells two" style="margin-top:0"><div class="c-coral"><b>32 kg</b><span>big dog</span></div><div class="c-ball"><b>4</b><span>years old</span></div></div>
+  <div class="pad"><p class="soft" style="font-weight:600">Golden retriever, male, neutered</p>
+    <p style="margin-top:8px;font-size:19px;line-height:1.45">Sniffs every lamppost, so give him time. Loves big friendly dogs and the river loop. Not keen on rain or crowded streets. Drinks a lot of water after walks.</p></div>
+  <div class="band c-coral"><h2>What sets him off</h2><dl class="trig"><dt>Bikes and scooters</dt><dd>Pulls hard. Shorten the lead and step aside.</dd><dt>Small barking dogs</dt><dd>Barks back. Cross the street early.</dd><dt>Loud trucks</dt><dd>Freezes. Wait a moment, then carry on.</dd></dl></div>
+  <div class="band c-ball"><h3>Commands he knows</h3><p class="words">Sit, stay, heel, leave it, come, wait</p></div>
+  <div class="pad"><h2>No chicken</h2><p style="margin-top:6px;line-height:1.4">He's allergic, so no treats with chicken.</p>
+    <h2 style="margin-top:22px">At home</h2><p style="margin-top:6px;line-height:1.4">Water bowl is by the back door. Lockbox by the front door, and the code goes only to the chosen walker.</p>
+    <ul class="checks" style="margin-top:16px"><li>Vaccination record checked by our team</li></ul></div>
+  <div class="photos" style="margin-top:22px">
+    <button data-photo="img/max-park.jpg"><img class="full" style="height:100%" src="img/max-park.jpg" alt="Max at the park"></button>
+    <button data-photo="img/max-close.jpg"><img class="full" style="height:100%" src="img/max-close.jpg" alt="Max close-up"></button>
+    <button data-photo="img/max-lead.jpg"><img class="full" style="height:100%" src="img/max-lead.jpg" alt="Max on the lead"></button>
+  </div>
+  <p class="fine" style="padding:14px var(--p) 24px">Name, breed, age and photos come from Max's profile in the Pets tab, shared with walkers with consent.</p>
+</template>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ic = n => `<svg class="ic"><use href="#i-${n}"/></svg>`;
+const money = v => '$' + v.toFixed(2);
+const addMin = (hm, m) => { const [h, mm] = hm.split(':').map(Number); const t = h * 60 + mm + m; return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+
+const NAMES = { start: 'Flows', welcome: 'First visit', walks: 'Walks home', live: 'Live walk', plan: 'Weekly plan', report: 'Walk report', history: 'Walk history', pets: "Max's walk info", propose: 'Plan weekly walks', choose: 'Choose a walker', 'choose-map': 'Choose a walker, map (parked)', profile: 'Walker profile', 'w-verify': 'Get verified', 'w-review': 'Under review', 'w-near': 'Walker home', 'w-profile': 'Your walker profile', 'w-near-map': 'Walks near you, map (parked)', 'w-proposal': 'Walk proposal', 'w-live': 'Walk in progress', 'w-lock': 'Lock screen (parked)' };
+const PRICE = { 30: 22, 45: 30 };
+const UPCOMING = [{ d: 'Monday, March 22', l: 'M' }, { d: 'Wednesday, March 24', l: 'W' }, { d: 'Friday, March 26', l: 'F' }];
+
+const WALKERS = [
+  { id: 'sam', name: 'Sam R.', full: 'Sam Rivera', g: 'he/him', rating: 4.9, walks: 38, repeat: 6, areas: ['Riverside', 'Mill Park'], inArea: true, img: 'img/sam.webp', bg: 'sun', cells: ['sky', 'ball', 'coral'], note: 'Prefers big, active dogs', x: 57, y: 36,
+    bio: "I grew up with two labradors and I'm studying vet nursing part-time, so I'm free at lunchtime. Calm and confident with big dogs that pull.",
+    photos: [['max-close', 'Riverside', 'grass', 'A golden retriever'], ['luna', 'Mill Park', 'sky', 'A beagle'], ['max-park', 'Riverside', 'coral', 'A golden retriever at the park']] },
+  { id: 'alex', name: 'Alex P.', full: 'Alex Park', g: 'they/them', rating: 4.8, walks: 21, repeat: 4, areas: ['Riverside'], inArea: true, img: 'img/alex.webp', bg: 'sky', cells: ['sun', 'ball', 'coral'], note: 'Happy with any breed', x: 20, y: 59,
+    bio: "I've walked my neighbours' dogs for six years and work from home three days a week. Patient with nervous dogs." },
+  { id: 'maya', name: 'Maya K.', full: 'Maya Khan', g: 'she/her', rating: 5.0, walks: 12, repeat: 3, areas: ['Old Town', 'Harbour'], inArea: false, img: 'img/maya.webp', bg: 'coral', cells: ['sky', 'ball', 'sun'], note: 'Prefers small and medium dogs', x: 82, y: 73,
+    bio: 'I work evenings at a café, so my mornings and lunchtimes are free. I know small breeds well.' }
+];
+const WALKS = [
+  { d: 'Wed, Mar 17', s: 'Wed 17', day: 'Wednesday', min: 31, mi: 1.5, r: 5, wk: 'This week', note: 'Max was a star. He pulled a little at the park gate, then settled. Drank plenty of water when we got back.' },
+  { d: 'Mon, Mar 15', s: 'Mon 15', day: 'Monday', min: 32, mi: 1.6, r: 5, wk: 'This week', note: 'Lovely walk on the river loop. A scooter passed close, so I shortened the lead and he stayed calm.' },
+  { d: 'Fri, Mar 12', s: 'Fri 12', day: 'Friday', min: 30, mi: 1.4, r: 5, wk: 'Last week', note: 'Steady walk today. He sniffed every lamppost, as promised.' },
+  { d: 'Wed, Mar 10', s: 'Wed 10', day: 'Wednesday', min: 33, mi: 1.7, r: 4, wk: 'Last week', note: 'Rainy, so he was not keen. We did a shorter loop near home and I dried his paws.' },
+  { d: 'Mon, Mar 8', s: 'Mon 8', day: 'Monday', min: 29, mi: 1.3, r: 0, wk: 'Last week', first: true, note: 'First walk! He was a bit unsure at pickup, then loved the river loop.' }
+];
+const BIG = 25;
+const AREAS = ['Riverside', 'Mill Park', 'Old Town', 'Harbour'];
+const MY_AREAS = ['Riverside', 'Mill Park'];
+const PROPS = [
+  { id: 'max', name: 'Max', breed: 'Golden retriever, 4 years', kg: 32, area: 'Riverside', where: '0.6 mi, Riverside', when: 'Mon, Wed, Fri at 12:30, 30 min', tag: 'Pulls on lead', earn: 16.5, img: 'img/max-park.webp', face: 'img/max-close.webp', bg: 'sun', right: -30, x: 31, y: 59 },
+  { id: 'luna', name: 'Luna', breed: 'Beagle, 2 years', kg: 10, area: 'Mill Park', where: '1.1 mi, Mill Park', when: 'Tue, Thu at 13:00, 30 min', tag: 'Lots of energy', earn: 16.5, img: 'img/luna.webp', bg: 'sky', right: -24, x: 59, y: 36 },
+  { id: 'otis', name: 'Otis', breed: 'French bulldog, 6 years', kg: 12, area: 'Old Town', where: '1.8 mi, Old Town', when: 'Weekdays at 11:00, 45 min', tag: 'Slow walker', earn: 22.5, img: 'img/otis.webp', bg: 'coral', right: -30, x: 70, y: 73 }
+];
+const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const DAYN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const S = { stack: [], days: new Set([0, 2, 4]), len: 30, omap: 'sam', pmap: 'max', walker: 'sam', rep: 0, role: 'owner', newWalker: false, walkDone: false, aid: false, areas: new Set(AREAS) };
+
+/* tab bars */
+const TABS = [
+  ['home', 'Home', 'Home is the rest of the app, not part of this prototype.'],
+  ['pin', 'Walks', ''],
+  ['paw', 'Pets', "Pets is another tab of the app. Walks reads Max's name, breed, age and photos from it."],
+  ['user', 'Account', 'acct']
+];
+for (const n of $$('.tabs')) {
+  n.innerHTML = TABS.map(([i, label, msg]) => msg === 'acct'
+    ? `<button class="tab" data-tabacct="1">${ic(i)}${label}</button>`
+    : msg
+    ? `<button class="tab" data-toast="${esc(msg)}">${ic(i)}${label}</button>`
+    : `<button class="tab on" data-tabwalks="1" aria-current="page">${ic(i)}${label}</button>`).join('');
+}
+for (const d of $$('.dog')) d.appendChild($('#dog-tpl').content.cloneNode(true));
+const weekBalls = DAYS.map((d, i) => `<span class="day${[0, 2, 4].includes(i) ? ' on' : ''}" aria-label="${DAYN[i]}${[0, 2, 4].includes(i) ? ', walk day' : ''}">${d}</span>`).join('');
+for (const id of ['home-week', 'plan-week', 'prop-week']) $('#' + id).innerHTML = weekBalls;
+
+/* the live map: the route is drawn on a tilted town, always fully in view */
+$('#citymap').innerHTML = (() => {
+  const run = (a, b, s) => Array.from({ length: Math.round((b - a) / s) + 1 }, (_, i) => a + i * s);
+  const c = (a, f) => a.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
+  return `<svg class="city" viewBox="0 14 390 446" aria-hidden="true"><defs><clipPath id="mk"><circle cx="237" cy="73" r="40"/></clipPath></defs>
+<rect x="-900" y="-700" width="2200" height="2000" fill="#FFE9A8"/><g transform="rotate(-18 195 270)">
+<rect x="-900" y="-900" width="2200" height="978" fill="#8CCFF5"/><path d="M-900 78H1300" stroke="#FFF6DA" stroke-width="6"/><path d="M-900 96H1300" stroke="#fff" stroke-width="7"/>
+<rect x="200" y="99" width="180" height="91" fill="#7CCB7A"/><rect x="20" y="390" width="90" height="100" fill="#7CCB7A"/><rect x="560" y="290" width="90" height="100" fill="#7CCB7A"/><rect x="-250" y="190" width="90" height="100" fill="#7CCB7A"/>
+<g fill="#4DAE62">${c([[222, 122, 6], [243, 140, 8], [268, 126, 6], [262, 160, 7], [232, 168, 5], [312, 130, 7], [338, 150, 9], [322, 170, 6], [360, 124, 6], [44, 420, 8], [66, 446, 6], [84, 418, 5]])}</g>
+<g stroke="#fff" stroke-width="10" fill="none">${run(-700, 1100, 90).map(x => `<path d="M${x + 0} 96V1300"/>`).join('')}${run(190, 1190, 100).map(y => `<path d="M-900 ${y}H1300"/>`).join('')}</g><path d="M155 -400V96" stroke="#fff" stroke-width="15"/>
+<path d="M110 400V308Q110 290 128 290H182Q200 290 200 272V114Q200 96 218 96H296" fill="none" stroke="#15264F" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="110" cy="400" r="13" fill="#fff" stroke="#15264F" stroke-width="8"/></g>
+<circle class="halo" cx="237" cy="73" r="52" fill="#15264F" opacity=".25"/><circle cx="237" cy="73" r="42" fill="#DCEB3F"/><image href="img/max-close.webp" x="196" y="34" width="90" height="90" clip-path="url(#mk)"/><circle cx="237" cy="73" r="42" fill="none" stroke="#15264F" stroke-width="5"/>
+<text x="180" y="427" font-size="20" font-weight="800" fill="#15264F">Home</text></svg>`;
+})();
+
+/* renderers */
+const wcard = w => `<button class="tapb c-${w.bg}${w.id === 'sam' ? ' sam' : ''}" data-walker="${w.id}"><img class="cut" src="${w.img}" alt="" style="${w.id === 'sam' ? 'right:-10px' : 'right:-8px'}"><span class="nm">${esc(w.name)} <small>${w.g}</small></span><span class="big">${w.rating.toFixed(1)} from ${w.walks} walks</span><span>${list(w.areas)}</span><span>${esc(w.note)}</span></button>`;
+const pcard = p => `<button class="tapb c-${p.bg}" style="padding-right:33%" data-prop="${p.id}"><img class="cut" src="${p.img}" alt="" style="right:${p.right}px;height:178px"><span class="nm">${p.name} <small>${p.kg} kg</small></span><span class="big">You earn ${money(p.earn)}</span><span>${p.breed}</span><span>${p.when}</span><span>${p.where}</span>${p.kg >= BIG ? `<span class="flag">${ic('alert')}Big dog, ${p.kg} kg</span>` : `<span>${p.tag}</span>`}</button>`;
+
+function renderRecent() {
+  const look = [['max-close', 'sun', 'height:176px', ' flip'], ['max-park', 'coral', 'height:206px;transform:translateX(-41%)', '']];
+  $('#recent').innerHTML = WALKS.slice(0, 2).map((w, i) => `<button class="c-${look[i][1]}" style="height:206px" data-report="${i}" aria-label="Report for ${w.d}"><img class="cut${look[i][3]}" src="img/${look[i][0]}.webp" alt="" style="${look[i][2]}"><span${i ? ' style="left:16px"' : ' style="left:var(--p)"'}>${w.s}, ${w.min} min</span></button>`).join('');
+}
+function renderHistory() {
+  let out = '', wk = '';
+  WALKS.forEach((w, i) => {
+    if (w.wk !== wk) { if (wk) out += '</div>'; wk = w.wk; out += `<h2 style="margin:26px 0 4px">${wk}</h2><div>`; }
+    const extra = w.first ? 'first walk' : w.r ? 'rated ' + w.r : '';
+    out += `<button class="line" data-report="${i}"><span><b>${w.d}</b><span>${w.min} min with Sam${extra ? ', ' + extra : ''}</span></span><b class="km">${w.mi} mi</b>${ic('chevR')}</button>`;
+  });
+  $('#hist').innerHTML = out + '</div>';
+}
+function renderStars() {
+  const w = WALKS[S.rep];
+  $('#rep-stars').innerHTML = [1, 2, 3, 4, 5].map(n => `<button class="${n <= w.r ? 'on' : ''}" data-rate="${n}" aria-label="Rate ${n} of 5"></button>`).join('');
+  $('#rep-ratelab').textContent = w.r ? `You gave it ${w.r} of 5` : 'How was this walk?';
+}
+function renderReport(i) {
+  S.rep = i; const w = WALKS[i];
+  $('#rep-title').textContent = `${w.day}'s walk`;
+  $('#rep-sub').innerHTML = `${w.d} with Sam R.<br><span class="certified" style="margin-top:4px">${ic('shield')}Certified</span>`;
+  $('#rep-p1').textContent = 'Pickup, 12:30';
+  $('#rep-p2').textContent = 'Park, ' + addMin('12:30', Math.round(w.min * 0.45));
+  $('#rep-min').textContent = w.min;
+  $('#rep-mi').textContent = w.mi;
+  $('#rep-door').textContent = `Door locked, photo taken at ${addMin('12:30', w.min)}`;
+  $('#rep-note').textContent = w.note;
+  renderStars();
+}
+function renderPrice() {
+  const n = S.days.size, p = PRICE[S.len];
+  $('#days').innerHTML = DAYS.map((d, i) => `<button class="day${S.days.has(i) ? ' on' : ''}" data-day="${i}" aria-label="${DAYN[i]}" aria-pressed="${S.days.has(i)}">${d}</button>`).join('');
+  $('#pp-line').textContent = n ? `${n} walk${n === 1 ? '' : 's'} at $${p} each` : 'No days picked yet';
+  $('#pp-week').textContent = `$${p * n}`;
+  $('#post').disabled = n === 0;
+  $('#post-hint span').textContent = n ? 'Only certified walkers near you can see this.' : 'Pick at least one day.';
+  $$('[data-len]').forEach(b => { const on = +b.dataset.len === S.len; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+}
+function renderChoose() {
+  const byR = (a, b) => b.rating - a.rating, head = t => `<h2 style="padding:28px var(--p) 14px">${t}</h2>`;
+  $('#wlist').innerHTML = head("In Max's area") + WALKERS.filter(w => w.inArea).sort(byR).map(wcard).join('')
+    + head('A bit further') + WALKERS.filter(w => !w.inArea).sort(byR).map(wcard).join('')
+    + '<p class="fine" style="padding:16px var(--p) 24px">Walkers in Riverside come first, then the highest rating. That\'s why Maya is last with a 5.0.</p>';
+}
+function renderOMap() {
+  $('#opins').innerHTML = WALKERS.map(w => `<button class="pin${w.id === S.omap ? ' sel' : ''}" style="left:${w.x}%;top:${w.y}%" data-opin="${w.id}" aria-label="${esc(w.name)}"><span class="fc"><img src="${w.img}" alt=""></span><em>${w.rating.toFixed(1)}</em></button>`).join('');
+  $('#ocard').innerHTML = wcard(WALKERS.find(w => w.id === S.omap));
+}
+function renderPMap() {
+  $('#ppins').innerHTML = PROPS.map(p => `<button class="pin${p.id === S.pmap ? ' sel' : ''}" style="left:${p.x}%;top:${p.y}%" data-ppin="${p.id}" aria-label="${esc(p.name)}"><span class="fc"><img src="${p.face || p.img}" alt=""></span><em>${money(p.earn)}</em></button>`).join('');
+  $('#pcardm').innerHTML = pcard(PROPS.find(p => p.id === S.pmap));
+}
+const checked = (first, aid, own) => `<h2>Checked by our team</h2><ul class="checks" style="margin-top:10px"><li>Background check</li><li>Own pet-sitter insurance</li><li>Trained at the Riverside store</li>${aid ? '<li>Dog first-aid certificate</li>' : ''}</ul>${own ? '' : `<p class="fine" style="margin-top:10px">You never see ${first}'s documents. A person on our team checked them.</p>`}`;
+const walkPhotos = (photos, first) => photos && photos.length
+  ? `<div class="pad split" style="align-items:baseline;padding-top:30px"><h2>${first}'s walk photos</h2></div>
+    <p class="fine" style="padding:6px var(--p) 14px">Shared by the dogs' owners. Never homes, doors or keys.</p>
+    <div class="photos">${photos.map(([n, where, bg, alt]) => `<button class="c-${bg}" data-photo="img/${n}.jpg" aria-label="${alt}, ${where}. Open the photo"><img class="cut${n === 'max-close' ? ' flip' : ''}" src="img/${n}.webp" alt="" style="transform:translateX(${n === 'max-park' ? -41 : -43}%)"><span>${where}</span></button>`).join('')}</div>`
+  : '';
+const cells = (w, fresh) => `<div class="cells"><div class="c-${w.cells[0]}"><b>${fresh ? 'New' : w.rating.toFixed(1)}</b><span>rating</span></div><div class="c-${w.cells[1]}"><b>${fresh ? 0 : w.walks}</b><span>walks</span></div><div class="c-${w.cells[2]}"><b>${fresh ? 0 : w.repeat}</b><span>regulars</span></div></div>`;
+function renderProfile(id, from) {
+  const w = WALKERS.find(x => x.id === id); S.walker = id;
+  const first = w.full.split(' ')[0], me = id === 'sam' ? samInfo() : null;
+  $('#profile .cta').style.display = from === 'plan' ? 'none' : '';
+  $('#prof').innerHTML = `<div class="hero mid disc c-${w.bg}"><div class="topbar" style="margin-bottom:0"><button class="rb" data-back="1" aria-label="${from === 'plan' ? 'Back to the plan' : 'Back to walkers'}">${ic('chevL')}</button></div><h1 class="xl">${esc(w.name)}</h1><img class="cut person${id === 'sam' ? '' : ' asis'}" src="${w.img}" alt="${esc(first)} smiling" style="${id === 'sam' ? '' : id === 'alex' ? 'right:-14px' : 'right:-34px'}"></div>
+    ${cells(w)}
+    <div class="pad"><p class="soft" style="font-weight:600">${esc(me ? me.pron : w.g)}, walks in ${list(w.areas)}</p><p class="certified" style="margin-top:4px">${ic('shield')}Certified</p>
+    <p style="margin-top:12px;font-size:19px;line-height:1.45">${esc(me ? me.bio : w.bio)}</p></div>
+    ${walkPhotos(w.photos, first)}
+    <div class="pad end">${checked(first, me && S.aid)}</div>`;
+  $('#pick').textContent = `Choose ${first}, $${PRICE[S.len]} a walk`;
+}
+function samInfo() {
+  const name = $('#v-name').value.trim() || 'Sam Rivera', parts = name.split(/\s+/);
+  const short = parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0]}.` : parts[0];
+  const p = $('#v-pronouns').value;
+  return { name, short, first: parts[0], pron: p === 'Ask me' ? 'Ask me my pronouns' : p, bio: $('#v-bio').value.trim(),
+    areas: $$('#v-areas .on').map(c => c.textContent.trim()) };
+}
+function renderWalkerProfile() {
+  const w = WALKERS.find(x => x.id === 'sam'), me = samInfo(), fresh = S.newWalker;
+  $('#wprof').innerHTML = `<div class="hero mid disc c-sun"><div class="topbar" style="margin-bottom:0"><button class="rb" data-back="1" aria-label="Back to Walks">${ic('chevL')}</button><button class="link" data-toast="Editing isn't part of this prototype. In the app, a person checks a new photo or bio before owners see it.">Edit</button></div><h1 class="xl">${esc(me.short)}</h1><img class="cut person" src="${w.img}" alt="${esc(me.first)}'s profile photo"></div>
+    ${cells(w, fresh)}
+    <div class="pad"><p class="soft" style="font-weight:600">${esc(me.pron)}, ${me.areas.length ? 'walks in ' + list(me.areas) : 'no areas chosen'}</p><p class="certified" style="margin-top:4px">${ic('shield')}Certified</p>
+    <p style="margin-top:12px;font-size:19px;line-height:1.45">${esc(me.bio) || '<span class="soft">No bio yet.</span>'}</p>
+    <p class="fine" style="margin-top:12px">This is what owners see. Owners in your areas see you first.</p></div>
+    ${fresh
+      ? `<div class="pad" style="padding-top:30px"><h2>${esc(me.first)}'s walk photos</h2><p style="margin-top:8px;line-height:1.4">Photos you take on walks show here once the dog's owner agrees to share them. Never homes, doors or keys.</p></div>`
+      : walkPhotos(w.photos, esc(me.first))}
+    <div class="pad end">${checked(me.first, S.aid, true)}</div>`;
+}
+const sw = '<div class="switch"><button data-role="owner">My dog</button><button class="on">I walk</button></div>';
+function renderWalkerHome() {
+  const props = walkerProps().filter(p => S.areas.has(p.area));
+  $('#plist').innerHTML = props.length ? props.map(pcard).join('') : `<p style="padding:0 var(--p) 26px;line-height:1.4" class="soft">No walks in these neighbourhoods this week. Add another neighbourhood to see more.</p>`;
+  $('#w-newcount').textContent = props.length + ' new this week';
+  const sel = AREAS.filter(a => S.areas.has(a));
+  $('#area-chip span').textContent = sel.length === AREAS.length ? 'All neighbourhoods' : sel.length === 0 ? 'No neighbourhoods' : sel.length <= 2 ? sel.join(', ') : sel.length + ' neighbourhoods';
+  $('#area-chip').classList.toggle('on', sel.length !== AREAS.length);
+  $('#w-today').innerHTML = S.newWalker
+    ? `<div class="hero tall disc c-sun">${sw}<h1>You're in,<br>Sam</h1><img class="cut person" src="img/sam.webp" alt="Sam smiling" style="--t:152px"></div><div class="pad"><p style="font-size:19px;line-height:1.42">You're verified and trained. Accept a walk below, and you start once the owner chooses you and you've met.</p></div>`
+    : S.walkDone
+      ? `<div class="hero tall c-sky disc">${sw}<h1>Nice walk,<br>Sam</h1><img class="cut max-face" src="img/max-close.webp" alt="Max, tongue out"></div><div class="pad"><b style="font-size:34px;font-weight:800;letter-spacing:-.01em;line-height:1.1">$16.50 earned</b><p class="soft" style="margin-top:4px">Max is home and Jess has the report.</p></div>`
+      : `<div class="hero tall c-grass">${sw}<h1>Walk Max<br>at 12:30</h1><img class="cut max-face" src="img/max-close.webp" alt="Max, tongue out"></div><div class="pad" style="padding-top:20px"><div class="split" style="align-items:baseline"><b style="font-size:34px;font-weight:800;letter-spacing:-.01em;line-height:1.1">$16.50</b><span class="soft">30 min, Jess in Riverside</span></div><button class="btn" style="margin-top:14px" data-go="w-live">Start walk</button></div>`;
+}
+function walkerProps() { return S.newWalker ? PROPS : PROPS.filter(p => p.id !== 'max'); }
+function renderAreas() {
+  const base = walkerProps();
+  $('#arealist').innerHTML = AREAS.map(a => { const n = base.filter(p => p.area === a).length; return `<button class="ck${S.areas.has(a) ? ' on' : ''}" data-area="${a}" aria-pressed="${S.areas.has(a)}">${a}${MY_AREAS.includes(a) ? ', your area' : ''}<span class="cnt">${n} walk${n === 1 ? '' : 's'}</span></button>`; }).join('');
+  const n = base.filter(p => S.areas.has(p.area)).length;
+  $('#area-apply').textContent = n ? `Show ${n} walk${n === 1 ? '' : 's'}` : 'Done';
+}
+function renderUpcoming() {
+  $('#upcoming').innerHTML = UPCOMING.map((u, i) => `<div class="line${u.skip ? ' off' : ''}"><span class="day${u.skip ? '' : ' on'}" style="flex:none" aria-hidden="true">${u.l}</span><span><b>${u.d}</b><span>${u.skip ? 'Skipped, no charge' : '12:30 with Sam, $22'}</span></span><button class="pill" data-skip="${i}">${u.skip ? 'Undo' : 'Skip'}</button></div>`).join('');
+}
+
+/* router */
+function show(id, mode) {
+  const next = document.getElementById(id);
+  if (!next || !NAMES[id]) return;
+  if (id === 'profile' && !$('#prof').innerHTML) renderProfile(S.walker);
+  if (id === 'report') renderReport(S.rep);
+  if (id === 'w-near') renderWalkerHome();
+  if (id === 'w-profile') renderWalkerProfile();
+  if (id === 'welcome') S.role = 'new';
+  else if (id.startsWith('w-')) S.role = 'walker';
+  else if (id !== 'start') S.role = 'owner';
+  if (mode === 'replace') S.stack[S.stack.length - 1] = id;
+  else if (mode !== 'back') S.stack.push(id);
+  $$('.scr.on').forEach(s => s.classList.remove('on'));
+  next.classList.add('on');
+  $('.app').scrollLeft = 0;
+  if (mode !== 'back') { const m = $('.main', next); if (m) m.scrollTop = 0; }
+  $('#pb-name').textContent = NAMES[id];
+  $$('.side [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === id));
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  if (parent !== window) parent.postMessage({ walks: id }, location.origin);
+}
+function back() {
+  if (S.stack.length > 1) { S.stack.pop(); show(S.stack[S.stack.length - 1], 'back'); }
+  else show('start', 'replace');
+}
+let tt;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2800); }
+function sheet(id) { $$('.sheet.on').forEach(s => s.classList.remove('on')); if (id) $('#sh-' + id).classList.add('on'); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-close]');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.close) return sheet();
+  if (d.home) { sheet(); S.stack = ['start']; return show(d.home); }
+  if (d.toast) return toast(d.toast);
+  if (d.sheet) { if (d.sheet === 'areas') renderAreas(); return sheet(d.sheet); }
+  if (d.area) { S.areas.has(d.area) ? S.areas.delete(d.area) : S.areas.add(d.area); renderAreas(); return renderWalkerHome(); }
+  if (d.areas) { S.areas = new Set(d.areas === 'mine' ? MY_AREAS : AREAS); renderAreas(); return renderWalkerHome(); }
+  if (d.back) return back();
+  if (d.tabacct) return toast(S.role === 'walker' ? 'Account is another tab of the app. Your earnings and weekly payouts live there. Not designed in this prototype.' : 'Account is another tab of the app, not part of this prototype.');
+  if (d.tabwalks) { S.stack = ['start']; return show(S.role === 'walker' ? 'w-near' : S.role === 'new' ? 'welcome' : 'walks'); }
+  if (d.role) return show(d.role === 'walker' ? 'w-near' : 'walks', 'replace');
+  if (d.skip) { const u = UPCOMING[+d.skip]; u.skip = !u.skip; renderUpcoming(); return toast(u.skip ? `${u.d} skipped. No charge, and Sam is told.` : `${u.d} is back on the plan.`); }
+  if (d.cancelplan) { sheet(); return toast('Plan cancelled. No more walks are booked or charged.'); }
+  if (d.swap) return show(d.swap, 'replace');
+  if (d.go) { if (t.closest('.side,.pbar,.flow,.allscr')) { S.newWalker = false; S.walkDone = false; } if (t.closest('.side,.pbar,.allscr')) S.stack = d.go === 'start' ? [] : ['start']; if (d.go === 'profile') renderProfile(S.walker); return show(d.go); }
+  if (d.report) { renderReport(+d.report); return show('report'); }
+  if (d.rate) { WALKS[S.rep].r = +d.rate; renderStars(); renderHistory(); return; }
+  if (d.walker) { renderProfile(d.walker); return show('profile'); }
+  if (d.walkerview) { renderProfile(d.walkerview, 'plan'); return show('profile'); }
+  if (d.opin) { S.omap = d.opin; return renderOMap(); }
+  if (d.ppin) { S.pmap = d.ppin; return renderPMap(); }
+  if (d.prop) { if (d.prop === 'max') return show('w-proposal'); return toast("Only Max's proposal is built in this prototype."); }
+  if (d.photo) { $('#ph-img').src = d.photo; return sheet('photo'); }
+  if (d.day) { const i = +d.day; S.days.has(i) ? S.days.delete(i) : S.days.add(i); return renderPrice(); }
+  if (d.len) { S.len = +d.len; return renderPrice(); }
+  if (d.log) { if (logHeld) { logHeld = false; return; } const L = S.log[d.log], t = clockAt(elapsed()); L.ts.push(t); renderLogs(); if ($('#sh-end').classList.contains('on')) renderEnd(); return toast(d.log === 'photo' ? `Photo added at ${t}. Hold the tile to remove it.` : `Logged ${d.log} at ${t}. Hold the tile to undo.`); }
+  if (d.end) {
+    if (d.end === 'pee' || d.end === 'poo') { const L = S.log[d.end]; if (L.ts.length) L.ts = []; else L.ts.push(clockAt(elapsed())); renderLogs(); }
+    if (d.end === 'water') S.endw = !S.endw;
+    if (d.end === 'door') S.endd = S.endd ? null : clockAt(elapsed());
+    return renderEnd();
+  }
+  if (t.id === 'finish') { sheet(); S.walkDone = true; S.stack = ['start']; show('w-near'); return toast('Report sent to Jess. You earned $16.50 for this walk.'); }
+  if (d.chip) { t.setAttribute('aria-pressed', t.classList.toggle('on')); return; }
+  if (d.adddoc) { S.aid = true; if ($('#w-profile').classList.contains('on')) renderWalkerProfile(); $('#doc-aid').innerHTML = `<div><b>Dog first-aid certificate</b><span class="soft sm">first-aid.pdf, 210 KB, optional</span></div><span class="ok"></span>`; return toast('Certificate added. Owners see it on your profile.'); }
+  if (t.id === 'post') { $('#prof').innerHTML = ''; renderChoose(); return show('choose'); }
+  if (t.id === 'pick') {
+    const w = WALKERS.find(x => x.id === S.walker), first = w.full.split(' ')[0];
+    $('#bk-title').textContent = `${first} will walk Max`;
+    $('#bk-text').textContent = `Next: meet ${first} before the first walk, at home or at the Riverside store. Call through a masked number to set a time. The first walk unlocks when you both tap "We've met".`;
+    $('#bk-call').textContent = `Call ${first} to set up the meeting`;
+    $('#bk-call').dataset.toast = `Calling ${first} through a masked number. Neither of you sees the other's real number.`;
+    $('#bk-plan').textContent = list([...S.days].sort().map(i => DAYN[i])) + ' at ' + $('#f-time').value;
+    $('#bk-price').textContent = '$' + PRICE[S.len] + ' a walk';
+    return sheet('booked');
+  }
+  if (t.id === 'approve') {
+    $$('#steps li').forEach(li => { li.className = 'done'; });
+    $('#steps li:nth-child(2) small').textContent = 'Approved by Priya from our team';
+    $('#steps li:nth-child(3) small').textContent = 'Clear';
+    $('#steps li:nth-child(4) small').textContent = 'Done at the Riverside store';
+    $('#steps li:nth-child(5) small').textContent = 'You can see walks near you now';
+    S.newWalker = true; S.walkDone = false;
+    $('#rev-title').innerHTML = "You're in,<br>Sam"; $('#rev-sub').textContent = 'Checked, trained and ready. Walks near you are open now.';
+    const b = $('#browse'); b.disabled = false; b.textContent = 'Browse walks near you'; b.dataset.go = 'w-near';
+    t.remove();
+    return toast('Approved. In real life this takes up to 2 working days and a 1-hour training.');
+  }
+});
+
+/* walker: walk in progress */
+const T0 = Date.now() - 872 * 1000;
+const elapsed = () => Math.floor((Date.now() - T0) / 1000);
+const clockAt = s => { const t = 12 * 60 + 31 + Math.floor(s / 60); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+S.log = { pee: { ts: ['12:41'] }, poo: { ts: [] }, water: { ts: [] }, photo: { ts: ['12:44'] } };
+S.endw = false; S.endd = null;
+const LOGS = [['pee', 'Pee', 'pee'], ['poo', 'Poo', 'bag'], ['water', 'Water', 'bowl'], ['photo', 'Photo', 'camera']];
+function renderLogs() {
+  $('#logs').innerHTML = LOGS.map(([k, label, i]) => {
+    const L = S.log[k], n = L.ts.length, t = L.ts[n - 1];
+    const sub = !n ? 'Tap to log' : k === 'photo' ? `${n} photo${n > 1 ? 's, last' : ' at'} ${t}` : n > 1 ? `${n} times, last ${t}` : `At ${t}`;
+    return `<button class="log${n ? ' on' : ''}" data-log="${k}">${ic(i)}<span><b>${label}</b><small>${sub}</small></span></button>`;
+  }).join('');
+}
+function renderEnd() {
+  const P = S.log.pee.ts, Q = S.log.poo.ts;
+  const items = [[1, 'Picked up on time, GPS and photo'], [1, 'Harness checked'], [P.length, P.length ? 'Pee at ' + P[P.length - 1] : "Pee: didn't go. Tap if he did", 'pee'], [Q.length, Q.length ? 'Poo at ' + Q[Q.length - 1] : "Poo: didn't go. Tap if he did", 'poo'], [S.endw, 'Fresh water at home', 'water'], [S.endd, S.endd ? 'Door locked, photo taken ' + S.endd : 'Door locked. Take a photo', 'door']];
+  $('#endlist').innerHTML = items.map(([on, label, key]) => key ? `<button class="ck${on ? ' on' : ''}" data-end="${key}">${label}</button>` : `<div class="ck on">${label}</div>`).join('');
+  const ok = S.endw && S.endd;
+  $('#finish').disabled = !ok;
+  $('#end-hint').textContent = ok ? 'All done. Jess gets the report with your photos and the route.' : "Water and the door photo are required. Pee and poo aren't: dogs don't always go.";
+}
+function tick() {
+  const s = elapsed(), m = Math.floor(s / 60), left = Math.max(0, 30 - m);
+  const time = m + ':' + String(s % 60).padStart(2, '0');
+  const dist = `${(s / 60 * 0.048).toFixed(1)} mi, ${left ? left + ' min to go' : '30 min reached'}`;
+  $$('[data-t="time"]').forEach(e => { e.textContent = time; });
+  $$('[data-t="dist"]').forEach(e => { e.textContent = dist; });
+  $$('[data-t="bar"]').forEach(e => { e.style.width = Math.min(100, s / 18) + '%'; });
+  $('#lock-clock').textContent = clockAt(s);
+}
+let logT = null, logHeld = false;
+const endLogHold = () => { clearTimeout(logT); $$('.log.press').forEach(b => b.classList.remove('press')); };
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.log'); logHeld = false;
+  if (!b || !S.log[b.dataset.log].ts.length) return;
+  b.classList.add('press');
+  logT = setTimeout(() => {
+    const k = b.dataset.log, t = S.log[k].ts.pop(); logHeld = true; endLogHold(); renderLogs();
+    if ($('#sh-end').classList.contains('on')) renderEnd();
+    if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(30);
+    toast(k === 'photo' ? `Removed the photo from ${t}.` : `Removed ${k} at ${t}.`);
+  }, 700);
+});
+['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, endLogHold));
+document.addEventListener('pointerout', e => { const b = e.target.closest('.log.press'); if (b && !b.contains(e.relatedTarget)) endLogHold(); });
+document.addEventListener('contextmenu', e => { if (e.target.closest('.log')) e.preventDefault(); });
+const holdBtn = $('#hold');
+let holdT = null, held = false;
+const endHold = () => { clearTimeout(holdT); holdBtn.classList.remove('press'); };
+holdBtn.addEventListener('pointerdown', () => { held = false; holdBtn.classList.add('press'); holdT = setTimeout(() => { held = true; endHold(); renderEnd(); sheet('end'); }, 900); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => holdBtn.addEventListener(ev, endHold));
+holdBtn.addEventListener('contextmenu', e => e.preventDefault());
+holdBtn.addEventListener('click', e => { if (e.detail === 0) { renderEnd(); sheet('end'); } else if (!held) toast('Press and hold to end the walk, so a bump in your pocket can\'t end it.'); held = false; });
+setInterval(tick, 1000);
+
+/* the portfolio page around the phone can open a screen */
+window.openScreen = id => { sheet(); S.newWalker = false; S.walkDone = false; S.stack = ['start']; show(id); };
+if (parent !== window) document.documentElement.classList.add('in-page');
+
+/* boot */
+renderLogs(); tick();
+renderRecent(); renderHistory(); renderPrice(); renderChoose(); renderOMap(); renderPMap(); renderUpcoming(); renderWalkerHome();
+$('.app').addEventListener('scroll', e => { e.target.scrollLeft = 0; e.target.scrollTop = 0; });
+const start = decodeURIComponent(location.hash.slice(1));
+if (NAMES[start] && start !== 'start') { S.stack = ['start']; show(start); } else show('start');
+/* a #screen link must not scroll the page to that screen */
+addEventListener('load', () => { scrollTo(0, 0); setTimeout(() => scrollTo(0, 0), 60); });
+}
+</script>
+</body>
+</html>
