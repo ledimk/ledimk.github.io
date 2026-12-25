@@ -105,8 +105,10 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .said-1 .say--1, .said-2 .say--2 { opacity: 1; transform: none; }
 
 /* ── Opening statement ── */
-.lead { padding-block: clamp(56px, 8vw, 124px) clamp(8px, 2vw, 32px); }
-.lead p { font-size: var(--lead); line-height: 1.32; max-width: 27em; letter-spacing: -0.006em; }
+.lead { display: grid; grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); gap: 28px 32px; align-items: start; padding-block: clamp(56px, 8vw, 124px) clamp(8px, 2vw, 32px); }
+.lead__say { font-size: clamp(31px, 4vw, 60px); line-height: 1.14; letter-spacing: -0.018em; max-width: 15em; text-wrap: balance; }
+.lead__how { max-width: 29em; padding-top: clamp(0px, 0.7vw, 11px); }      /* level with the top of the big letters */
+.lead__how p + p { margin-top: 0.8em; }
 
 /* ── Work ── */
 .section { padding-top: clamp(64px, 8.4vw, 132px); scroll-margin-top: -24px; }
@@ -611,7 +613,7 @@ code i { font-style: normal; color: var(--blue); }
   .row__what, .row__label { max-width: none; }
   .more li { grid-template-columns: minmax(0, 1fr); }
   .more small { text-align: left; }
-  .about, .part { grid-template-columns: minmax(0, 1fr); }
+  .about, .part, .lead { grid-template-columns: minmax(0, 1fr); }
   .case-h h1 { font-size: clamp(44px, 13vw, 90px); }
   .shots { margin-inline: calc(var(--gutter) * -0.4); }
   .shots--phone { justify-content: start; grid-auto-columns: min(62vw, 270px); }
