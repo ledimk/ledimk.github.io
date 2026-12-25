@@ -351,6 +351,7 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .swap li::before { content: counter(step); flex: none; width: 0.7em; font: 660 var(--body)/1.35 var(--display); color: var(--mute); }
 .swap > :last-child li::before { color: var(--blue); }
 .keep { display: inline-block; white-space: nowrap; }
+.line { display: block; text-wrap: balance; }      /* a sentence that starts its own line and may still wrap */
 .stores ul { margin-top: 0; }
 .app { margin: 18px 0 0; }
 .app img { display: block; width: clamp(72px, 7vw, 104px); height: auto; border-radius: 25%; }
@@ -361,6 +362,8 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .tele figcaption { margin-top: 12px; font-size: var(--small); color: var(--mute); }
 .still { margin: clamp(36px, 4.4vw, 68px) 0 0; }
 .still img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--round); }
+.shots + .note { margin-top: 16px; }
+.shots + .note + .part { padding-top: clamp(48px, 5.6vw, 84px); }
 .still + .part { padding-top: clamp(48px, 5.6vw, 84px); }
 
 .growth { margin: clamp(30px, 3.2vw, 48px) 0 0; }
@@ -537,6 +540,7 @@ code i { font-style: normal; color: var(--blue); }
   .row { grid-template: "name" auto "what" auto "num" auto "label" auto / minmax(0, 1fr); row-gap: 8px; }
   .row__name { font-size: clamp(46px, 14.4vw, 84px); }
   .row__num { font-size: clamp(68px, 20vw, 130px); margin-top: 26px; }
+  .row__num--tail { margin-bottom: 12px; }      /* room for a letter that hangs below the line */
   .row__what, .row__label { max-width: none; }
   .more li { grid-template-columns: minmax(0, 1fr); }
   .more small { text-align: left; }
