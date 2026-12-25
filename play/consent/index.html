@@ -118,7 +118,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #4C64
 .mid .rec,.slim .rec,.mid .tabs,.slim .tabs{display:none}
 .mid .stage{width:auto;flex:1}.mid .place{left:139px;right:139px}.mid .mic,.slim .mic{display:none}
 /* a phone: pick a story, read the hint, tap the screen */
-.slim .cols{width:416px;height:auto;display:block;overflow:visible}
+.slim .cols{height:auto;display:block;overflow:visible}
 .slim .side{width:auto;padding:16px 0 14px;gap:12px;overflow:visible}
 .slim .head{padding:0 18px}.slim .head h1,.slim .head p{display:none}.slim.in-page .head{display:none}
 .slim .picker{flex-direction:row;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 18px}
@@ -2817,8 +2817,8 @@ const fit = () => {
   const w = root.clientWidth, mode = w >= 1100 ? 'wide' : w >= 660 ? 'mid' : 'slim';
   root.classList.remove('wide', 'mid', 'slim'); root.classList.add(mode);
   if (mode !== 'wide' && !/^s/.test(app.state.scenario)) app.pick('s1');
-  const W = { wide: 1480, mid: Math.max(790, w), slim: 416 }[mode];
-  cols.style.width = mode === 'mid' ? W + 'px' : '';
+  const W = { wide: 1480, mid: Math.max(790, w), slim: Math.max(416, w) }[mode];
+  cols.style.width = mode === 'wide' ? '' : W + 'px';
   const z = Math.min(top0 ? 1.2 : 1, w / W, top0 && mode === 'wide' ? innerHeight / 900 : 9);
   cols.style.transform = `scale(${z})`;
   const h = Math.ceil(cols.offsetHeight * z);
