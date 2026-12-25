@@ -354,6 +354,14 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .app { margin: 18px 0 0; }
 .app img { display: block; width: clamp(72px, 7vw, 104px); height: auto; border-radius: 25%; }
 
+/* ── ONSCREEN: a picture inside a section, and one on its own between two ── */
+.tele { margin: clamp(26px, 2.8vw, 42px) 0 0; max-width: 600px; }
+.tele img { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.2vw, 18px); }
+.tele figcaption { margin-top: 12px; font-size: var(--small); color: var(--mute); }
+.still { margin: clamp(36px, 4.4vw, 68px) 0 0; }
+.still img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--round); }
+.still + .part { padding-top: clamp(48px, 5.6vw, 84px); }
+
 .growth { margin: clamp(30px, 3.2vw, 48px) 0 0; }
 .growth figcaption { font-size: var(--small); color: var(--mute); text-wrap: balance; }
 .growth__plot { position: relative; height: clamp(270px, 29vw, 410px); margin: 6px 0 0 32px; touch-action: pan-y; --t: 6.4; }
