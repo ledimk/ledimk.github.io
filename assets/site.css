@@ -183,9 +183,10 @@ a.chip:hover { background: #fff; color: var(--ink); }
   overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 20px; overscroll-behavior-x: contain; scrollbar-width: thin;
 }
 .shots--phone figure { scroll-snap-align: start; }
-.shots--phone img, .shots--phone .slot { width: 100%; aspect-ratio: 393 / 852; object-fit: cover; object-position: top; border-radius: clamp(24px, 2.6vw, 36px); box-shadow: 0 0 0 1px rgb(18 21 28 / 0.07), 0 26px 44px -26px rgb(18 21 28 / 0.42); }
+.shots--phone img, .shots--phone .slot { width: 100%; aspect-ratio: var(--ar, 393 / 852); object-fit: cover; object-position: top; border-radius: clamp(24px, 2.6vw, 36px); box-shadow: 0 0 0 1px rgb(18 21 28 / 0.07), 0 26px 44px -26px rgb(18 21 28 / 0.42); }
 .shots--wide { display: grid; gap: clamp(20px, 3vw, 44px); padding: clamp(14px, 3vw, 48px); }
 .shots--wide img { width: 100%; height: auto; border-radius: clamp(10px, 1.2vw, 18px); box-shadow: 0 0 0 1px rgb(18 21 28 / 0.07), 0 30px 60px -34px rgb(18 21 28 / 0.4); }
+.shots--pair { grid-template-columns: repeat(2, minmax(0, 520px)); justify-content: center; }
 .shots--wide .slot { aspect-ratio: 16 / 9; border-radius: clamp(10px, 1.2vw, 18px); }
 .slot {
   display: grid; align-content: center; justify-items: center; gap: 10px; padding: 20px; text-align: center;
@@ -206,7 +207,7 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .part li b { display: block; font: 660 var(--body)/1.35 var(--display); font-stretch: 104%; }
 .gains { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 28px 32px; margin: 0; }
 .gains div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-.gains dt { font-size: var(--small); color: var(--mute); max-width: 15em; }
+.gains dt { font-size: var(--small); color: var(--mute); max-width: 15em; text-wrap: balance; }
 .gains dd { margin: 0 0 8px; font: 400 clamp(54px, 5.8vw, 92px)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; white-space: nowrap; }
 .next { display: block; padding-top: clamp(48px, 6vw, 96px); text-decoration: none; }
 .next small { font-size: var(--small); color: var(--mute); }
@@ -316,6 +317,18 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .why td:last-child { width: 38%; padding-right: 0; font: 620 var(--body)/1.35 var(--display); font-stretch: 104%; }
 .part .links { margin-top: 0; border-top: 0; } .part .links li:first-child { padding-top: 0; }
 
+/* ── AnyMeeting: before and after ── */
+.gap { width: 100%; margin-block: clamp(24px, 2.6vw, 38px); border-collapse: collapse; line-height: 1.4; }
+.gap :is(th, td) { padding: 15px 20px 16px 0; text-align: left; vertical-align: baseline; font-weight: 400; }
+.gap thead :is(th, td) { padding-block: 0 8px; font-size: var(--small); color: var(--mute); }
+.gap tbody tr { border-top: 1px solid var(--line); }
+.gap tbody th { width: 27%; font: 620 var(--body)/1.35 var(--display); font-stretch: 104%; }
+.gap td:nth-child(2) { color: var(--mute); }
+.gap thead th:nth-child(2) { width: 30%; }
+.gap .faces { height: auto; width: calc(var(--c) * 11px); margin-right: 9px; fill: currentColor; vertical-align: -0.2em; }
+.gap td:last-child .faces { fill: var(--blue); }
+.gap__and { display: inline-block; margin-left: 18px; white-space: nowrap; }
+
 /* ── Small screens ── */
 @media (max-aspect-ratio: 6/7) { .hero { max-height: calc(var(--top) + var(--side) - 8px); } }
 @media (max-width: 1100px), (max-aspect-ratio: 3/2) {   /* no room beside the face: the lines go below it */
@@ -346,6 +359,14 @@ a.chip:hover { background: #fff; color: var(--ink); }
   .call__head { top: auto; height: clamp(92px, 10vw, 148px); }
   .part .split ul { grid-template-columns: minmax(0, 1fr); }
   .why td:last-child { width: 34%; }
+  .shots--pair { grid-template-columns: minmax(0, 1fr); }
+  .gap, .gap :is(thead, tbody) { display: block; }
+  .gap tr { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4px 20px; }
+  .gap thead td { display: none; }
+  .gap tbody tr { padding-block: 14px 16px; }
+  .gap tbody tr > * { width: auto; padding: 0; }
+  .gap tbody th { grid-column: 1 / -1; }
+  .gap__and { display: block; margin: 6px 0 0; }
   .row { grid-template: "name" auto "what" auto "num" auto "label" auto / minmax(0, 1fr); row-gap: 8px; }
   .row__name { font-size: clamp(46px, 14.4vw, 84px); }
   .row__num { font-size: clamp(68px, 20vw, 130px); margin-top: 26px; }
