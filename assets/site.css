@@ -187,6 +187,11 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .shots--wide { display: grid; gap: clamp(20px, 3vw, 44px); padding: clamp(14px, 3vw, 48px); }
 .shots--wide img { width: 100%; height: auto; border-radius: clamp(10px, 1.2vw, 18px); box-shadow: 0 0 0 1px rgb(18 21 28 / 0.07), 0 30px 60px -34px rgb(18 21 28 / 0.4); }
 .shots--pair { grid-template-columns: repeat(2, minmax(0, 520px)); justify-content: center; }
+.shots--flush.shots--phone { --gap: clamp(2px, 0.6vw, 8px); grid-auto-columns: clamp(230px, (100% - (var(--n) - 1) * var(--gap)) / var(--n), 320px); padding-inline: clamp(12px, 2.4vw, 36px); }      /* art with its own background, the same colour as the panel */
+.shots--flush :is(img, .slot) { border-radius: 0 !important; box-shadow: none !important; }
+.shots--flush figcaption { margin-top: 6px; padding-inline: 7.3%; }
+.shots--flush.shots--wide figcaption { padding-inline: 1.3%; }
+.shots--flush.shots--phone figure:first-child figcaption { padding-left: 3%; }
 .shots--wide .slot { aspect-ratio: 16 / 9; border-radius: clamp(10px, 1.2vw, 18px); }
 .slot {
   display: grid; align-content: center; justify-items: center; gap: 10px; padding: 20px; text-align: center;
@@ -329,6 +334,38 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .gap td:last-child .faces { fill: var(--blue); }
 .gap__and { display: inline-block; margin-left: 18px; white-space: nowrap; }
 
+/* ── Unite: reviews and the growth line ── */
+.votes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(24px, 3.4vw, 56px); margin-top: clamp(28px, 3vw, 44px); }
+.votes h3 { padding-bottom: 10px; font-size: var(--body); font-weight: 660; font-stretch: 104%; }
+.votes blockquote { margin: 0; padding-block: 16px 20px; border-top: 1px solid var(--line); }
+.votes blockquote p { margin-block: 6px 8px; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.36; }
+.votes footer { font-size: var(--small); color: var(--mute); }
+.stars { font: 17px/1 "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif; letter-spacing: 0.12em; color: var(--warn); }
+.stars i { font-style: normal; color: #C6C7C6; }
+.votes > :last-child .stars { color: var(--blue); }
+
+.growth { margin: clamp(30px, 3.2vw, 48px) 0 0; }
+.growth figcaption { font-size: var(--small); color: var(--mute); text-wrap: balance; }
+.growth__plot { position: relative; height: clamp(270px, 29vw, 410px); margin: 6px 0 0 32px; touch-action: pan-y; --t: 6.4; }
+.growth svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.growth :is(line, path) { fill: none; vector-effect: non-scaling-stroke; }
+.growth line { stroke: var(--line); }
+.growth path { stroke: var(--blue); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.growth rect { fill: var(--blue); opacity: 0.1; }
+.growth__plot > span { position: absolute; bottom: calc(var(--y) / var(--t) * 100%); pointer-events: none; }
+.growth__tick { left: -32px; translate: 0 50%; font-size: var(--small); line-height: 1; color: var(--mute); font-variant-numeric: tabular-nums; }
+.growth__note { left: calc(var(--x) / 23 * 100%); padding-bottom: 6px; font: 620 var(--body)/1.25 var(--display); font-stretch: 100%; }
+.growth__note small { display: table; background: var(--paper); font: 400 var(--small)/1.4 var(--text); color: var(--mute); }
+.growth__end { right: 0; padding-bottom: 8px; font: 400 clamp(48px, 5vw, 76px)/0.9 var(--figure); font-variant-numeric: lining-nums; }
+.growth__pin { position: absolute; left: calc(var(--at) * 100%); top: 0; bottom: 0; width: 1px; background: var(--mute); pointer-events: none; }
+.growth__pin::after { content: ""; position: absolute; left: -6px; bottom: calc(var(--up) * 100% - 6px); width: 13px; height: 13px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 2px var(--paper); }
+.growth__tip { position: absolute; left: calc(var(--at) * 100%); top: 0; translate: 12px 0; padding: 9px 13px 10px; border-radius: 12px; background: var(--ink); color: #fff; white-space: nowrap; pointer-events: none; }
+.growth__tip[data-side="left"] { translate: calc(-100% - 12px) 0; }
+.growth__tip b { display: block; font: 640 var(--body)/1.2 var(--display); }
+.growth__tip span { font-size: var(--small); line-height: 1.3; }
+.growth :is(.growth__pin, .growth__tip)[hidden] { display: none; }
+.growth__x { display: flex; justify-content: space-between; margin: 9px 0 0 32px; font-size: var(--small); color: var(--mute); }
+
 /* ── Small screens ── */
 @media (max-aspect-ratio: 6/7) { .hero { max-height: calc(var(--top) + var(--side) - 8px); } }
 @media (max-width: 1100px), (max-aspect-ratio: 3/2) {   /* no room beside the face: the lines go below it */
@@ -377,6 +414,8 @@ a.chip:hover { background: #fff; color: var(--ink); }
   .case-h h1 { font-size: clamp(44px, 13vw, 90px); }
   .shots { margin-inline: calc(var(--gutter) * -0.4); }
   .shots--phone { justify-content: start; grid-auto-columns: min(62vw, 270px); }
+  .shots--flush.shots--phone { grid-auto-columns: min(70vw, 310px); }
+  .votes { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
