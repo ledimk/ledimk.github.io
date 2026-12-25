@@ -10,6 +10,7 @@
 
   /* advance of one letter at any width, in em, read from the font itself */
   const table = new Map();
+  let arrived = false;                                  // the real typeface is here; before that, letters keep still
   let probe;
   function advance(ch, weight, w) {
     const key = ch + weight;
@@ -61,7 +62,7 @@
         const s = document.createElement('span');
         s.textContent = ch === ' ' ? '\u00a0' : ch;
         show.append(s);
-        return { ch: s.textContent, s };
+        return { ch: s.textContent, s, b: 0 };
       });
       el.replaceChildren(read, show);
       this.x = 0; this.vx = 0; this.tx = 0;             // where the wave is, 0 to 1 along the word
@@ -79,7 +80,13 @@
         this.fs = Math.min(this.cap, this.box / em);
         this.el.style.fontSize = this.fs.toFixed(2) + 'px';
       } else {
+        this.el.style.fontSize = '';
         this.fs = parseFloat(cs.fontSize);
+        const rest = this.total(REST, 0);
+        if (rest > this.box) {                          // a long name on a very small phone
+          this.fs *= this.box / rest;
+          this.el.style.fontSize = this.fs.toFixed(2) + 'px';
+        }
       }
       this.draw();
     }
@@ -89,7 +96,7 @@
       return n * this.fs;
     }
     draw() {
-      if (!this.box) return;
+      if (!this.box || !arrived) return;
       const n = this.letters.length, reach = this.fit ? 0.17 : 0.3;
       this.letters.forEach((l, i) => {
         const d = ((i + 0.5) / n - this.x) / reach;
@@ -156,8 +163,13 @@
     document.documentElement.classList.add('type-on');
     let t; addEventListener('resize', () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => all.forEach(w => w.size())); });
   };
+  /* On a slow connection the page starts in a fallback face, whose letters have other widths.
+     When the real one arrives, forget those and measure again. */
   const face = document.fonts && document.fonts.load
-    ? Promise.race([document.fonts.load('800 40px "Anybody"', 'Dmitrii'), new Promise(r => setTimeout(r, 2500))])
+    ? document.fonts.load('800 40px "Anybody"', 'Dmitrii').then(got => {
+        if (!got.length) return;                         // blocked or offline: stay with the fallback
+        arrived = true; table.clear(); all.forEach(w => w.size());
+      }).catch(() => {})
     : Promise.resolve();
-  window.Type.ready = face.then(start, start);
+  window.Type.ready = Promise.race([face, new Promise(r => setTimeout(r, 2500))]).then(start);
 })();

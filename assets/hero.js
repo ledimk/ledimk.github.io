@@ -223,21 +223,42 @@
 
   const pose = () => { clock = 1.32; voice = 0.8; for (let i = 0; i < count; i++) heights[i] = wants(i); draw(); };
 
-  photo.decode().then(() => {
+  /* Safari on iPhone can say the photo is decoded a moment before it can be used. Handing it over
+     then draws a black square. So hand it over, look at what was really drawn, and try again if it is
+     not the portrait. Until it is, the plain photo stays on the page. */
+  const texture = gl.createTexture();
+  function drawn(x, y) {                                 // the pixel at a point of the photo, from 0 to 1
+    const p = new Uint8Array(4), px = v => Math.round(v * dpr);
+    gl.readPixels(px(box[0] + box[2] * x), canvas.height - px(box[1] + box[2] * y), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, p);
+    return p;
+  }
+  function takePhoto() {
+    while (gl.getError() && !gl.isContextLost());        // forget older errors
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, photo);
+    if (gl.getError()) return false;
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    layout(); heights.fill(radius);
+    layout(); heights.fill(radius); level.fill(0); draw();
+    const face = drawn(0.487, 0.3), wall = drawn(0.14, 0.12);   // the forehead, and the empty corner beside the hair
+    return !gl.getError() && face[3] > 250 && face[0] > 60 && wall[3] < 5;
+  }
+  function start(tries) {
+    if (gl.isContextLost()) return;
+    if (!takePhoto()) { if (tries < 24) setTimeout(start, 60 + tries * 30, tries + 1); return; }
     hero.classList.add('glass-on');
     ready = true;
-    if (still) pose(); else { draw(); wake(); }
-    addEventListener('resize', () => { layout(); still ? pose() : draw(); });
-  }).catch(() => {});
+    if (still) pose(); else wake();
+    addEventListener('resize', () => { if (ready) { layout(); still ? pose() : draw(); } });
+  }
+  photo.decode().then(() => start(0)).catch(() => {});
+  canvas.addEventListener('webglcontextlost', () => {    // phones take the graphics back from pages in the background
+    ready = false; cancelAnimationFrame(raf); raf = 0; hero.classList.remove('glass-on');
+  });
 
   // change the look while the page is open, e.g. heroLook({ bend: 0.5 })
   window.heroLook = next => {
