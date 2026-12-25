@@ -201,7 +201,7 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .slot code { font: 13px/1.4 ui-monospace, Menlo, monospace; color: var(--mute); overflow-wrap: anywhere; }
 
 .part { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 14px 32px; padding-block: clamp(36px, 4.4vw, 68px); border-bottom: 1px solid var(--line); }
-.shots + .part { padding-top: clamp(48px, 5.6vw, 84px); }
+:is(.shots, .wire) + .part { padding-top: clamp(48px, 5.6vw, 84px); }
 .part__first { font-size: clamp(21px, 1.8vw, 27px); line-height: 1.38; max-width: 28em; }
 .part p + p { margin-top: 0.9em; }
 .part p:not(.part__first), .part ul { max-width: 34em; }
@@ -424,6 +424,58 @@ a.chip:hover { background: #fff; color: var(--ink); }
 .plan .growth__tip { left: var(--tx); top: var(--ty); translate: 0 calc(-100% - 10px); z-index: 1; width: max-content; max-width: min(100%, 24em); white-space: normal; }
 .plan .growth__tip[hidden] { display: none; }
 
+/* Voice Agents: the call diagram and the four handshakes */
+code { font: 500 0.88em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+code i { font-style: normal; color: var(--blue); }
+.wire { --edge: rgb(255 255 255 / 0.2); --soft: #AEB4C0; --glow: #7FA8FF; margin-top: clamp(32px, 4vw, 60px); padding: clamp(20px, 3vw, 48px); border-radius: var(--round); background: var(--ink); color: #fff; }
+.wire__pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.wire__pick button { padding: 9px 17px 10px; border: 1px solid var(--edge); border-radius: 99px; background: none; color: #fff; font: 600 16px/1.2 var(--display); font-stretch: 104%; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.wire__pick button:hover { background: rgb(255 255 255 / 0.12); }
+.wire__pick button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.wire__pick button:focus-visible { outline-color: var(--glow); }
+.wire__map { display: grid; grid-template-columns: minmax(0, 4fr) minmax(100px, 2.6fr) minmax(0, 7fr) minmax(268px, 6fr) minmax(0, 4.4fr); align-items: center; margin-top: clamp(24px, 3vw, 44px); }
+.wire__box { padding: 18px 20px 20px; border: 1px solid var(--edge); border-radius: clamp(14px, 1.4vw, 20px); font-size: 16px; line-height: 1.4; color: var(--soft); }
+.wire__box h3 { margin: 0 0 6px; font: 660 var(--body)/1.25 var(--display); font-stretch: 106%; color: #fff; }
+.wire__box p { margin: 0; }
+.wire__box ol { list-style: none; margin: 14px 0 0; padding: 0; }
+.wire__box li { position: relative; padding: 0 0 16px 26px; }
+.wire__box li:last-child { padding-bottom: 0; }
+.wire__box li b { display: block; font: 600 17px/1.35 var(--display); color: #fff; }
+.wire__box li::before { content: ""; position: absolute; left: 0; top: 6px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--soft); }
+.wire__box li:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: 20px; bottom: -4px; width: 1px; background: var(--edge); }
+.wire__box li:last-child::before { border-color: var(--glow); background: var(--glow); box-shadow: 0 0 0 5px rgb(127 168 255 / 0.22); }
+.wire__lanes { display: grid; gap: 30px; padding-inline: 12px; font-size: var(--small); line-height: 1.35; color: var(--soft); }
+.wire__lanes p { position: relative; margin: 0; padding-bottom: 14px; min-width: 0; }
+.wire__lanes b { display: block; font: 600 var(--small)/1.35 var(--display); color: #fff; }
+.wire__lanes code { display: block; font-size: 14px; color: #fff; transition: opacity 0.18s; }
+.wire__lanes code i { color: var(--glow); }
+.wire__lanes code.swap { opacity: 0; }
+.wire__lanes--sip { grid-template-rows: auto auto; }
+/* a lane is a line with an arrowhead; a dot runs along it */
+.wire__lanes p::before, .seq li::before { content: ""; position: absolute; inset: auto 0 0; height: 9px; background: currentColor; --head: polygon(0 4px, calc(100% - 8px) 4px, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, calc(100% - 8px) 5px, 0 5px); clip-path: var(--head); }
+.wire__lanes .in::before { background: var(--glow); }
+.wire__lanes .out::before, .seq .back::before { scale: -1 1; }
+.wire__lanes p::after { content: ""; position: absolute; bottom: 1px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--glow); animation: run 2.6s linear infinite; }
+.wire__lanes .out::after { background: var(--soft); animation-direction: reverse; }
+.wire__lanes--sip .in::after { animation-delay: 1.3s; }
+@keyframes run { from { left: 0; opacity: 0; } 12%, 84% { opacity: 1; } to { left: calc(100% - 12px); opacity: 0; } }
+
+.site { margin: 20px 0 0; }
+.site img { display: block; width: 100%; height: auto; border-radius: clamp(8px, 0.9vw, 14px); box-shadow: 0 0 0 1px rgb(18 21 28 / 0.09), 0 20px 36px -26px rgb(18 21 28 / 0.5); }
+.site figcaption { margin-top: 10px; font-size: var(--small); color: var(--mute); }
+/* a sequence diagram: two lifelines, and what crosses between them */
+.seq { max-width: 44em; margin: clamp(24px, 2.6vw, 38px) 0 0; }
+.seq figcaption { display: flex; justify-content: space-between; gap: 20px; }
+.seq figcaption b { padding: 9px 16px 10px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--line); font: 640 16px/1.25 var(--display); font-stretch: 104%; }
+.seq figcaption b:last-child { background: var(--ink); color: #fff; box-shadow: none; }
+.seq ol { list-style: none; margin: 0 clamp(24px, 4vw, 54px); padding: 10px 10px 4px; border-inline: 1.5px dashed #A9ADB4; }
+.part .seq li { position: relative; padding: 14px 6px 16px; border: 0; line-height: 1.4; }
+.seq li small { display: block; font-size: var(--small); color: var(--mute); }
+.seq li::before { inset-inline: -9px; }
+.seq .back { text-align: right; }
+.seq .both { text-align: center; text-wrap: balance; color: var(--blue); font: 640 var(--body)/1.4 var(--display); }
+.seq .both::before { --head: polygon(0 50%, 8px 0, 8px 3px, calc(100% - 8px) 3px, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, calc(100% - 8px) 6px, 8px 6px, 8px 100%); }
+
 /* ── Small screens ── */
 @media (max-aspect-ratio: 6/7) { .hero { max-height: calc(var(--top) + var(--side) - 8px); } }
 @media (max-width: 1100px), (max-aspect-ratio: 3/2) {   /* no room beside the face: the lines go below it */
@@ -481,8 +533,25 @@ a.chip:hover { background: #fff; color: var(--ink); }
   .plan__x span:last-child { justify-self: end; border: 0; }
   .growth__plot > .growth__mark { padding-right: 8px; }
 }
+@media (max-width: 1080px) {      /* the call runs down the page instead of across it */
+  .wire__map { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+  .wire__lanes { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: none; gap: 18px; padding: 8px 20px; }
+  .wire__lanes p { display: grid; align-content: center; min-height: 76px; padding: 10px 0 10px 20px; }
+  .wire__lanes p::before { inset: 0 auto 0 0; width: 9px; height: auto; clip-path: polygon(4px 0, 4px calc(100% - 8px), 0 calc(100% - 8px), 50% 100%, 100% calc(100% - 8px), 5px calc(100% - 8px), 5px 0); }
+  .wire__lanes .out::before { scale: 1 -1; }
+  .wire__lanes p::after { left: 1px; bottom: auto; top: 0; animation-name: fall; }
+}
+@media (max-width: 600px) {
+  .wire__lanes { gap: 14px; padding-inline: 4px; }
+  .wire__lanes p { padding-left: 18px; }
+  .wire__lanes--sip { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .wire__lanes code { font-size: 12.5px; }
+}
+@keyframes fall { from { top: 0; opacity: 0; } 12%, 84% { opacity: 1; } to { top: calc(100% - 12px); opacity: 0; } }
+@media (max-width: 820px) { .site { max-width: 460px; } }
 @media (max-width: 380px) { .plan__app h3 { max-width: 7em; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+  .wire__lanes p::after { animation: none; display: none; }
 }

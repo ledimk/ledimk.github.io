@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voice Agents, Dmitrii Konstantinov</title>
-<meta name="description" content="Voice AI agents on Vapi, ElevenLabs and Retell, built from prototype to go-live with AI coding tools.">
+<meta name="description" content="Four voice AI platforms, one phone system: how I connected ElevenLabs, Vapi, Retell and Autocalls over SIP, and made the robot an employee.">
 <link rel="canonical" href="https://techdima.github.io/work/voice-agents.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://techdima.github.io/work/voice-agents.html">
 <meta property="og:title" content="Voice Agents, Dmitrii Konstantinov">
-<meta property="og:description" content="Voice AI agents on Vapi, ElevenLabs and Retell, built from prototype to go-live with AI coding tools.">
+<meta property="og:description" content="Four voice AI platforms, one phone system: how I connected ElevenLabs, Vapi, Retell and Autocalls over SIP, and made the robot an employee.">
 <meta property="og:image" content="https://techdima.github.io/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,32 +31,76 @@
 <main class="wrap">
   <div class="case-h">
     <h1>Nobody has time to answer every call</h1>
-    <p class="case-lead">AI agents do. Mine are live with clients on three voice platforms.</p>
+    <p class="case-lead">AI agents do. I connected four voice AI platforms to a business phone system, so a robot can pick up the company’s number like anyone else on the team.</p>
     <dl class="facts"><div><dt>Product</dt><dd>Voice and text AI agents</dd></div><div><dt>Company</dt><dd>Callgear</dd></div><div><dt>Role</dt><dd>Senior product manager</dd></div><div><dt>Years</dt><dd>2024 to now</dd></div></dl>
-  </div>
-
-  <div class="shots shots--wide" style="--n:1">
-    <figure data-shot="voice-agents/01-agent-setup" data-alt="Setting up a voice agent"></figure>
+    <dl class="gains gains--top"><div><dt>voice AI platforms, all live with clients</dt><dd>4</dd></div><div><dt>way to reach them all: a SIP address</dt><dd>1</dd></div><div><dt>business clients I’ve taken from first demo to go-live</dt><dd>100+</dd></div></dl>
   </div>
 
   <section class="part">
-    <h2>The work</h2>
-    <div><p class="part__first">Callgear is where business clients run their calls. I wanted AI to take part in those conversations, not only analyse them.</p><p>I launched voice agents for business clients on three platforms: Vapi, ElevenLabs and Retell.</p></div>
+    <h2>The pain</h2>
+    <div><p class="part__first">A robot that can talk still needs a phone line.</p><p>ElevenLabs, Vapi, Retell and Autocalls all make AI agents that hold a conversation. But a business already has a number its customers know, opening hours, menus and a team. It shouldn’t have to move any of that to try a robot.</p></div>
+  </section>
+
+  <section class="part">
+    <h2>The idea</h2>
+    <div><p class="part__first">I made the robot an employee.</p><p>In a business phone system, calls go to people and teams. So the robot joined the staff list like anyone else. Where a person has an extension, the robot has a SIP URI: an address for calls that looks like an email address.</p><p>From then on, any call flow can pass it a call, and the company keeps its number, its menus and its team.</p></div>
+  </section>
+
+  <div class="shots shots--wide shots--pair">
+    <figure data-shot="voice-agents/01-robot-employee" data-alt="A window called Add an employee. The AI employee is first in the staff list, above five people, and its number is a SIP address"><figcaption>The robot in the staff list, next to its human colleagues</figcaption></figure>
+    <figure data-shot="voice-agents/02-connection" data-alt="AI employee settings: the platform, the number, the server, a username and a password, then a choice of voice or text"><figcaption>Its line: pick a platform, copy the details across</figcaption></figure>
+  </div>
+
+  <section class="part">
+    <h2>One call, end to end</h2>
+    <div><p class="part__first">Switch the platform. Only the address at the end changes.</p><p>SIP (Session Initiation Protocol) is how phone systems set up a call over the internet. The sound travels beside it as RTP, a stream of small audio packets.</p></div>
+  </section>
+
+  <div class="wire" role="group" aria-label="How a call reaches the robot">
+    <div class="wire__pick" role="group" aria-label="Voice AI platform"></div>
+    <div class="wire__map">
+      <div class="wire__box"><h3>Customer</h3><p>Calls the number they already know</p></div>
+      <div class="wire__lanes"><p class="in"><b>Calls in</b></p><p class="out"><b>Calls out</b></p></div>
+      <div class="wire__box wire__box--main"><h3>Business phone system</h3><ol><li><b>Company number</b>The same one as before</li><li><b>Call flow</b>Hours, menus, queues, teams</li><li><b>AI employee</b>One of the team, with its own address</li></ol></div>
+      <div class="wire__lanes wire__lanes--sip"><p class="in"><b>SIP URI</b><code data-address aria-live="polite"><i>number</i>@<wbr>sip.rtc.<wbr>elevenlabs.io</code></p><p class="out"><b>SIP trunk</b><span>Signs in with a username and password</span></p></div>
+      <div class="wire__box"><h3 data-platform>ElevenLabs</h3><p>The agent listens, thinks and answers</p></div>
+    </div>
+  </div>
+
+  <section class="part">
+    <h2>Four handshakes</h2>
+    <div><p class="part__first">The idea is always the same. The handshake never is.</p><p>Before the first call, the phone system and the platform have to swap details: who you are, where to send calls, how to prove it’s you. Each platform does it its own way, so I worked out all four and wrote each one up as a guide clients can follow.</p></div>
+  </section>
+
+  <section class="part part--vendor">
+    <div><h2>ElevenLabs</h2><figure class="site" data-shot="voice-agents/site-elevenlabs" data-alt="ElevenLabs’ page for AI agents: AI agents that feel human"><figcaption><a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a></figcaption></figure></div>
+    <div><p class="part__first">One address for everybody.</p><p>Every ElevenLabs customer sends calls to the same host. The part before the @ is the phone number, and that’s how it knows which agent should pick up.</p><p>So the number has to be written exactly the same way on both sides. One stray plus sign, and nobody answers.</p>
+      <figure class="seq"><figcaption><b>Phone system</b><b>ElevenLabs</b></figcaption><ol><li class="ahead"><span>The phone number, server, username, password</span></li><li class="back"><span><code><i>number</i>@sip.rtc.elevenlabs.io</code></span><small>The number decides which agent answers</small></li><li class="both"><span>Calls in and out</span></li></ol></figure></div>
+  </section>
+  <section class="part part--vendor">
+    <div><h2>Vapi</h2><figure class="site" data-shot="voice-agents/site-vapi" data-alt="Vapi’s home page: Voice agents for builders"><figcaption><a href="https://vapi.ai" target="_blank" rel="noopener">vapi.ai</a></figcaption></figure></div>
+    <div><p class="part__first">The address comes last.</p><p>First the client adds the company’s SIP trunk, a phone line that runs over the internet. Then they import the number that goes with it.</p><p>Only then does Vapi create the robot’s own address. It has to travel back to the phone system, so the guide ends there: paste it into the AI employee, and the line is open.</p>
+      <figure class="seq"><figcaption><b>Phone system</b><b>Vapi</b></figcaption><ol><li class="ahead"><span>Server, port, username, password</span><small>The SIP trunk, over UDP</small></li><li class="ahead"><span>The phone number</span></li><li class="back"><span><code><i>number</i>@<i>id</i>.sip.vapi.ai</code></span><small>Created by Vapi for this trunk</small></li><li class="both"><span>Calls in and out</span></li></ol></figure></div>
+  </section>
+  <section class="part part--vendor">
+    <div><h2>Retell</h2><figure class="site" data-shot="voice-agents/site-retell" data-alt="Retell’s home page: Next-gen AI voice agents to supercharge your contact center"><figcaption><a href="https://retellai.com" target="_blank" rel="noopener">retellai.com</a></figcaption></figure></div>
+    <div><p class="part__first">One form, two agents.</p><p>Retell takes the whole line in one place: the number, a username, a password and the termination URI, which is simply where to send the robot’s own calls.</p><p>The client then picks one agent to answer and one to call out. Both use the company’s number.</p>
+      <figure class="seq"><figcaption><b>Phone system</b><b>Retell</b></figcaption><ol><li class="ahead"><span>The phone number and termination URI</span><small>The server and port for calls out</small></li><li class="ahead"><span>Username and password</span></li><li class="back"><span><code><i>number</i>@sip.retellai.com</code></span><small>The same host for everyone</small></li><li class="both"><span>One agent answers, one calls out</span></li></ol></figure></div>
+  </section>
+  <section class="part part--vendor">
+    <div><h2>Autocalls</h2><figure class="site" data-shot="voice-agents/site-autocalls" data-alt="Autocalls’ home page: Make AI phone calls that sound human"><figcaption><a href="https://autocalls.ai" target="_blank" rel="noopener">autocalls.ai</a></figcaption></figure></div>
+    <div><p class="part__first">Both sides check who’s calling.</p><p>Autocalls gives each client a private address, and its calls out come from one fixed IP address, so the phone system knows who’s there. In return, it only accepts calls from addresses on an allowlist.</p><p>Part of the setup runs through a support chat. So the guide includes the three messages to paste into it.</p>
+      <figure class="seq"><figcaption><b>Phone system</b><b>Autocalls</b></figcaption><ol><li class="ahead"><span>The phone number, server, username, password</span></li><li class="back"><span><code><i>id</i>.sip.livekit.cloud</code></span><small>A different address for each client</small></li><li class="back"><span>Calls out from one fixed IP address</span></li><li class="ahead"><span>The IP address to put on the allowlist</span></li><li class="both"><span>Calls in and out</span></li></ol></figure></div>
   </section>
 
   <section class="part">
     <h2>How I built it</h2>
-    <div><p class="part__first">I built each integration myself with AI coding tools, from the first prototype to go-live.</p><ul><li><b>Voice agents</b>Three platforms, all live with clients.</li><li><b>Text agents</b>The same idea for written conversations.</li><li><b>AI assistant</b>Built into the product, next to the work it helps with.</li></ul></div>
+    <div><p class="part__first">I built each integration myself with AI coding tools, from the first prototype to go-live.</p><ul><li><b>Voice agents</b>They answer the company’s number, and they can call from it.</li><li><b>Text agents</b>The same idea for written conversations: the robot is an employee there too.</li><li><b>AI assistant</b>Built into the product, next to the work it helps with.</li></ul></div>
   </section>
 
-  <div class="shots shots--wide" style="--n:2">
-    <figure data-shot="voice-agents/02-conversation" data-alt="A conversation handled by a voice agent"></figure>
-    <figure data-shot="voice-agents/03-assistant" data-alt="The AI assistant inside the product"></figure>
-  </div>
-
   <section class="part">
-    <h2>What changed</h2>
-    <div><dl class="gains"><div><dt>voice platforms live with clients</dt><dd>3</dd></div><div><dt>business clients I’ve onboarded at Callgear, from demo to go-live</dt><dd>100+</dd></div></dl></div>
+    <h2>Where it got to</h2>
+    <div><p class="part__first">Four platforms, all live with clients.</p><p>A business picks the robot it likes. Everything else about its phones stays the way it was.</p></div>
   </section>
 
   <a class="next" href="glammable.html"><small>Next</small><span class="next__name" data-wave>Glammable</span></a>
@@ -64,5 +108,6 @@
 </main>
 <script src="../assets/type.js"></script>
 <script src="../assets/shots.js"></script>
+<script src="../assets/voice.js"></script>
 </body>
 </html>
