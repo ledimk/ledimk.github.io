@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consent app, Dmitrii Konstantinov</title>
+<meta name="description" content="An app that asks people if an AI may record them, and proves what they said. A clickable prototype with 16 scenarios.">
+<link rel="canonical" href="https://techdima.github.io/work/consent.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://techdima.github.io/work/consent.html">
+<meta property="og:title" content="Consent app, Dmitrii Konstantinov">
+<meta property="og:description" content="An app that asks people if an AI may record them, and proves what they said. A clickable prototype with 16 scenarios.">
+<meta property="og:image" content="https://techdima.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F1F1EF">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..800&family=Libre+Caslon+Display&family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="wrap case-top">
+  <div class="bar">
+    <a class="chip" href="../index.html">← Dmitrii Konstantinov</a>
+    <nav aria-label="Sections"><a class="chip" href="../index.html#work">Work</a><a class="chip" href="../index.html#concepts">Concepts</a><a class="chip" href="../index.html#about">About</a><a class="chip" href="../index.html#contact">Contact</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="case-h">
+    <h1><span class="line">My products listen to calls.</span> <span class="line">This one asks first</span></h1>
+    <p class="case-lead">At work I build products around recorded calls. But before any of that, someone has to ask: “Is it all right if an AI records us?” That’s an awkward thing to say to a client who has trusted you for 15 years. So I designed an app that makes the question easy to ask, and the answer easy to prove later.</p>
+    <dl class="facts"><div><dt>Product</dt><dd>Consent app for AI notetakers</dd></div><div><dt>Role</dt><dd>Research, product spec, design, prototype</dd></div><div><dt>Built with</dt><dd>Claude</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
+    <p class="note">This is a concept. The people and firms in the prototype are made up, and nothing here is legal advice.</p>
+  </div>
+
+  <section class="demo" aria-labelledby="demo-h">
+    <div class="demo__top"><h2 id="demo-h">Five people, one phone, no signal</h2><p>An advisor visits the Harrisons at home, on the 41st floor. Tap through the meeting, or pick what goes wrong. The record of who agreed to what fills in as you go.</p></div>
+    <iframe src="../play/consent/index.html" title="Clickable prototype of the consent app" loading="lazy"></iframe>
+    <a class="demo__full" href="../play/consent/index.html">Open it full screen</a>
+    <p class="demo__more" hidden>These are the nine scenarios that happen in person. The other seven, on Zoom and at the firm’s office, need a computer screen.</p>
+  </section>
+
+  <section class="part">
+    <h2>The awkward minute</h2>
+    <div><p class="part__first">The best proof is everyone saying yes on the recording. It’s also the strangest moment of the meeting.</p><p>If it feels like a legal ritual, people skip it, and the firm is left with a recording it can’t defend. So I kept it short and human.</p>
+      <ul><li><b>Ask once</b>People agree one time. At the next meeting the app already knows, and the advisor says one short line instead of the whole question.</li><li><b>Everyone answers for themselves</b>The family says yes out loud. A guest the firm doesn’t know reads the question on the phone and taps the answer.</li><li><b>The most careful answer wins</b>If one person doesn’t want the audio kept, nobody’s audio is kept. You can’t cut one voice out of a room.</li><li><b>You can see when it’s listening</b>The screen is dark only while the microphone is on.</li></ul></div>
+  </section>
+
+  <div class="shots shots--phone" tabindex="0" role="group" aria-label="One meeting, from morning to the final check" style="--n:5;--ar:380/804;--tint:#24404D;--cap:#D9E2E6">
+    <figure data-shot="consent/01-today" data-alt="The day’s meetings, with consent ready to work offline"><figcaption>08:10. The phone takes everyone’s earlier answers along.</figcaption></figure>
+    <figure data-shot="consent/02-ask" data-alt="The question to read aloud, and Emma’s two choices"><figcaption>10:02. One question, asked out loud.</figcaption></figure>
+    <figure data-shot="consent/03-guest" data-alt="The guest’s own screen: May an AI take notes today?"><figcaption>10:04. A guest answers for himself.</figcaption></figure>
+    <figure data-shot="consent/04-ended" data-alt="The meeting is saved on the phone and waits for signal"><figcaption>10:44. The meeting ends, and no AI has heard it.</figcaption></figure>
+    <figure data-shot="consent/05-synced" data-alt="The finished note after the server check"><figcaption>10:52. Every yes is checked, then the note is written.</figcaption></figure>
+  </div>
+
+  <section class="part">
+    <h2>It works offline</h2>
+    <div><p class="part__first">With no signal, the phone can’t ask a server who has already agreed. So it carries the list with it.</p><p>That’s called offline-first: the phone does the whole job alone and catches up later. It keeps the recording encrypted, locked so that nobody else can play it, and signs it in ten-second pieces, so a missing piece would show.</p><p>Back outside, the server checks four things before any AI hears the meeting:</p>
+      <ul><li><b>Is the recording complete?</b></li><li><b>Was each yes valid that day?</b></li><li><b>Does the meeting follow the firm’s current rules?</b></li><li><b>Can you hear the yes?</b></li></ul></div>
+  </section>
+
+  <section class="part">
+    <h2>When it doesn’t go to plan</h2>
+    <div><p class="part__first">People say no, walk in late and change their minds. Their answer always wins, and the advisor can still get a note.</p><p>Each bar is one recording.</p>
+      <div class="kept">
+        <div><h3>Someone says no</h3><p class="kept__bar" aria-hidden="true"><span class="gone" style="--w:1">All deleted</span></p><p>The microphone goes off at once. The advisor sums the meeting up in their own voice, and the note comes from that.</p></div>
+        <div><h3>Someone joins late</h3><p class="kept__bar" aria-hidden="true"><span class="keep" style="--w:42">Kept</span><span class="gone" style="--w:20">Cut</span><span class="keep" style="--w:38">Kept</span></p><p>The minutes before their yes are cut on the phone, before anything is uploaded.</p></div>
+        <div><h3>A latecomer says no</h3><p class="kept__bar" aria-hidden="true"><span class="keep" style="--w:42">Kept</span><span class="gone" style="--w:38">Deleted</span></p><p>Everything since they came in goes. The part before stays.</p></div>
+        <div><h3>A client asks to stop</h3><p class="kept__bar" aria-hidden="true"><span class="gone" style="--w:58">Deleted</span></p><p>Deleting is what happens unless the client says otherwise. The stop can cover future meetings too.</p></div>
+        <div><h3>The battery dies</h3><p class="kept__bar" aria-hidden="true"><span class="keep" style="--w:52">Saved</span><span class="gap" style="--w:14"></span><span class="keep" style="--w:34">Part two</span></p><p>Only seconds are lost. When the phone is back on, the app asks who’s in the room now.</p></div>
+        <div><h3>The yes can’t be heard</h3><p class="kept__bar" aria-hidden="true"><span class="hold" style="--w:1">Held, unread</span></p><p>The person confirms from a link, or someone other than the advisor checks that one clip.</p></div>
+      </div></div>
+  </section>
+
+  <div class="shots shots--wide shots--pair" style="--tint:#DCE4E8">
+    <figure data-shot="consent/06-zoom" data-alt="A Zoom call: the app has stopped listening because Mei joined and hasn’t agreed"><figcaption>On Zoom, it stops by itself when someone new joins.</figcaption></figure>
+    <figure data-shot="consent/07-console" data-alt="The firm’s console: every question and answer from one client"><figcaption>For the firm, one page shows all that a client agreed to.</figcaption></figure>
+  </div>
+
+  <section class="part">
+    <h2>What the AI got wrong</h2>
+    <div><p class="part__first">Claude’s first market comparison said this would be the first app to let people stop a recording. It wasn’t. Gong already did that.</p><p>So I rebuilt the comparison from the help pages of four products: Zoom, Gong, Jump and Zocks. Every claim got a source, or the words “not documented”.</p><p>What was really new turned out to be more useful. None of the four describes asking for consent offline, choosing between notes and audio, or a way for clients to change their mind later by themselves.</p></div>
+  </section>
+
+  <section class="part">
+    <h2>Start with the hardest room</h2>
+    <div><p class="part__first">I’d test it in person first, with one firm. Several people and no signal is the hardest case, and Zoom can reuse everything built for it.</p>
+      <dl class="gains gains--said"><div><dt>of the meetings an AI hears have a valid yes from everyone in the room</dt><dd>100%</dd></div><div><dt>at most to start, when everyone has agreed before</dt><dd>10 sec</dd></div><div><dt>at most to show everything one client agreed to</dt><dd>2 min</dd></div></dl>
+      <p>These are my targets for that first test. The price of this order is that Zoom waits, and most meetings may happen there. If the test showed that, I’d swap the two.</p></div>
+  </section>
+
+  <a class="next" href="glammable.html"><small>Next</small><span class="next__name" data-wave>Glammable</span></a>
+  <div class="foot"><span>© 2026 Dmitrii Konstantinov</span><span>Built with Claude Code</span></div>
+</main>
+<script src="../assets/type.js"></script>
+<script src="../assets/shots.js"></script>
+<script src="../assets/demo.js"></script>
+</body>
+</html>
