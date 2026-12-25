@@ -45,17 +45,17 @@
 
   <section class="part">
     <h2>The pain</h2>
-    <div><p class="part__first">I went through the top complaints, and they led to the same place: audio and video quality.</p><p>The app still used VP8, an older video codec that drained iPhone batteries. I replaced it with H.264, which iPhones support natively. That was the fix behind the better rating.</p></div>
+    <div><p class="part__first">I went through the top complaints, and they led to the same place: audio and video quality.</p><p>The app still used VP8, an older video codec (the software that compresses video for the network). iPhones have no hardware support for it, so the processor did the work and the battery paid.</p><p>I replaced it with H.264, which iPhones encode and decode in hardware. That was the fix behind the better rating.</p></div>
   </section>
 
   <section class="part">
     <h2>Closing the gap</h2>
-    <div><p class="part__first">People also said the app looked dated and couldn’t do what rival apps could. In a little over a year, it could.</p><p>Customer requests and usage data decided what came first.</p>
+    <div><p class="part__first">People also said the app looked dated and couldn’t do what rival apps could. In a little over a year, it could.</p><p>I prioritised by customer requests and product analytics in Heap.</p>
       <table class="gap"><thead><tr><td></td><th scope="col">Before</th><th scope="col">March 2023</th></tr></thead><tbody>
         <tr><th scope="row">People on screen</th><td><svg class="faces" viewBox="0 0 20 20" style="--c:2" aria-hidden="true"><rect x="0.8" y="0.8" width="8.4" height="8.4" rx="1.8"/><rect x="10.8" y="0.8" width="8.4" height="8.4" rx="1.8"/><rect x="0.8" y="10.8" width="8.4" height="8.4" rx="1.8"/><rect x="10.8" y="10.8" width="8.4" height="8.4" rx="1.8"/></svg>4</td><td><svg class="faces" viewBox="0 0 20 30" style="--c:2" aria-hidden="true"><rect x="0.8" y="0.8" width="8.4" height="8.4" rx="1.8"/><rect x="10.8" y="0.8" width="8.4" height="8.4" rx="1.8"/><rect x="0.8" y="10.8" width="8.4" height="8.4" rx="1.8"/><rect x="10.8" y="10.8" width="8.4" height="8.4" rx="1.8"/><rect x="0.8" y="20.8" width="8.4" height="8.4" rx="1.8"/><rect x="10.8" y="20.8" width="8.4" height="8.4" rx="1.8"/></svg>6 on a phone <span class="gap__and"><svg class="faces" viewBox="0 0 30 30" style="--c:3" aria-hidden="true"><rect x="0.8" y="0.8" width="8.4" height="8.4" rx="1.8"/><rect x="10.8" y="0.8" width="8.4" height="8.4" rx="1.8"/><rect x="20.8" y="0.8" width="8.4" height="8.4" rx="1.8"/><rect x="0.8" y="10.8" width="8.4" height="8.4" rx="1.8"/><rect x="10.8" y="10.8" width="8.4" height="8.4" rx="1.8"/><rect x="20.8" y="10.8" width="8.4" height="8.4" rx="1.8"/><rect x="0.8" y="20.8" width="8.4" height="8.4" rx="1.8"/><rect x="10.8" y="20.8" width="8.4" height="8.4" rx="1.8"/><rect x="20.8" y="20.8" width="8.4" height="8.4" rx="1.8"/></svg>9 on an iPad</span></td></tr>
         <tr><th scope="row">Your meetings</th><td>Start one or join one</td><td>A calendar, and the history of past meetings</td></tr>
         <tr><th scope="row">Your phone’s screen</th><td>Couldn’t be shared</td><td>Share it, and draw on what’s shared</td></tr>
-        <tr><th scope="row">Private calls</th><td>No end-to-end encryption</td><td>End-to-end encrypted when you need it</td></tr>
+        <tr><th scope="row">Private calls</th><td>No end-to-end encryption</td><td>End-to-end encryption (E2EE) when you need it: only the people in the call hold the keys</td></tr>
         <tr><th scope="row">In the car</th><td>No driving mode</td><td>Driving mode: one big mute button, camera off</td></tr>
       </tbody></table>
       <p>The app also gained AI meeting summaries, emoji reactions, picture-in-picture, widgets and dark mode.</p></div>
@@ -68,7 +68,7 @@
 
   <section class="part">
     <h2>Screen sharing</h2>
-    <div><p class="part__first">People wanted to show homework, photos and notes straight from their phone.</p><p>At first they missed it in the menu. I added a short guide on joining a call, and usage grew.</p><p>I wrote up how it works, and what iOS and Android each allow: <a href="https://habr.com/en/articles/698368/" target="_blank" rel="noopener">Look what I have!</a></p></div>
+    <div><p class="part__first">People wanted to show homework, photos and notes straight from their phone.</p><p>iOS and Android ask for permission differently. iOS shows a standard recording screen whose text you can’t change, while Android sends people out to system settings halfway through. So each platform got its own permission flow.</p><p>Then the analytics showed a discoverability problem: the button sat in the “More” menu and people didn’t notice it. I added onboarding, a short GIF shown right after joining, and usage grew.</p><p>I wrote up how it works, and what iOS and Android each allow: <a href="https://habr.com/en/articles/698368/" target="_blank" rel="noopener">Look what I have!</a></p></div>
   </section>
 
   <div class="shots shots--wide shots--pair" style="--n:2">

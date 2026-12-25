@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Speech Analytics, Dmitrii Konstantinov</title>
-<meta name="description" content="How I took AI Speech Analytics from an idea to about $600K in yearly recurring revenue, and what it changed for a Toyota dealership and a surgery centre.">
+<meta name="description" content="How I took AI Speech Analytics from an idea to about $600K in annual recurring revenue, and what it changed for a Toyota dealership and a surgery centre.">
 <link rel="canonical" href="https://techdima.github.io/work/speech-analytics.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://techdima.github.io/work/speech-analytics.html">
 <meta property="og:title" content="Speech Analytics, Dmitrii Konstantinov">
-<meta property="og:description" content="How I took AI Speech Analytics from an idea to about $600K in yearly recurring revenue, and what it changed for a Toyota dealership and a surgery centre.">
+<meta property="og:description" content="How I took AI Speech Analytics from an idea to about $600K in annual recurring revenue, and what it changed for a Toyota dealership and a surgery centre.">
 <meta property="og:image" content="https://techdima.github.io/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
     <h1>Nobody has time to listen to every call</h1>
     <p class="case-lead">So AI does the listening. It picks out the key topics in each call: what the customer wanted, where it went wrong and which deals can still be saved. Managers can spend their time coaching the team and winning those customers back.</p>
     <dl class="facts"><div><dt>Product</dt><dd>AI Speech Analytics</dd></div><div><dt>Company</dt><dd>Callgear</dd></div><div><dt>Role</dt><dd>Senior product manager</dd></div><div><dt>Years</dt><dd>2024 to now</dd></div></dl>
-    <dl class="gains gains--top"><div><dt>yearly recurring revenue, starting from an idea</dt><dd>~$600K</dd></div><div><dt>gross margin</dt><dd>~80%</dd></div><div><dt>business clients I’ve taken from first demo to go-live</dt><dd>100+</dd></div></dl>
+    <dl class="gains gains--top"><div><dt>annual recurring revenue (ARR), starting from an idea</dt><dd>~$600K</dd></div><div><dt>gross margin</dt><dd>~80%</dd></div><div><dt>business clients I’ve taken from first demo to go-live</dt><dd>100+</dd></div></dl>
   </div>
 
   <section class="call" aria-labelledby="call-h">
@@ -82,7 +82,7 @@
 
   <section class="part">
     <h2>The product</h2>
-    <div><p class="part__first">The AI understands what each call was about: a question about price, a complaint, a customer ready to buy.</p><p>Speech-to-text writes the call down. A language model picks out the topics, checks the script and sums it all up in a few lines. Each client chooses the topics that matter to them.</p><ul><li><b>Business owners</b>Get an alert while a deal at risk can still be saved.</li><li><b>Sales managers</b>See which strong leads were handled badly, and pass them to someone else.</li><li><b>Quality teams</b>Get a script score for every operator, and jump straight to the moment that matters.</li><li><b>Marketing</b>Learns what people really call about, and whether paid leads were handled well.</li></ul></div>
+    <div><p class="part__first">The AI understands what each call was about: a question about price, a complaint, a customer ready to buy.</p><p>A speech-to-text (STT) model turns the recording into a transcript. Then a large language model (LLM) reads it, tags the topics, scores the script and writes the summary. Each client chooses the topics that matter to them.</p><ul><li><b>Business owners</b>Get an alert while a deal at risk can still be saved.</li><li><b>Sales managers</b>See which strong leads were handled badly, and pass them to someone else.</li><li><b>Quality teams</b>Get a script score for every operator, and jump straight to the moment that matters.</li><li><b>Marketing</b>Learns what people really call about, and whether paid leads were handled well.</li></ul></div>
   </section>
 
   <div class="shots shots--wide shots--calls">
@@ -119,7 +119,7 @@
     </div>
     <div class="part">
       <h3>The first test failed</h3>
-      <div><p class="part__first">The tags didn’t fire. So I went through the calls one by one with the head of marketing and found out why.</p><ul class="fixes"><li><b>Every conversation was different</b>Operators had a few fixed points and no strict script. I split each complicated tag into several simple ones.</li><li><b>Patients said the operator’s lines</b>Sometimes the patient repeated the date and the doctor, and the operator just said yes. The AI didn’t count that as a booking.</li><li><b>Old bookings looked new</b>Someone calling to check a time set off the same tag. I used filters to leave those calls out.</li></ul></div>
+      <div><p class="part__first">The tags didn’t fire. So I went through the calls one by one with the head of marketing and found out why.</p><ul class="fixes"><li><b>Every conversation was different</b>Operators had a few fixed points and no strict script. I split each complicated tag into several simple ones, so the model checked one thing at a time.</li><li><b>False negatives</b>Sometimes the patient repeated the date and the doctor, and the operator just said yes. The AI missed those bookings.</li><li><b>False positives</b>Someone calling to check a time set off the same tag as a new booking. I filtered those calls out.</li></ul></div>
     </div>
     <div class="part">
       <h3>What seven days of calls showed</h3>
@@ -148,7 +148,7 @@
 
   <section class="part">
     <h2>My part</h2>
-    <div><p class="part__first">I spotted the problem, proved the product in pilots and scaled it across EMEA.</p><ul><li><b>AI vendors and architecture</b>Chose every AI vendor on accuracy, cost, speed and reliability, and designed the API and system architecture.</li><li><b>Quality in production</b>Reviewed live calls with clients, traced wrong tags to their cause, tuned the prompts and tested every change before rollout.</li><li><b>The team</b>Led five people across backend, frontend, QA and design to a release every two weeks.</li><li><b>The business side</b>Owned pricing, licensing and go-to-market.</li></ul></div>
+    <div><p class="part__first">I spotted the problem, proved the product in pilots and scaled it across EMEA.</p><ul><li><b>AI vendors and architecture</b>Chose every AI vendor, and between larger and smaller models, on accuracy, cost, latency and reliability. Designed the API and system architecture.</li><li><b>Quality in production</b>Reviewed live calls with clients, traced wrong tags to their cause, tuned the prompts and tested every change before rollout.</li><li><b>The team</b>Led five people across backend, frontend, QA and design to a release every two weeks.</li><li><b>The business side</b>Owned pricing, licensing and go-to-market.</li></ul></div>
   </section>
 
   <section class="part">
