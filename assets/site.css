@@ -11,6 +11,7 @@
 
   --display: "Anybody", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --text: "STIX Two Text", "Iowan Old Style", Georgia, serif;
+  --figure: "Libre Caslon Display", "Iowan Old Style", "Times New Roman", serif;      /* headings and results on the home page */
 
   --gutter: clamp(12px, 1.7vw, 26px);
   --pad: clamp(16px, 2.6vw, 40px);
@@ -109,30 +110,32 @@ a.chip:hover { background: #fff; color: var(--ink); }
 
 /* ── Work ── */
 .section { padding-top: clamp(64px, 8.4vw, 132px); scroll-margin-top: -24px; }
-.section > h2 { padding-bottom: clamp(18px, 2vw, 30px); }
+.section > h2 { padding-bottom: clamp(18px, 2vw, 30px); font: 400 clamp(52px, 6.2vw, 100px)/1 var(--figure); letter-spacing: -0.015em; }
+.section__sub { color: var(--mute); }
 .rows, .more, .cv { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.row {
-  display: grid; grid-template: "name num" auto "what label" auto / minmax(0, 1fr) auto;
-  column-gap: 32px; row-gap: clamp(10px, 1.1vw, 16px);
-  padding-block: clamp(22px, 2.5vw, 38px) clamp(24px, 2.7vw, 42px);
-  border-bottom: 1px solid var(--line); text-decoration: none; color: inherit;
+.rows { border-top: 0; }
+.row {                                 /* whose it is on the left, what came of it on the right */
+  display: grid; grid-template: "name num" auto "what label" auto / minmax(0, 62fr) minmax(0, 38fr);
+  column-gap: 32px; row-gap: clamp(12px, 1.3vw, 20px); align-items: baseline;
+  padding-block: clamp(30px, 3.4vw, 54px) clamp(28px, 3vw, 46px);
+  border-bottom: 1px solid #B9BBBC; text-decoration: none; color: inherit;
 }
 .row:hover { color: inherit; }
-.row__name, .row__num { font-family: var(--display); font-size: clamp(44px, 6vw, 92px); line-height: 1; }
-.row__name { grid-area: name; font-weight: 720; font-stretch: 68%; white-space: nowrap; transition: color 0.25s; }
-.row:hover .row__name, .row:focus-visible .row__name { color: var(--blue); }
-.row__num { grid-area: num; font-weight: 300; font-stretch: 74%; text-align: right; white-space: nowrap; font-variant-numeric: lining-nums; }
-.row__what { grid-area: what; max-width: 29em; }
+.row__name { grid-area: name; font: 720 clamp(44px, 6vw, 92px)/1 var(--display); font-stretch: 68%; white-space: nowrap; transition: color 0.25s; }
+.row__num { grid-area: num; font: 400 clamp(68px, 8.8vw, 140px)/0.8 var(--figure); letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: lining-nums; transition: color 0.25s; }
+.row__num .to { display: inline-block; width: 0.62em; height: 0.42em; margin: 0 0.16em 0.1em 0.18em; fill: none; stroke: currentColor; stroke-width: 1.6; vertical-align: baseline; }
+.row:hover :is(.row__name, .row__num), .row:focus-visible :is(.row__name, .row__num) { color: var(--blue); }
+.row__what { grid-area: what; max-width: min(29em, 38vw); text-wrap: pretty; }
 .row__meta { display: block; margin-top: 0.4em; color: var(--mute); font-size: var(--small); }
-.row__label { grid-area: label; color: var(--mute); font-size: var(--small); font-style: italic; text-align: right; max-width: 15em; justify-self: end; }
+.row__label { grid-area: label; max-width: 24em; text-wrap: pretty; }
 
 .peek {
-  position: fixed; z-index: 5; left: 61%; top: 0; width: 216px; height: 330px; overflow: hidden;
+  position: fixed; z-index: 5; left: 51.5%; top: 0; width: clamp(160px, 15vw, 216px); aspect-ratio: 216 / 330; overflow: hidden;
   border-radius: 26px; background: #fff; pointer-events: none; opacity: 0; scale: 0.94;
   box-shadow: 0 0 0 1px rgb(18 21 28 / 0.08), 0 24px 50px -18px rgb(18 21 28 / 0.38);
   transition: opacity 0.2s, scale 0.45s cubic-bezier(0.2, 1.3, 0.4, 1);
 }
-.peek.is-wide { width: clamp(280px, 26.5vw, 380px); height: auto; aspect-ratio: 380 / 250; border-radius: 18px; }
+.peek.is-wide { width: clamp(170px, 19vw, 340px); aspect-ratio: 380 / 250; border-radius: 18px; }
 .peek.on { opacity: 1; scale: 1; }
 @media (hover: none), (max-width: 899px) { .peek { display: none; } }      /* never used there, and it would hang off a phone's screen */
 .peek img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
@@ -345,8 +348,8 @@ a.chip:hover { background: #fff; color: var(--ink); }
   .why td:last-child { width: 34%; }
   .row { grid-template: "name" auto "what" auto "num" auto "label" auto / minmax(0, 1fr); row-gap: 8px; }
   .row__name { font-size: clamp(46px, 14.4vw, 84px); }
-  .row__num { font-size: clamp(38px, 11vw, 60px); margin-top: 6px; }
-  .row__num, .row__label { text-align: left; justify-self: start; max-width: none; }
+  .row__num { font-size: clamp(68px, 20vw, 130px); margin-top: 26px; }
+  .row__what, .row__label { max-width: none; }
   .more li { grid-template-columns: minmax(0, 1fr); }
   .more small { text-align: left; }
   .about, .part { grid-template-columns: minmax(0, 1fr); }

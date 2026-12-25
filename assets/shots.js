@@ -43,9 +43,9 @@
     find(row.dataset.peek).then(img => {
       img.alt = '';
       const wide = img.naturalWidth > img.naturalHeight, name = row.querySelector('.row__name');
-      const aim = e => {                                   // wide pictures hang below the name, so they never cover it
+      const aim = e => {                                   // pictures hang below the name, so they don't cover it as it stretches
         const h = peek.offsetHeight || 300;
-        const top = wide ? name.getBoundingClientRect().bottom + 6 : 16;
+        const top = name.getBoundingClientRect().bottom + 6;
         ty = Math.min(innerHeight - h - 16, Math.max(top, e.clientY - h / 2));
       };
       const show = e => {
